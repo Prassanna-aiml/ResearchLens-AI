@@ -42,3 +42,6 @@ class DocumentUploadResponse(BaseModel):
     total_embeddings: int = 0
     embedding_dimension: int = 0
     embedding_model: str = ""
+    total_indexed: int = 0
+    collection_name: str = ""
+    indexing_status: str = "pending"

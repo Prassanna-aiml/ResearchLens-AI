@@ -1,9 +1,11 @@
 import pymupdf
 import pytest
 from fastapi.testclient import TestClient
+from qdrant_client import QdrantClient
 
 from app.api.routes import documents
 from app.main import app
+from app.retrieval.vector_store import VectorStore
 from app.services.document_service import DocumentService
 
 client = TestClient(app)
@@ -35,6 +37,26 @@ def sample_pdf():
         return document.tobytes()
 
 
+@pytest.fixture(autouse=True)
+def isolated_vector_storage(monkeypatch):
+    client = QdrantClient(":memory:")
+
+    store = VectorStore(
+        client=client,
+        collection_name="test_documents",
+    )
+
+    monkeypatch.setattr(
+        documents,
+        "VectorStore",
+        lambda: store,
+    )
+
+    yield
+
+    client.close()
+
+
 def test_pdf_upload(sample_pdf):
     response = client.post(
         "/api/v1/documents/upload",
@@ -58,6 +80,9 @@ def test_pdf_upload(sample_pdf):
     assert data["total_chunks"] > 0
     assert data["total_embeddings"] == data["total_chunks"]
     assert data["embedding_dimension"] == 384
+    assert data["total_indexed"] == data["total_embeddings"]
+    assert data["indexing_status"] == "indexed"
+    assert data["collection_name"] == "test_documents"
 
 
 def test_duplicate_pdf(sample_pdf):

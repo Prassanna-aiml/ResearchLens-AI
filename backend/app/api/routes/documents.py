@@ -8,6 +8,7 @@ from app.ingestion.chunker import DocumentChunker
 from app.ingestion.pdf_parser import PDFParserError
 from app.models.document import DocumentUploadResponse
 from app.retrieval.embeddings import EmbeddingService
+from app.retrieval.vector_store import VectorStore
 from app.services.document_service import (
     DocumentService,
     DocumentValidationError,
@@ -52,6 +53,15 @@ async def upload_document(
         embedding_result = await run_in_threadpool(
             lambda: EmbeddingService().embed_document(chunking_result)
         )
+        if not embedding_result.embeddings:
+            raise HTTPException(
+                status_code=422,
+                detail="No indexable text found in the PDF.",
+            )
+
+        indexing_result = await run_in_threadpool(
+            lambda: VectorStore().index_document(embedding_result)
+        )
 
         return DocumentUploadResponse(
             message="Document processed successfully.",
@@ -67,6 +77,9 @@ async def upload_document(
             total_embeddings=embedding_result.total_embeddings,
             embedding_dimension=embedding_result.embedding_dimension,
             embedding_model=embedding_result.model_name,
+            total_indexed=indexing_result.total_indexed,
+            collection_name=indexing_result.collection_name,
+            indexing_status=indexing_result.status,
         )
 
     except (DocumentValidationError, PDFParserError) as exc:
