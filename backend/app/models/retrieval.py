@@ -106,3 +106,75 @@ class SparseSearchResponse(BaseModel):
     results: list[RetrievedChunk] = Field(
         default_factory=list,
     )
+
+
+class HybridSearchRequest(SearchRequest):
+    """Request for combined dense and sparse retrieval."""
+
+    dense_top_k: int = Field(
+        default=settings.RETRIEVAL_TOP_K,
+        ge=1,
+        le=settings.RETRIEVAL_MAX_TOP_K,
+    )
+
+    sparse_top_k: int = Field(
+        default=settings.RETRIEVAL_TOP_K,
+        ge=1,
+        le=settings.RETRIEVAL_MAX_TOP_K,
+    )
+
+
+class HybridCandidate(BaseModel):
+    """Unique evidence candidate with retrieval provenance."""
+
+    chunk: RetrievedChunk
+
+    dense_rank: int | None = Field(
+        default=None,
+        ge=1,
+    )
+
+    dense_score: float | None = Field(
+        default=None,
+        ge=-1.0,
+        le=1.0,
+    )
+
+    sparse_rank: int | None = Field(
+        default=None,
+        ge=1,
+    )
+
+    sparse_score: float | None = None
+
+
+class HybridSearchResponse(BaseModel):
+    """Combined candidate pool before rank fusion."""
+
+    query: str
+
+    top_k: int = Field(ge=1)
+
+    dense_top_k: int = Field(ge=1)
+
+    sparse_top_k: int = Field(ge=1)
+
+    dense_results: int = Field(ge=0)
+
+    sparse_results: int = Field(ge=0)
+
+    total_candidates: int = Field(ge=0)
+
+    duplicate_candidates: int = Field(ge=0)
+
+    dense_time_ms: float = Field(ge=0)
+
+    sparse_time_ms: float = Field(ge=0)
+
+    retrieval_time_ms: float = Field(ge=0)
+
+    retrieval_method: str = "hybrid"
+
+    candidates: list[HybridCandidate] = Field(
+        default_factory=list,
+    )
