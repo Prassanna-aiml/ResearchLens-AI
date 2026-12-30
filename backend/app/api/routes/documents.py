@@ -4,6 +4,7 @@ from fastapi import APIRouter, File, HTTPException, UploadFile
 from starlette.concurrency import run_in_threadpool
 
 from app.core.config import settings
+from app.ingestion.chunker import DocumentChunker
 from app.ingestion.pdf_parser import PDFParserError
 from app.models.document import DocumentUploadResponse
 from app.services.document_service import (
@@ -43,6 +44,10 @@ async def upload_document(
             file_bytes,
         )
 
+        chunking_result = await run_in_threadpool(
+            lambda: DocumentChunker().chunk_document(parsed_document)
+        )
+
         return DocumentUploadResponse(
             message="Document processed successfully.",
             document_id=parsed_document.document_id,
@@ -53,6 +58,7 @@ async def upload_document(
             total_images=parsed_document.total_images,
             metadata=parsed_document.metadata,
             duplicate=duplicate,
+            total_chunks=chunking_result.total_chunks,
         )
 
     except (DocumentValidationError, PDFParserError) as exc:

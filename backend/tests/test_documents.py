@@ -55,6 +55,7 @@ def test_pdf_upload(sample_pdf):
     assert data["total_words"] > 0
     assert len(data["document_id"]) == 64
     assert data["duplicate"] is False
+    assert data["total_chunks"] > 0
 
 
 def test_duplicate_pdf(sample_pdf):

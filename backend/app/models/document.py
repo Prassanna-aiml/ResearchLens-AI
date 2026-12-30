@@ -38,3 +38,4 @@ class DocumentUploadResponse(BaseModel):
     total_images: int
     metadata: DocumentMetadata
     duplicate: bool = False
+    total_chunks: int = 0

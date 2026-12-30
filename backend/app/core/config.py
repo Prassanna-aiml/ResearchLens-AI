@@ -33,6 +33,12 @@ class Settings(BaseSettings):
     MAX_PDF_PAGES: int = 300
     UPLOAD_DIR: Path = BASE_DIR / "storage" / "uploads"
 
+    # Embedding and chunking settings
+    EMBEDDING_MODEL: str = "sentence-transformers/all-MiniLM-L6-v2"
+
+    CHUNK_SIZE: int = 220
+    CHUNK_OVERLAP: int = 40
+
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env",
         env_file_encoding="utf-8",
