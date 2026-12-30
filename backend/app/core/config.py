@@ -48,6 +48,11 @@ class Settings(BaseSettings):
     QDRANT_TIMEOUT: int = 30
     QDRANT_BATCH_SIZE: int = 64
 
+    # Semantic retrieval settings
+    RETRIEVAL_TOP_K: int = 5
+    RETRIEVAL_MAX_TOP_K: int = 20
+    RETRIEVAL_SCORE_THRESHOLD: float = 0.30
+
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env",
         env_file_encoding="utf-8",
