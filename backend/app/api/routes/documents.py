@@ -7,6 +7,7 @@ from app.core.config import settings
 from app.ingestion.chunker import DocumentChunker
 from app.ingestion.pdf_parser import PDFParserError
 from app.models.document import DocumentUploadResponse
+from app.retrieval.embeddings import EmbeddingService
 from app.services.document_service import (
     DocumentService,
     DocumentValidationError,
@@ -48,6 +49,10 @@ async def upload_document(
             lambda: DocumentChunker().chunk_document(parsed_document)
         )
 
+        embedding_result = await run_in_threadpool(
+            lambda: EmbeddingService().embed_document(chunking_result)
+        )
+
         return DocumentUploadResponse(
             message="Document processed successfully.",
             document_id=parsed_document.document_id,
@@ -59,6 +64,9 @@ async def upload_document(
             metadata=parsed_document.metadata,
             duplicate=duplicate,
             total_chunks=chunking_result.total_chunks,
+            total_embeddings=embedding_result.total_embeddings,
+            embedding_dimension=embedding_result.embedding_dimension,
+            embedding_model=embedding_result.model_name,
         )
 
     except (DocumentValidationError, PDFParserError) as exc:

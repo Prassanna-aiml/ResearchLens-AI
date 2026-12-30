@@ -39,6 +39,11 @@ class Settings(BaseSettings):
     CHUNK_SIZE: int = 220
     CHUNK_OVERLAP: int = 40
 
+    # Embedding inference settings
+    EMBEDDING_DIMENSION: int = 384
+    EMBEDDING_BATCH_SIZE: int = 32
+    EMBEDDING_DEVICE: str = "auto"
+
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env",
         env_file_encoding="utf-8",

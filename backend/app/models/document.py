@@ -39,3 +39,6 @@ class DocumentUploadResponse(BaseModel):
     metadata: DocumentMetadata
     duplicate: bool = False
     total_chunks: int = 0
+    total_embeddings: int = 0
+    embedding_dimension: int = 0
+    embedding_model: str = ""

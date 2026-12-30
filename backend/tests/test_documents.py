@@ -56,6 +56,8 @@ def test_pdf_upload(sample_pdf):
     assert len(data["document_id"]) == 64
     assert data["duplicate"] is False
     assert data["total_chunks"] > 0
+    assert data["total_embeddings"] == data["total_chunks"]
+    assert data["embedding_dimension"] == 384
 
 
 def test_duplicate_pdf(sample_pdf):
