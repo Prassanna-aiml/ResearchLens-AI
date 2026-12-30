@@ -1,0 +1,44 @@
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+BASE_DIR = Path(__file__).resolve().parents[2]
+
+
+class Settings(BaseSettings):
+    # Application settings
+    APP_NAME: str = "ResearchLens AI"
+    APP_VERSION: str = "0.1.0"
+    APP_ENV: str = "development"
+    DEBUG: bool = False
+
+    # API settings
+    API_V1_PREFIX: str = "/api/v1"
+
+    # Server settings
+    HOST: str = "127.0.0.1"
+    PORT: int = 8000
+
+    # Gemini configuration
+    GEMINI_API_KEY: str = ""
+
+    # Qdrant configuration
+    QDRANT_URL: str = ""
+    QDRANT_API_KEY: str = ""
+    QDRANT_COLLECTION: str = "researchlens_papers"
+
+    model_config = SettingsConfigDict(
+        env_file=BASE_DIR / ".env",
+        env_file_encoding="utf-8",
+        case_sensitive=True,
+        extra="ignore",
+    )
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
+
+
+settings = get_settings()
