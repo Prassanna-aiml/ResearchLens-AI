@@ -2,11 +2,20 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from app.models.retrieval import SearchRequest
+from app.models.retrieval import (
+    RetrievalProvenance,
+    SearchRequest,
+)
+
+RetrievalStrategy = Literal[
+    "semantic",
+    "hybrid_rrf",
+    "reranked",
+]
 
 
 class RAGRequest(SearchRequest):
-    pass
+    retrieval_strategy: RetrievalStrategy = "semantic"
 
 
 class RAGSource(BaseModel):
@@ -18,6 +27,7 @@ class RAGSource(BaseModel):
     text: str
     score: float
     citation: str
+    provenance: RetrievalProvenance | None = None
 
 
 class TokenUsage(BaseModel):
@@ -35,6 +45,8 @@ class LLMResult(BaseModel):
 
 
 class RAGResponse(BaseModel):
+    retrieval_strategy: RetrievalStrategy = "semantic"
+
     question: str
     answer: str
     model: str

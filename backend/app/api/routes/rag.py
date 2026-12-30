@@ -1,4 +1,6 @@
-from fastapi import APIRouter, HTTPException
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, HTTPException
 from google.genai import errors
 from qdrant_client.http.exceptions import (
     ResponseHandlingException,
@@ -8,6 +10,7 @@ from starlette.concurrency import run_in_threadpool
 
 from app.models.rag import RAGRequest, RAGResponse
 from app.services.llm_service import LLMGenerationError
+from app.services.rag_provider import get_rag_service
 from app.services.rag_service import RAGService
 
 router = APIRouter(
@@ -22,9 +25,10 @@ router = APIRouter(
 )
 async def ask_question(
     request: RAGRequest,
+    service: Annotated[RAGService, Depends(get_rag_service)],
 ):
     try:
-        return await run_in_threadpool(lambda: RAGService().ask(request))
+        return await run_in_threadpool(service.ask, request)
 
     except errors.APIError as exc:
         if exc.code == 429:

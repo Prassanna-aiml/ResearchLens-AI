@@ -54,6 +54,7 @@ class ContextBuilder:
                 text=chunk.text,
                 score=chunk.score,
                 citation=chunk.citation,
+                provenance=chunk.provenance,
             )
 
             sources.append(source)

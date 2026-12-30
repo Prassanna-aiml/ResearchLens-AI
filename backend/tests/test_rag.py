@@ -170,22 +170,27 @@ def test_token_usage_preserved(rag_service):
     assert response.usage.total_tokens == 120
 
 
-def test_rag_endpoint(rag_service, monkeypatch):
-    monkeypatch.setattr(
-        rag,
-        "RAGService",
-        lambda: rag_service,
+def test_rag_endpoint(rag_service):
+    app.dependency_overrides[rag.get_rag_service] = (
+        lambda: rag_service
     )
 
-    client = TestClient(app)
+    try:
+        client = TestClient(app)
 
-    response = client.post(
-        "/api/v1/rag/ask",
-        json={"query": "Explain attention."},
-    )
+        response = client.post(
+            "/api/v1/rag/ask",
+            json={"query": "Explain attention."},
+        )
 
-    assert response.status_code == 200
-    assert response.json()["status"] == "answered"
+        assert response.status_code == 200
+        assert response.json()["status"] == "answered"
+
+    finally:
+        app.dependency_overrides.pop(
+            rag.get_rag_service,
+            None,
+        )
 
 
 def test_invalid_rag_request():

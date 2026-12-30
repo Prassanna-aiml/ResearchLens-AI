@@ -1,11 +1,13 @@
 import json
 import re
 from time import perf_counter
+from typing import Protocol
 
 from app.core.config import settings
 from app.models.rag import RAGRequest, RAGResponse
+from app.models.retrieval import SearchResponse
 from app.retrieval.context_builder import ContextBuilder
-from app.retrieval.semantic_search import SemanticSearchService
+from app.retrieval.retrieval_router import RetrievalRouter
 from app.services.llm_service import LLMService
 
 INSUFFICIENT_EVIDENCE = (
@@ -47,15 +49,22 @@ Rules:
 """
 
 
+class RAGSearchService(Protocol):
+    """Common interface for RAG-compatible retrieval services."""
+
+    def search(self, request: RAGRequest) -> SearchResponse:
+        ...
+
+
 class RAGService:
     def __init__(
         self,
-        search_service: SemanticSearchService | None = None,
+        search_service: RAGSearchService | None = None,
         llm_service: LLMService | None = None,
         context_builder: ContextBuilder | None = None,
     ):
         self.search_service = (
-            search_service if search_service is not None else SemanticSearchService()
+            search_service if search_service is not None else RetrievalRouter()
         )
 
         self.llm_service = llm_service if llm_service is not None else LLMService()
@@ -87,6 +96,7 @@ class RAGService:
 
         response = RAGResponse(
             question=request.query,
+            retrieval_strategy=request.retrieval_strategy,
             answer=INSUFFICIENT_EVIDENCE,
             model=settings.GEMINI_MODEL,
             status="insufficient_evidence",

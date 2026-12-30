@@ -37,6 +37,25 @@ class SearchRequest(BaseModel):
         return value
 
 
+class RetrievalProvenance(BaseModel):
+    """Ranking information from individual retrieval stages."""
+
+    dense_rank: int | None = Field(default=None, ge=1)
+    dense_score: float | None = Field(default=None, ge=-1, le=1)
+
+    sparse_rank: int | None = Field(default=None, ge=1)
+    sparse_score: float | None = None
+
+    fused_rank: int | None = Field(default=None, ge=1)
+    rrf_score: float | None = Field(default=None, gt=0)
+
+    reranked_rank: int | None = Field(default=None, ge=1)
+    reranker_score: float | None = Field(
+        default=None,
+        allow_inf_nan=False,
+    )
+
+
 class RetrievedChunk(BaseModel):
     point_id: str
     chunk_id: str
@@ -49,6 +68,7 @@ class RetrievedChunk(BaseModel):
     text: str
     score: float
     citation: str
+    provenance: RetrievalProvenance | None = None
 
 
 class SearchResponse(BaseModel):
@@ -233,5 +253,87 @@ class FusedSearchResponse(BaseModel):
     retrieval_method: str = "hybrid_rrf"
 
     results: list[FusedCandidate] = Field(
+        default_factory=list,
+    )
+
+
+class RerankedSearchRequest(FusedSearchRequest):
+    """Request for hybrid retrieval and neural reranking."""
+
+    candidate_top_k: int = Field(
+        default=settings.RERANKER_CANDIDATE_TOP_K,
+        ge=1,
+        le=settings.RETRIEVAL_MAX_TOP_K,
+    )
+
+    @field_validator("candidate_top_k")
+    @classmethod
+    def validate_candidate_top_k(cls, value, info):
+        top_k = info.data.get(
+            "top_k",
+            settings.RETRIEVAL_TOP_K,
+        )
+
+        if value < top_k:
+            raise ValueError(
+                "candidate_top_k must be greater than "
+                "or equal to top_k."
+            )
+
+        return value
+
+
+class RerankedCandidate(FusedCandidate):
+    """Evidence candidate with neural relevance metadata."""
+
+    reranker_score: float = Field(
+        allow_inf_nan=False,
+    )
+
+    reranked_rank: int = Field(ge=1)
+
+
+class RerankedSearchResponse(BaseModel):
+    """Final evidence after cross-encoder reranking."""
+
+    query: str
+
+    top_k: int = Field(ge=1)
+
+    candidate_top_k: int = Field(ge=1)
+
+    rrf_k: int = Field(ge=1)
+
+    dense_results: int = Field(ge=0)
+
+    sparse_results: int = Field(ge=0)
+
+    total_candidates: int = Field(ge=0)
+
+    duplicate_candidates: int = Field(ge=0)
+
+    reranked_candidates: int = Field(ge=0)
+
+    total_results: int = Field(ge=0)
+
+    dense_time_ms: float = Field(ge=0)
+
+    sparse_time_ms: float = Field(ge=0)
+
+    hybrid_time_ms: float = Field(ge=0)
+
+    fusion_time_ms: float = Field(ge=0)
+
+    fused_retrieval_time_ms: float = Field(ge=0)
+
+    reranking_time_ms: float = Field(ge=0)
+
+    retrieval_time_ms: float = Field(ge=0)
+
+    reranker_model: str
+
+    retrieval_method: str = "hybrid_rrf_cross_encoder"
+
+    results: list[RerankedCandidate] = Field(
         default_factory=list,
     )

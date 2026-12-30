@@ -56,6 +56,14 @@ class Settings(BaseSettings):
     # Reciprocal Rank Fusion
     RRF_K: int = 60
 
+    # Cross-encoder reranking
+    RERANKER_MODEL: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    RERANKER_DEVICE: str = "auto"
+    RERANKER_BATCH_SIZE: int = 8
+    RERANKER_MAX_LENGTH: int = 512
+    RERANKER_CANDIDATE_TOP_K: int = 20
+
+
 
     # Gemini LLM settings
     GEMINI_MODEL: str = "gemini-3.5-flash-lite"
