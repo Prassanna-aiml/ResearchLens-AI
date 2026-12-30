@@ -9,6 +9,7 @@ __pycache__/
 htmlcov/
 
 # Virtual environments
+researchai/
 .venv/
 venv/
 env/
