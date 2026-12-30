@@ -28,6 +28,11 @@ class Settings(BaseSettings):
     QDRANT_API_KEY: str = ""
     QDRANT_COLLECTION: str = "researchlens_papers"
 
+    # Document ingestion settings
+    MAX_UPLOAD_SIZE_MB: int = 25
+    MAX_PDF_PAGES: int = 300
+    UPLOAD_DIR: Path = BASE_DIR / "storage" / "uploads"
+
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env",
         env_file_encoding="utf-8",

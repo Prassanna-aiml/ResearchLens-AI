@@ -1,0 +1,40 @@
+from pydantic import BaseModel, Field
+
+
+class PageContent(BaseModel):
+    page_number: int
+    text: str
+    character_count: int
+    word_count: int
+    image_count: int
+
+
+class DocumentMetadata(BaseModel):
+    title: str = ""
+    author: str = ""
+    subject: str = ""
+    keywords: str = ""
+    creation_date: str = ""
+
+
+class ParsedDocument(BaseModel):
+    document_id: str
+    filename: str
+    metadata: DocumentMetadata
+    page_count: int
+    total_characters: int
+    total_words: int
+    total_images: int
+    pages: list[PageContent] = Field(default_factory=list)
+
+
+class DocumentUploadResponse(BaseModel):
+    message: str
+    document_id: str
+    filename: str
+    page_count: int
+    total_words: int
+    total_characters: int
+    total_images: int
+    metadata: DocumentMetadata
+    duplicate: bool = False
