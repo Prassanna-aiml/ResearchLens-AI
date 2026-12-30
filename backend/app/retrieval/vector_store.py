@@ -53,7 +53,7 @@ class VectorStore:
                 vector_config,
                 models.VectorParams,
             ):
-                raise ValueError("Unexpected collection vector configuration.")
+                raise TypeError("Unexpected collection vector configuration.")
 
             if vector_config.size != self.dimension:
                 raise ValueError("Collection vector dimension mismatch.")
