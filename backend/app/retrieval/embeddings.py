@@ -38,7 +38,7 @@ def get_embedding_model():
         device=resolve_device(),
     )
 
-    actual_dimension = model.get_sentence_embedding_dimension()
+    actual_dimension = model.get_embedding_dimension()
 
     if actual_dimension != settings.EMBEDDING_DIMENSION:
         raise ValueError(
