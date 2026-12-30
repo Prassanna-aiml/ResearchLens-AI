@@ -53,6 +53,15 @@ class Settings(BaseSettings):
     RETRIEVAL_MAX_TOP_K: int = 20
     RETRIEVAL_SCORE_THRESHOLD: float = 0.30
 
+    # Gemini LLM settings
+    GEMINI_MODEL: str = "gemini-3.5-flash-lite"
+    GEMINI_TEMPERATURE: float = 0.2
+    GEMINI_MAX_OUTPUT_TOKENS: int = 4096
+    GEMINI_TIMEOUT_MS: int = 60000
+
+    # RAG settings
+    RAG_MAX_CONTEXT_CHARS: int = 24000
+
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env",
         env_file_encoding="utf-8",
