@@ -53,6 +53,10 @@ class Settings(BaseSettings):
     RETRIEVAL_MAX_TOP_K: int = 20
     RETRIEVAL_SCORE_THRESHOLD: float = 0.30
 
+    # Reciprocal Rank Fusion
+    RRF_K: int = 60
+
+
     # Gemini LLM settings
     GEMINI_MODEL: str = "gemini-3.5-flash-lite"
     GEMINI_TEMPERATURE: float = 0.2

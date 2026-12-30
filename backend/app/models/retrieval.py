@@ -178,3 +178,60 @@ class HybridSearchResponse(BaseModel):
     candidates: list[HybridCandidate] = Field(
         default_factory=list,
     )
+
+
+class FusedSearchRequest(HybridSearchRequest):
+    """Request for hybrid retrieval followed by rank fusion."""
+
+    rrf_k: int = Field(
+        default=settings.RRF_K,
+        ge=1,
+    )
+
+
+class FusedCandidate(HybridCandidate):
+    """Evidence candidate with reciprocal rank fusion scores."""
+
+    dense_contribution: float = Field(ge=0)
+
+    sparse_contribution: float = Field(ge=0)
+
+    rrf_score: float = Field(gt=0)
+
+    fused_rank: int = Field(ge=1)
+
+
+class FusedSearchResponse(BaseModel):
+    """Ranked evidence returned after reciprocal rank fusion."""
+
+    query: str
+
+    top_k: int = Field(ge=1)
+
+    rrf_k: int = Field(ge=1)
+
+    dense_results: int = Field(ge=0)
+
+    sparse_results: int = Field(ge=0)
+
+    total_candidates: int = Field(ge=0)
+
+    duplicate_candidates: int = Field(ge=0)
+
+    total_results: int = Field(ge=0)
+
+    dense_time_ms: float = Field(ge=0)
+
+    sparse_time_ms: float = Field(ge=0)
+
+    hybrid_time_ms: float = Field(ge=0)
+
+    fusion_time_ms: float = Field(ge=0)
+
+    retrieval_time_ms: float = Field(ge=0)
+
+    retrieval_method: str = "hybrid_rrf"
+
+    results: list[FusedCandidate] = Field(
+        default_factory=list,
+    )
