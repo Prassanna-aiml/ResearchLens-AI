@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node.js and frontend
+node_modules/
+dist/
+build/
+.next/
+.vercel/
+*.tsbuildinfo
+
+# Machine learning artifacts
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.pkl
+*.joblib
+.cache/
+model_cache/
+
+# Research documents and generated data
+*.pdf
+uploads/
+storage/
+data/
+artifacts/
+qdrant_storage/
+*.sqlite
+*.sqlite3
+*.db
+
+# Logs
+*.log
+logs/
+
+# IDE and operating system
+.DS_Store
+.vscode/
+.idea/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
