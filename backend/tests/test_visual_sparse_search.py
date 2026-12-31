@@ -1180,4 +1180,3 @@ def test_real_qdrant_repeated_search(
     assert first.results == second.results
     assert first.total_child_hits == second.total_child_hits
     assert first.total_results == second.total_results
-
