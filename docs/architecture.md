@@ -120,3 +120,30 @@ persistence strategy before production hosting.
 
 Agentic routing and external research discovery are
 planned subsequent milestones.
+
+## Adaptive Research Agent
+
+The research agent provides an orchestration layer above
+the existing text and multimodal RAG services.
+
+```mermaid
+flowchart TD
+    A[FastAPI Agent Endpoint] --> B[ResearchAgentService]
+    B --> C[LangGraph]
+    C --> D[Intent Classification]
+    D --> E[Text RAG]
+    D --> F[Multimodal RAG]
+    E --> G[Evidence Assessment]
+    F --> G
+    G -->|Corrective retrieval| D
+    G -->|Terminal decision| H[Validated AgentResponse]
+```
+
+The corrective path reuses the original routing decision
+and research question while modifying retrieval settings.
+
+Each request has independent state and a bounded
+execution budget.
+
+See [Agentic RAG](agentic-rag.md) for the detailed
+workflow, verification results and limitations.

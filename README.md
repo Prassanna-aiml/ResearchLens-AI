@@ -174,3 +174,24 @@ general production accuracy guarantees.
 Prassanna M.
 
 GitHub: https://github.com/Prassanna-aiml
+
+## Agentic Research Orchestration
+
+ResearchLens AI includes a LangGraph-based adaptive
+research workflow with:
+
+- Deterministic research intent classification
+- Automatic text or multimodal research tool selection
+- Evidence assessment and document-scope validation
+- Bounded corrective retrieval
+- Alternative visual retrieval strategies
+- Citation-grounded responses and safe abstention
+- Structured execution traces
+
+**Endpoint:** `POST /api/v1/agent/ask`
+
+**Verification:** 1,727 passing backend tests and
+four successful live agentic acceptance scenarios.
+
+See [Agentic RAG Architecture](docs/agentic-rag.md)
+for implementation details and limitations.
