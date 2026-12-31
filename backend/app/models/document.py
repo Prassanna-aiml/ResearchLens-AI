@@ -1,6 +1,7 @@
 from pydantic import BaseModel, Field
 
 from app.models.section import PageSection
+from app.models.visual_ingestion import VisualIngestionResult
 
 
 class PageContent(BaseModel):
@@ -32,6 +33,8 @@ class ParsedDocument(BaseModel):
     pages: list[PageContent] = Field(default_factory=list)
 
 
+
+
 class DocumentUploadResponse(BaseModel):
     message: str
     document_id: str
@@ -49,3 +52,7 @@ class DocumentUploadResponse(BaseModel):
     total_indexed: int = 0
     collection_name: str = ""
     indexing_status: str = "pending"
+
+    visual_ingestion: VisualIngestionResult = Field(
+        default_factory=VisualIngestionResult,
+    )

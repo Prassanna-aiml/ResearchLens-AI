@@ -1,18 +1,21 @@
 from typing import Annotated
 
-from fastapi import APIRouter, File, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from starlette.concurrency import run_in_threadpool
 
 from app.core.config import settings
 from app.ingestion.chunker import DocumentChunker
 from app.ingestion.pdf_parser import PDFParserError
 from app.models.document import DocumentUploadResponse
+from app.models.visual_ingestion import VisualIngestionResult
 from app.retrieval.embeddings import EmbeddingService
 from app.retrieval.vector_store import VectorStore
 from app.services.document_service import (
     DocumentService,
     DocumentValidationError,
 )
+from app.services.visual_indexing_provider import get_visual_indexing_service
+from app.services.visual_indexing_service import VisualIndexingService
 
 router = APIRouter(
     prefix="/documents",
@@ -28,6 +31,11 @@ document_service = DocumentService()
 )
 async def upload_document(
     file: Annotated[UploadFile, File()],
+    visual_service: Annotated[
+        VisualIndexingService,
+        Depends(get_visual_indexing_service),
+    ],
+    include_visuals: bool = True,
 ):
     try:
         max_size = settings.MAX_UPLOAD_SIZE_MB * 1024 * 1024
@@ -63,8 +71,25 @@ async def upload_document(
             lambda: VectorStore().index_document(embedding_result)
         )
 
+        visual_ingestion = VisualIngestionResult()
+
+        if include_visuals:
+            visual_ingestion = await run_in_threadpool(
+                visual_service.index_document,
+                file_bytes,
+                parsed_document,
+            )
+
+        message = "Document processed successfully."
+
+        if visual_ingestion.status == "failed":
+            message = (
+                "Document text indexed successfully, "
+                "but scientific visual processing failed."
+            )
+
         return DocumentUploadResponse(
-            message="Document processed successfully.",
+            message=message,
             document_id=parsed_document.document_id,
             filename=parsed_document.filename,
             page_count=parsed_document.page_count,
@@ -80,6 +105,7 @@ async def upload_document(
             total_indexed=indexing_result.total_indexed,
             collection_name=indexing_result.collection_name,
             indexing_status=indexing_result.status,
+            visual_ingestion=visual_ingestion,
         )
 
     except (DocumentValidationError, PDFParserError) as exc:

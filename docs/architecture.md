@@ -1,0 +1,122 @@
+# ResearchLens AI — Backend Architecture
+
+## Architecture Overview
+
+ResearchLens AI uses a modular FastAPI backend with
+separate ingestion, retrieval, generation, validation,
+and storage components.
+
+## Text Ingestion
+
+```mermaid
+flowchart TD
+    A[PDF Upload] --> B[Document Validation]
+    B --> C[PDF Parsing]
+    C --> D[Section Detection]
+    D --> E[Section-aware Chunking]
+    E --> F[MiniLM Embeddings]
+    F --> G[Qdrant Text Collection]
+```
+
+The embedding model is all-MiniLM-L6-v2, producing
+384-dimensional normalized vectors.
+
+The default text chunk size is 220 tokens with a
+40-token overlap. Section boundaries prevent chunks
+from combining unrelated research sections.
+
+## Text Retrieval
+
+```mermaid
+flowchart TD
+    A[Research Question] --> B[Dense Retrieval]
+    A --> C[BM25 Retrieval]
+    B --> D[Reciprocal Rank Fusion]
+    C --> D
+    D --> E[Cross-encoder Reranking]
+    E --> F[Context Construction]
+    F --> G[Gemini Generation]
+    G --> H[Citation Validation]
+```
+
+The backend supports semantic, hybrid_rrf, and
+reranked text retrieval strategies.
+
+Dense and sparse retrieval can execute concurrently.
+RRF combines ranked lists without directly comparing
+incompatible dense and BM25 scores.
+
+The cross-encoder evaluates query-passage pairs
+to improve final evidence ordering.
+
+## Multimodal Architecture
+
+```mermaid
+flowchart TD
+    A[Scientific PDF] --> B[Text Pipeline]
+    A --> C[Visual Extraction]
+    C --> D[Caption and Section Association]
+    D --> E[Visual Asset Store]
+    D --> F[Visual Representations]
+    F --> G[Visual Embeddings]
+    G --> H[Qdrant Visual Collection]
+
+    I[Research Query] --> J[Text Retrieval]
+    I --> K[Visual Retrieval]
+    K --> L[Exact Reference Lookup]
+    K --> M[Ranked Visual Search]
+    L --> N[Reference-priority Merge]
+    M --> N
+    J --> O[Multimodal Context]
+    N --> O
+    E --> O
+    O --> P[Gemini]
+    P --> Q[Citation Normalization]
+    Q --> R[Citation Validation]
+    R --> S[Grounded Answer]
+```
+
+## Storage
+
+Text and visual representations are indexed in
+separate Qdrant collections.
+
+Original scientific images and manifests are stored
+locally with deterministic identifiers and SHA-256
+integrity checks.
+
+Visual representations retain parent asset metadata,
+allowing multiple searchable representations to
+refer to one original scientific image.
+
+## Service Design
+
+- Dependency injection for isolated testing
+- Lazy initialization of expensive model services
+- Reusable service instances within a process
+- Thread-pool execution for blocking API operations
+- Pydantic request and response validation
+- Document-scoped retrieval filters
+- Explicit retrieval provenance
+- Deterministic identifiers for repeated ingestion
+
+## Error Handling
+
+The system distinguishes insufficient evidence,
+invalid citations, upstream service failures, and
+visual storage failures.
+
+If visual ingestion fails after successful text
+indexing, the upload response reports the visual
+failure separately.
+
+## Architectural Limitations
+
+The system does not yet provide distributed ingestion
+transactions or cross-process storage locking.
+
+Local visual storage requires a deployment-compatible
+persistence strategy before production hosting.
+
+Agentic routing and external research discovery are
+planned subsequent milestones.

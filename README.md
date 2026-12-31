@@ -2,71 +2,172 @@
 
 > Multimodal and Agentic Research Intelligence Platform
 
-ResearchLens AI is an AI-powered research workspace designed
-to help students, researchers, and engineers discover,
-understand, analyze, and compare scientific research papers
-through advanced Retrieval-Augmented Generation (RAG).
+ResearchLens AI is an AI-powered research workspace
+designed to help students, researchers, and engineers
+understand, analyze, discover, and compare scientific
+research papers using advanced Retrieval-Augmented
+Generation (RAG).
 
 ## Project Status
 
 Under active development.
 
-## Planned Features
+The advanced text and multimodal RAG backend is
+implemented and has passed live acceptance testing.
 
-- Research paper ingestion and PDF processing
-- Semantic and keyword-based hybrid retrieval
+Agentic workflows, paper discovery, multi-paper
+comparison, frontend integration, and deployment
+remain planned milestones.
+
+## Implemented Features
+
+### Advanced Text RAG
+
+- PDF ingestion and metadata extraction
+- Hierarchical section-aware chunking
+- Sentence Transformer embeddings
+- Qdrant vector indexing
+- Dense semantic retrieval
+- BM25 sparse retrieval
+- Concurrent hybrid retrieval
 - Reciprocal Rank Fusion (RRF)
 - Cross-encoder reranking
 - Citation-grounded question answering
-- Multi-paper comparison
-- Multimodal figure and chart analysis
-- Agentic research workflows using LangGraph
-- Research paper discovery through arXiv
-- Retrieval and generation quality evaluation
-- Interactive research workspace
+- Insufficient-evidence handling
+
+### Multimodal RAG
+
+- Embedded raster image extraction
+- Vector scientific figure extraction
+- Scientific table detection and extraction
+- Caption detection and association
+- Visual section metadata
+- Parent-child visual representations
+- Separate visual vector collection
+- Dense, BM25, and hybrid visual retrieval
+- Exact figure and table reference matching
+- Reference-priority evidence merging
+- Original image integrity verification
+- Native Gemini multimodal generation
+- Citation normalization and validation
+- Automatic multimodal document ingestion
+- Visual manifest and image retrieval APIs
 
 ## Technology Stack
 
-### Frontend
-- React
-- TypeScript
-- Tailwind CSS
+| Layer | Technology |
+|---|---|
+| Backend | Python 3.11, FastAPI |
+| PDF processing | PyMuPDF |
+| Embeddings | Sentence Transformers, MiniLM |
+| Vector database | Qdrant |
+| Sparse retrieval | BM25 |
+| Rank fusion | RRF |
+| Reranking | MS MARCO MiniLM Cross-Encoder |
+| Generation | Google Gemini |
+| Testing | pytest, pytest-cov |
+| Code quality | Ruff |
+| Version control | Git, GitHub |
 
-### Backend
-- Python 3.11
-- FastAPI
-- PyMuPDF
+### Planned Technologies
 
-### AI and Retrieval
-- Sentence Transformers
-- Qdrant
-- BM25
-- Cross-Encoder
-- Gemini
-- LangGraph
+- LangGraph for agentic research workflows
+- arXiv for research discovery
+- React, TypeScript, and Tailwind CSS
+- Vercel or equivalent frontend hosting
 
-### Infrastructure
-- GitHub
-- Vercel
-- Render
+## Local Development
 
-## Project Structure
+Requires Python 3.11 and access to configured Qdrant
+and Gemini services.
 
-- backend/ - API and AI pipelines
-- frontend/ - Research workspace
-- docs/ - Technical documentation
-- evaluation/ - Performance benchmarks
-- scripts/ - Development utilities
+```bash
+cd backend
+python3.11 -m venv researchai
+source researchai/bin/activate
+python -m pip install -r requirements.txt
+cp .env.example .env
+```
+
+Configure the required environment variables using
+the example configuration.
+
+Never commit API keys or local environment files.
+
+Start the backend:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Interactive API documentation:
+
+http://localhost:8000/docs
+
+## Selected API Endpoints
+
+| Method | Endpoint |
+|---|---|
+| POST | /api/v1/documents/upload |
+| POST | /api/v1/rag/multimodal/ask |
+| GET | /api/v1/documents/{document_id}/visuals |
+| GET | /api/v1/documents/{document_id}/visuals/{asset_id} |
+
+See the generated OpenAPI documentation for complete
+request and response schemas.
+
+## Testing
+
+```bash
+cd backend
+python -m pytest -q
+python -m ruff check app tests
+python -m compileall -q app tests
+```
+
+At the Step 18 acceptance checkpoint:
+
+- 1,411 automated tests passed
+- 9/9 final live multimodal acceptance checks passed
+- Both explicitly requested figures were cited
+- Scientific table reasoning and abstention were verified
+
+These results describe development experiments, not
+general production accuracy guarantees.
+
+## Documentation
+
+- [Backend Architecture](docs/architecture.md)
+- [Multimodal RAG](docs/multimodal.md)
+- [Evaluation Results](docs/evaluation.md)
 
 ## Development Roadmap
 
-- [ ] Project foundation
-- [ ] Core RAG pipeline
-- [ ] Advanced hybrid retrieval
+- [x] Project foundation
+- [x] Core RAG pipeline
+- [x] Advanced hybrid retrieval
+- [x] Section-aware chunking
+- [x] Multimodal intelligence
 - [ ] Agentic research workflows
-- [ ] Multimodal intelligence
+- [ ] arXiv paper discovery
+- [ ] Multi-paper comparison
+- [ ] Comprehensive RAG evaluation framework
 - [ ] Frontend integration
-- [ ] Evaluation and deployment
+- [ ] Deployment
+
+## Current Limitations
+
+- Visual retrieval uses text-based representations,
+  not native image embeddings.
+- Original scientific images are stored locally.
+- Scientific table structures may require visual
+  verification.
+- Citation validation checks source identifiers,
+  not full semantic entailment.
+- Multi-document visual label disambiguation remains
+  limited.
+- Hosted service availability depends on provider
+  quotas and configuration.
 
 ## Author
 
