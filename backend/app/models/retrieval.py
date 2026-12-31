@@ -1,6 +1,7 @@
 from pydantic import BaseModel, Field, field_validator
 
 from app.core.config import settings
+from app.models.section import SectionMetadata
 
 
 class SearchRequest(BaseModel):
@@ -57,6 +58,7 @@ class RetrievalProvenance(BaseModel):
 
 
 class RetrievedChunk(BaseModel):
+    section: SectionMetadata | None = None
     point_id: str
     chunk_id: str
     document_id: str

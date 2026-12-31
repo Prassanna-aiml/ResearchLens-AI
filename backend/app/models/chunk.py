@@ -1,7 +1,11 @@
 from pydantic import BaseModel, Field
 
+from app.models.section import SectionMetadata
+
 
 class DocumentChunk(BaseModel):
+    section: SectionMetadata | None = None
+
     chunk_id: str
     document_id: str
     filename: str

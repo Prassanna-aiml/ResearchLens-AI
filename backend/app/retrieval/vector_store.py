@@ -91,7 +91,10 @@ class VectorStore:
             if chunk.document_id != result.document_id:
                 raise ValueError("Chunk document ID mismatch.")
 
-            payload = chunk.model_dump(exclude={"embedding"})
+            payload = chunk.model_dump(
+                mode="json",
+                exclude={"embedding"},
+            )
 
             payload["embedding_model"] = result.model_name
 

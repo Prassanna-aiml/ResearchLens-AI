@@ -1,7 +1,11 @@
 from pydantic import BaseModel, Field
 
+from app.models.section import PageSection
+
 
 class PageContent(BaseModel):
+    sections: list[PageSection] = Field(default_factory=list)
+
     page_number: int
     text: str
     character_count: int

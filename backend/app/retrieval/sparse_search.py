@@ -100,6 +100,7 @@ class SparseSearchService:
                     page_number=page_number,
                     chunk_index=payload["chunk_index"],
                     text=payload["text"],
+                    section=payload.get("section"),
                     score=0.0,
                     citation=(
                         f"{filename}, p. {page_number}"

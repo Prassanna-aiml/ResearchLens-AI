@@ -6,6 +6,7 @@ from app.models.retrieval import (
     RetrievalProvenance,
     SearchRequest,
 )
+from app.models.section import SectionMetadata
 
 RetrievalStrategy = Literal[
     "semantic",
@@ -19,6 +20,7 @@ class RAGRequest(SearchRequest):
 
 
 class RAGSource(BaseModel):
+    section: SectionMetadata | None = None
     source_id: int = Field(ge=1)
     chunk_id: str
     document_id: str

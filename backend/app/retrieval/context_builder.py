@@ -30,13 +30,23 @@ class ContextBuilder:
         for chunk in chunks:
             source_id = len(sources) + 1
 
+            evidence = {
+                "source_id": source_id,
+                "filename": chunk.filename,
+                "page": chunk.page_number,
+                "text": chunk.text,
+            }
+
+            if chunk.section is not None:
+                evidence["section"] = {
+                    "title": chunk.section.title,
+                    "number": chunk.section.number,
+                    "section_type": chunk.section.section_type.value,
+                    "path": chunk.section.path,
+                }
+
             block = json.dumps(
-                {
-                    "source_id": source_id,
-                    "filename": chunk.filename,
-                    "page": chunk.page_number,
-                    "text": chunk.text,
-                },
+                evidence,
                 ensure_ascii=False,
             )
 
@@ -55,6 +65,7 @@ class ContextBuilder:
                 score=chunk.score,
                 citation=chunk.citation,
                 provenance=chunk.provenance,
+                section=chunk.section,
             )
 
             sources.append(source)

@@ -26,7 +26,7 @@ class Settings(BaseSettings):
     # Qdrant configuration
     QDRANT_URL: str = ""
     QDRANT_API_KEY: str = ""
-    QDRANT_COLLECTION: str = "researchlens_papers"
+    QDRANT_COLLECTION: str = "researchlens_papers_section_v1"
 
     # Document ingestion settings
     MAX_UPLOAD_SIZE_MB: int = 25
