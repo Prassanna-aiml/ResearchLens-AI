@@ -267,6 +267,9 @@ small,
 .surface {
   margin-bottom: 1rem;
 }
+.surface p > code {
+  overflow-wrap: anywhere;
+}
 .metrics span {
   display: block;
   color: var(--muted);

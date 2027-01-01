@@ -25,3 +25,5 @@
 The library tracks confirmed ingestions in the current browser because the backend lacks a shared catalog and deletion API. Research history stays in memory. Citations navigate to the reported PDF page and show text excerpts separately. The backend returns complete responses and final agent reports. Evaluation uses offline development measurements. Public deployment requires authentication, document-level authorization, private persistent PDF and visual storage, and end-to-end checks against the deployed provider configuration.
 
 [Light overview](images/day3-overview.png) · [Dark evaluation](images/day3-evaluation.png) · [Frontend guide](../frontend/README.md)
+
+The subsequent [live acceptance run](day3-live-acceptance.md) verified the configured Qdrant Cloud and Gemini services, actual arXiv import, and all workspace routes. It also fixed and retested a narrow-screen Evaluation overflow.

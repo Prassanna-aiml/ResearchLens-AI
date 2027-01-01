@@ -405,3 +405,21 @@ test("desktop panels resize by keyboard and core theme colors meet contrast thre
       await page.getByRole("button", { name: "Switch to dark theme" }).click();
   }
 });
+
+test("evaluation keeps overflow inside its benchmark tables on mobile", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/evaluation");
+  const canvas = page.getByRole("main");
+  await expect(
+    canvas.getByRole("heading", { name: "Definitions and reproducibility" }),
+  ).toBeVisible();
+  expect(await canvas.evaluate((main) => main.scrollWidth)).toBe(390);
+  const tableRegion = canvas.locator(".table-scroll").first();
+  expect(
+    await tableRegion.evaluate(
+      (region) => region.scrollWidth - region.clientWidth,
+    ),
+  ).toBeGreaterThan(0);
+});
