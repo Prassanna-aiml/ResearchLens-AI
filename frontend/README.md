@@ -2,6 +2,8 @@
 
 The workspace includes an overview, a research library, arXiv discovery, grounded text and multimodal research, completed agent execution reports, a citation inspector, a PDF reader, paper comparison, evaluation, and settings.
 
+The final UI pass organized the overview around the next research action and refined the sidebar, composer, typography, citations, evidence inspector, and benchmark charts. All eight routes were checked at 320, 390, and 768 px with fixture responses and existing local PDFs.
+
 ## Start the workspace
 
 Use the existing Python 3.11 environment at `backend/researchai`. Leave the backend's existing environment settings in place. Start both commands from the repository root in separate terminals.
@@ -60,9 +62,18 @@ npm run preview
 
 The browser suite serves the production bundle and mocks API responses for deterministic workflows. An installed Google Chrome works with the command above. For Playwright-managed Chromium, install it with `npx playwright install chromium` and run `npm run test:e2e`. See the [Day 3 progress and verification record](../docs/day3-progress.md) for the distinction between mocked tests and live services.
 
-## Limits and deployment
+The separate [live acceptance run](../docs/day3-live-acceptance.md) used Qdrant Cloud, Gemini, and arXiv. It covered upload and duplicate handling, citation-to-PDF navigation, real visual evidence, agent execution, and a partial two-paper comparison.
+
+## Current limitations
 
 - The backend currently lacks a shared catalog and a deletion API. Papers appear in the local library after ingestion in that browser. Clear the site's stored browser data to discard local metadata. That action leaves the backend files intact.
+- Research history lasts for the current in-memory session and clears on reload. Comparison responses can be partial when evidence is incomplete. The live acceptance comparison returned supported findings for both papers with six sources.
 - Request cancellation stops the browser from waiting. The backend may finish a request already in progress. Generation requires configured Gemini access and is subject to provider quota.
-- The PDF viewer and worker are the largest lazy downloads. Scanned PDFs depend on available text, and the browser view can differ for unusual fonts or PDF encodings.
-- Build from a checkout containing the sibling `evaluation/` directory. Deploy the built static frontend with SPA routing and a same-origin API reverse proxy that forwards upload bodies and PDF range requests. Before public hosting, add authentication and document-level authorization in front of the current local-workspace API, with private persistent storage for PDFs and visual assets. Health only confirms that the FastAPI process responds. Verify provider connectivity and production limits separately.
+- The PDF viewer is the largest lazy JavaScript chunk at about 645 kB minified and triggers Vite's chunk-size warning. The separately loaded PDF.js worker is about 1.27 MB. Scanned PDFs depend on available text, and the browser view can differ for unusual fonts or PDF encodings.
+
+## Day 4 deployment requirements
+
+- Add authentication and enforce document-level authorization for PDF and visual retrieval, library operations, and research requests.
+- Store PDFs and visual assets privately on persistent storage.
+- Build from a checkout containing the sibling `evaluation/` directory. Serve the static bundle with SPA routing and a same-origin API reverse proxy that forwards upload bodies and PDF range requests.
+- Verify access enforcement, ingestion and asset persistence, citation-to-PDF navigation, provider connectivity, and production limits in the deployed environment. The health endpoint checks FastAPI process availability.

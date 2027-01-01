@@ -71,7 +71,9 @@ ResearchLens AI now has a responsive, three-panel research workspace. It combine
 
 The frontend uses React 19, TypeScript, Vite, Tailwind CSS 4, React Router, TanStack Query, Zustand, and Zod. React Markdown and KaTeX render answers. React PDF and a locally bundled PDF.js worker render original documents. See the [frontend guide](frontend/README.md) for the architecture, verification and deployment considerations.
 
-[Overview in light mode](docs/images/day3-overview.png) · [Evaluation in dark mode](docs/images/day3-evaluation.png)
+The final interface refinement clarified the overview and sidebar, centered the research composer on the question, and improved answer typography, evidence navigation, benchmark charts, and mobile controls.
+
+Earlier Day 3 captures show the [light overview](docs/images/day3-overview.png) and [dark evaluation dashboard](docs/images/day3-evaluation.png).
 
 ## Local Development
 
@@ -135,7 +137,7 @@ npm run build
 PLAYWRIGHT_CHANNEL=chrome npm run test:e2e
 ```
 
-Day 3 backend regression passed 3,549 tests with eight warnings. Browser coverage uses mocked research APIs. Live smoke checks verified upload, duplicate handling, PDF rendering, semantic search, arXiv search and import, and extracted image delivery with isolated local Qdrant. Live Gemini generation was outside the smoke checks. See [Day 3 verification](docs/day3-progress.md).
+The full Day 3 backend regression passed 3,549 tests with eight warnings. After the final UI refinement, seven Vitest tests and four Playwright tests passed. The separate live acceptance run verified Qdrant Cloud retrieval, Gemini text and multimodal generation, agent execution, arXiv import, citation-to-PDF navigation, and a partial two-paper comparison. [Day 3 verification](docs/day3-progress.md) · [Live acceptance record](docs/day3-live-acceptance.md)
 
 ## Documentation
 
@@ -161,6 +163,9 @@ Day 3 backend regression passed 3,549 tests with eight warnings. Browser coverag
 
 ## Current Limitations
 
+- The document library is browser-local, and research history clears on reload.
+- Comparisons depend on available evidence. Live acceptance returned a partial comparison with two supported findings and six sources.
+- The lazy PDF viewer is about 645 kB minified and triggers Vite's chunk-size warning. PDF.js also loads a separate worker.
 - Visual retrieval uses text-based representations,
   not native image embeddings.
 - Original scientific images are stored locally.
@@ -172,6 +177,10 @@ Day 3 backend regression passed 3,549 tests with eight warnings. Browser coverag
   limited.
 - Hosted service availability depends on provider
   quotas and configuration.
+
+## Day 4 Requirements
+
+Before public deployment, add authentication and document-level authorization for document retrieval and research operations. Put PDFs and extracted visuals in persistent private storage and verify the deployed app end to end, including SPA routing, upload and PDF range handling, provider connectivity, and access enforcement.
 
 ## Author
 
