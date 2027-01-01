@@ -118,8 +118,8 @@ transactions or cross-process storage locking.
 Local visual storage requires a deployment-compatible
 persistence strategy before production hosting.
 
-Multi-paper comparative research and comprehensive
-evaluation remain subsequent milestones.
+Multi-paper comparative research is implemented.
+Comprehensive evaluation remains a subsequent milestone.
 
 External research caching and rate limiting require
 coordination before multi-worker deployment.
@@ -198,3 +198,16 @@ The existing response schema is preserved.
 
 See [Research Discovery](research-discovery.md)
 for configuration, security and deployment limitations.
+
+
+## Multi-Paper Comparison
+
+Comparison API -> Document Resolver -> Query Planner ->
+Independent Retrieval -> Evidence Allocation ->
+Context Builder -> Gemini Generation ->
+Citation Validator -> Evidence Assessor -> Response.
+
+The comparison service reuses existing text retrieval
+and validates paper-specific citation ownership.
+
+See [Multi-Paper Comparison](multi-paper-comparison.md).

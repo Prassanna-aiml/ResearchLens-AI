@@ -256,3 +256,47 @@ Strict citation validation was preserved.
 - No hosted storage durability evaluation.
 
 Comprehensive evaluation remains a subsequent milestone.
+
+
+## Step 21 - Multi-Paper Comparison
+
+| Metric | Result |
+|---|---:|
+| Automated tests passed | 3076 |
+| Additional tests | 764 |
+| Integration tests | 9/9 |
+| Failures | 0 |
+| Warnings | 8 |
+| Regression time | 14.75 seconds |
+| Live scenarios successful across attempts | 4/4 |
+| Executed structural assertions | 24/24 |
+| Indexed papers | 2 |
+| Indexed text vectors | 318 |
+
+### Recovered Experimental Comparison
+
+| Metric | Result |
+|---|---:|
+| Retrieved chunks | 20 |
+| Context chunks | 18 |
+| Cited sources | 7 |
+| Retrieval time | 7589.66 ms |
+| Generation time | 4856.43 ms |
+| Backend total time | 13445.10 ms |
+| Total tokens | 6617 |
+
+Reported successful token usage across four scenarios:
+24,157 tokens.
+
+Two earlier generation attempts returned HTTP 503.
+The scenario later succeeded, but the cause remains unknown.
+
+The recovered scenario was inspected separately without
+rerunning its eight automated acceptance assertions.
+
+Manual inspection identified incorrect attribution of
+background statements and retrieval of generic publication
+checklist guidelines as research limitations.
+
+Structural citation validation does not establish
+scientific correctness or semantic entailment.

@@ -15,8 +15,8 @@ Under active development.
 Advanced text, multimodal and agentic RAG, and arXiv
 research discovery have passed development acceptance.
 
-Multi-paper comparison, comprehensive evaluation,
-frontend integration and deployment remain planned.
+Multi-paper comparison is implemented.
+Comprehensive evaluation, frontend integration and deployment remain planned.
 
 ## Implemented Features
 
@@ -111,6 +111,7 @@ http://localhost:8000/docs
 | POST | /api/v1/documents/upload |
 | POST | /api/v1/research/search |
 | POST | /api/v1/research/import |
+| POST | /api/v1/research/compare |
 | POST | /api/v1/rag/ask |
 | POST | /api/v1/agent/ask |
 | POST | /api/v1/rag/multimodal/ask |
@@ -156,7 +157,7 @@ general production accuracy guarantees.
 - [x] Multimodal intelligence
 - [x] Agentic research workflows
 - [x] arXiv paper discovery
-- [ ] Multi-paper comparison
+- [x] Multi-paper comparison
 - [ ] Comprehensive RAG evaluation framework
 - [ ] Frontend integration
 - [ ] Deployment
@@ -222,7 +223,7 @@ Endpoints:
 
 ## Latest Backend Verification
 
-- 2,312 passing automated tests.
+- 3,076 passing automated tests.
 - 115 targeted citation regression tests.
 - 9/9 final live acceptance checks.
 
@@ -236,3 +237,11 @@ ResearchLens AI is independent and is not endorsed
 by arXiv.
 
 See [Research Discovery](docs/research-discovery.md).
+
+
+## Multi-Paper Comparison
+
+Independent paper retrieval, balanced evidence allocation,
+structured comparison generation and citation ownership validation.
+
+See [Multi-Paper Comparison](docs/multi-paper-comparison.md).
