@@ -134,3 +134,125 @@ also verified during earlier live experiments.
 
 A comprehensive retrieval and generation evaluation
 framework is a planned development milestone.
+
+
+## Step 19 — Agentic RAG Acceptance
+
+| Metric | Result |
+|---|---:|
+| Automated tests passed | 1727 |
+| Live scenarios passed | 4/4 |
+| Acceptance assertions passed | 36/36 |
+
+Corrective retrieval was verified through automated
+tests. Recorded live scenarios used one attempt.
+
+## Step 20 — Research Discovery Acceptance
+
+### Automated Regression
+
+| Metric | Result |
+|---|---:|
+| Automated tests passed | 2312 |
+| Additional tests since Step 19 | 585 |
+| Failures | 0 |
+| Warnings | 8 |
+| Final regression execution time | 14.90 seconds |
+| Targeted citation regression tests | 115 |
+| Final live acceptance checks | 9/9 |
+
+Ruff linting and dependency integrity passed.
+
+### Metadata Discovery and Caching
+
+| Metric | Result |
+|---|---:|
+| Matching papers | 24 |
+| Returned papers | 5 |
+| Uncached service latency | 54.3443 ms |
+| Cached service latency | 0.1603 ms |
+| Observed latency ratio | 339.04x |
+
+Query: Attention Is All You Need.
+Search mode: phrase.
+Search field: title.
+
+The ratio represents one observed cold-cache and
+warm-cache request pair, not a general guarantee.
+
+### Indexed Research Corpus
+
+| Paper | arXiv ID | Pages | Text vectors | Visual vectors |
+|---|---|---:|---:|---:|
+| Attention Is All You Need | 1706.03762v7 | 15 | 66 | 15 |
+| Tensor Product Attention Is All You Need | 2501.06425v7 | 46 | 252 | 46 |
+| Total | — | 61 | 318 | 61 |
+
+The corpus contained 35 visual assets:
+16 figures and 19 tables.
+
+### Final Live Acceptance
+
+| ID | Check | Result |
+|---|---|---|
+| F01 | Backend health | Passed |
+| F02 | Live arXiv discovery | Passed |
+| F03 | Metadata caching | Passed |
+| F04 | PDF import | Passed |
+| F05 | Duplicate document identity | Passed |
+| F06 | Text citation integrity | Passed |
+| F07 | Multimodal RAG | Passed |
+| F08 | Agentic RAG | Passed |
+| F09 | Safe abstention | Passed |
+
+### Latest Live HTTP Timings
+
+| Scenario | Latency |
+|---|---:|
+| Complex text RAG | 6535.53 ms |
+| Multimodal Figure 1 reasoning | 5944.36 ms |
+| Agentic Table 2 reasoning | 3507.08 ms |
+| Unrelated-question abstention | 1692.78 ms |
+| Mean | 4419.94 ms |
+| Median | 4725.72 ms |
+
+These are individual observations, not production
+latency benchmarks.
+
+### Citation Integrity
+
+The final text response retrieved eight chunks
+and returned six cited sources.
+
+Cited identifiers matched returned source identifiers.
+
+The multimodal response cited Figure 1 on page 3.
+
+The agentic response selected the multimodal tool
+and returned Transformer big model BLEU scores
+of 28.4 for English–German and 41.8 for English–French.
+
+The unrelated question returned insufficient_evidence
+with zero used chunks and no sources.
+
+### Partial-Evidence Regression
+
+Strict validation rejected a response mixing valid
+citations with the reserved abstention token.
+
+The updated generation policy returned supported
+findings with six cited sources and an explicit
+limitation for positional encoding.
+
+Strict citation validation was preserved.
+
+### Additional Limitations
+
+- Incomplete complex-question retrieval coverage.
+- No independent citation entailment evaluation.
+- Small evaluation sample.
+- No production distributed rate-limit testing.
+- No automated paper license enforcement.
+- No hosted storage durability evaluation.
+
+Comprehensive evaluation remains a subsequent milestone.

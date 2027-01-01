@@ -118,8 +118,11 @@ transactions or cross-process storage locking.
 Local visual storage requires a deployment-compatible
 persistence strategy before production hosting.
 
-Agentic routing and external research discovery are
-planned subsequent milestones.
+Multi-paper comparative research and comprehensive
+evaluation remain subsequent milestones.
+
+External research caching and rate limiting require
+coordination before multi-worker deployment.
 
 ## Adaptive Research Agent
 
@@ -135,7 +138,9 @@ flowchart TD
     D --> F[Multimodal RAG]
     E --> G[Evidence Assessment]
     F --> G
-    G -->|Corrective retrieval| D
+    G -->|Corrective retrieval| I[Adjust Retrieval Settings]
+    I -->|Reuse text route| E
+    I -->|Reuse multimodal route| F
     G -->|Terminal decision| H[Validated AgentResponse]
 ```
 
@@ -147,3 +152,49 @@ execution budget.
 
 See [Agentic RAG](agentic-rag.md) for the detailed
 workflow, verification results and limitations.
+
+
+## External Research Discovery
+
+```mermaid
+flowchart TD
+    A[Research Search API] --> B[Discovery Service]
+    B --> C[Query Builder and Cache]
+    C --> D[Shared Rate Limiter]
+    D --> E[arXiv Metadata API]
+    E --> F[Secure Atom Parser]
+    F --> G[Search Response]
+
+    H[Research Import API] --> I[Import Service]
+    I --> J[Identifier Validation]
+    J --> K[PDF Downloader]
+    K --> D
+    D --> L[arXiv PDF Endpoint]
+    L --> M[PDF Validation and SHA-256]
+    M --> N[Shared Document Ingestion]
+
+    O[Manual PDF Upload] --> N
+    N --> P[Text Indexing]
+    N --> Q[Optional Visual Indexing]
+    P --> R[Document Response]
+    Q --> R
+```
+
+Metadata search and PDF downloading share a
+process-local rate limiter.
+
+Manual uploads and arXiv imports share the
+same document ingestion service.
+
+## Partial-Evidence Generation
+
+The text RAG generation policy distinguishes
+complete evidence, partial evidence and abstention.
+
+Grouped citations are normalized before strict
+source identifier validation.
+
+The existing response schema is preserved.
+
+See [Research Discovery](research-discovery.md)
+for configuration, security and deployment limitations.

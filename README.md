@@ -12,12 +12,11 @@ Generation (RAG).
 
 Under active development.
 
-The advanced text and multimodal RAG backend is
-implemented and has passed live acceptance testing.
+Advanced text, multimodal and agentic RAG, and arXiv
+research discovery have passed development acceptance.
 
-Agentic workflows, paper discovery, multi-paper
-comparison, frontend integration, and deployment
-remain planned milestones.
+Multi-paper comparison, comprehensive evaluation,
+frontend integration and deployment remain planned.
 
 ## Implemented Features
 
@@ -65,14 +64,15 @@ remain planned milestones.
 | Rank fusion | RRF |
 | Reranking | MS MARCO MiniLM Cross-Encoder |
 | Generation | Google Gemini |
+| Agent orchestration | LangGraph |
+| Research discovery | arXiv API, HTTPX |
+| Secure XML parsing | defusedxml |
 | Testing | pytest, pytest-cov |
 | Code quality | Ruff |
 | Version control | Git, GitHub |
 
 ### Planned Technologies
 
-- LangGraph for agentic research workflows
-- arXiv for research discovery
 - React, TypeScript, and Tailwind CSS
 - Vercel or equivalent frontend hosting
 
@@ -109,6 +109,10 @@ http://localhost:8000/docs
 | Method | Endpoint |
 |---|---|
 | POST | /api/v1/documents/upload |
+| POST | /api/v1/research/search |
+| POST | /api/v1/research/import |
+| POST | /api/v1/rag/ask |
+| POST | /api/v1/agent/ask |
 | POST | /api/v1/rag/multimodal/ask |
 | GET | /api/v1/documents/{document_id}/visuals |
 | GET | /api/v1/documents/{document_id}/visuals/{asset_id} |
@@ -140,6 +144,8 @@ general production accuracy guarantees.
 - [Backend Architecture](docs/architecture.md)
 - [Multimodal RAG](docs/multimodal.md)
 - [Evaluation Results](docs/evaluation.md)
+- [Agentic RAG](docs/agentic-rag.md)
+- [Research Discovery](docs/research-discovery.md)
 
 ## Development Roadmap
 
@@ -148,8 +154,8 @@ general production accuracy guarantees.
 - [x] Advanced hybrid retrieval
 - [x] Section-aware chunking
 - [x] Multimodal intelligence
-- [ ] Agentic research workflows
-- [ ] arXiv paper discovery
+- [x] Agentic research workflows
+- [x] arXiv paper discovery
 - [ ] Multi-paper comparison
 - [ ] Comprehensive RAG evaluation framework
 - [ ] Frontend integration
@@ -195,3 +201,38 @@ four successful live agentic acceptance scenarios.
 
 See [Agentic RAG Architecture](docs/agentic-rag.md)
 for implementation details and limitations.
+
+
+## Research Discovery
+
+- Keyword and phrase search.
+- Author, title, abstract and category filters.
+- Pagination and sorting.
+- Metadata caching and request coalescing.
+- Shared upstream rate limiting.
+- Secure XML parsing.
+- Validated PDF downloading.
+- Shared text and multimodal ingestion.
+- Content-based duplicate document identity.
+
+Endpoints:
+
+- POST /api/v1/research/search
+- POST /api/v1/research/import
+
+## Latest Backend Verification
+
+- 2,312 passing automated tests.
+- 115 targeted citation regression tests.
+- 9/9 final live acceptance checks.
+
+These are development acceptance measurements,
+not production accuracy guarantees.
+
+Public deployment requires aggregate rate limiting,
+license-aware access and durable visual storage.
+
+ResearchLens AI is independent and is not endorsed
+by arXiv.
+
+See [Research Discovery](docs/research-discovery.md).
