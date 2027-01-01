@@ -107,9 +107,14 @@ function Retrieval({ title, rows }: { title: string; rows: RetrievalRow[] }) {
   const cutoffs = Object.keys(rows[0].cutoffs);
   const rankingK = cutoffs.includes("5") ? "5" : cutoffs.at(-1)!;
   return (
-    <section className="surface">
+    <section className="surface benchmark-table">
       <h2>{title}</h2>
-      <div className="table-scroll">
+      <div
+        className="table-scroll"
+        role="region"
+        tabIndex={0}
+        aria-label={title}
+      >
         <table>
           <thead>
             <tr>
@@ -152,13 +157,20 @@ export default function Evaluation() {
         Recorded benchmarks from dataset v{data.version} · {data.cases}{" "}
         questions · {data.papers} papers
       </PageHeading>
-      <section className="surface">
-        <h2>Text evidence recall</h2>
+      <section className="surface recall-chart" aria-labelledby="recall-title">
+        <h2 id="recall-title">Text evidence recall</h2>
         <p className="muted">
           Recall@5 by recorded retrieval configuration · {data.text[0].n}{" "}
           questions per strategy
         </p>
-        <ul className="plain-list">
+        <div className="recall-axis" aria-hidden="true">
+          <span>0%</span>
+          <span>25%</span>
+          <span>50%</span>
+          <span>75%</span>
+          <span>100%</span>
+        </div>
+        <ul className="plain-list recall-series">
           {data.text.map((row) => (
             <li className="metric-bar" key={row.strategy}>
               <span>{name(row.strategy)}</span>
@@ -181,7 +193,7 @@ export default function Evaluation() {
       />
       <div className="benchmark-grid">
         {groups.map(([key, title, sample, unit, metrics]) => (
-          <section className="surface" key={key}>
+          <section className="benchmark-summary" key={key}>
             <h2>{title}</h2>
             <p className="muted">
               {data.metrics[key][sample]} {unit}
@@ -197,14 +209,19 @@ export default function Evaluation() {
           </section>
         ))}
       </div>
-      <section className="surface">
+      <section className="surface benchmark-table">
         <h2>Pipeline latency and token usage</h2>
         <p className="muted">
           {data.tokenTotals.total_tokens.toLocaleString()} reported tokens
           across {data.tokenTotals.available_samples} requests. Token usage
           unavailable for {data.tokenTotals.missing_samples} requests.
         </p>
-        <div className="table-scroll">
+        <div
+          className="table-scroll"
+          role="region"
+          tabIndex={0}
+          aria-label="Pipeline latency and token usage"
+        >
           <table>
             <thead>
               <tr>

@@ -9,12 +9,15 @@ import { useWorkspace } from "../../stores/workspace";
 
 export function CitationButtons({ sources }: { sources: Source[] }) {
   const inspect = useWorkspace((state) => state.inspect);
+  const evidence = useWorkspace((state) => state.evidence);
   return (
-    <div className="actions">
+    <div className="actions citation-list">
       {sources.map((source) => (
         <button
           className="citation"
           key={source.source_id}
+          aria-controls="evidence-inspector"
+          aria-current={evidence === source ? "true" : undefined}
           onClick={() => inspect(source)}
         >
           Source {source.source_id}
@@ -32,6 +35,7 @@ export default function AnswerMarkdown({
   sources: Source[];
 }) {
   const inspect = useWorkspace((state) => state.inspect);
+  const evidence = useWorkspace((state) => state.evidence);
   const byId = new Map(
     sources.map((source) => [String(source.source_id), source]),
   );
@@ -84,8 +88,10 @@ export default function AnswerMarkdown({
               byId.get(href.slice("#research-source-".length));
             return source ? (
               <button
-                className="citation"
+                className="citation citation-inline"
                 aria-label={`Inspect source ${source.source_id}`}
+                aria-controls="evidence-inspector"
+                aria-current={evidence === source ? "true" : undefined}
                 onClick={() => inspect(source)}
               >
                 {children}

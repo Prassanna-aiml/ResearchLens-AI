@@ -1,4 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
+import { ArrowUpRight, FilePenLine, Layers3 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import {
   Empty,
@@ -48,7 +49,8 @@ export default function Research() {
         Ask a question across your selected papers.
       </PageHeading>
       <form
-        className="surface composer"
+        className="surface composer research-composer"
+        aria-busy={mutation.isPending}
         onSubmit={(event) => {
           event.preventDefault();
           if (canAsk && !mutation.isPending)
@@ -58,9 +60,10 @@ export default function Research() {
             });
         }}
       >
-        <PaperPicker />
-        <label>
-          Research question
+        <label className="question-draft">
+          <span>
+            <FilePenLine size={17} aria-hidden="true" /> Research question
+          </span>
           <textarea
             rows={3}
             maxLength={2000}
@@ -70,7 +73,8 @@ export default function Research() {
             required
           />
         </label>
-        <div className="toolbar">
+        <PaperPicker />
+        <div className="composer-controls">
           <label>
             Research mode
             <select
@@ -82,44 +86,49 @@ export default function Research() {
               <option value="agent">Agent research</option>
             </select>
           </label>
-          <button className="primary" disabled={!canAsk || mutation.isPending}>
-            Ask question
-          </button>
-          <button
-            type="button"
-            disabled={!selected.length || mutation.isPending}
-            onClick={() =>
-              setQuestion(
-                "Summarize the selected papers, including their methods, main findings, and limitations.",
-              )
-            }
-          >
-            Draft summary question
-          </button>
-          {mutation.isPending && (
+          <div className="composer-actions">
             <button
               type="button"
-              onClick={() => {
-                controller.current?.abort();
-                mutation.reset();
-              }}
+              disabled={!selected.length || mutation.isPending}
+              onClick={() =>
+                setQuestion(
+                  "Summarize the selected papers, including their methods, main findings, and limitations.",
+                )
+              }
             >
-              Cancel request
+              Draft summary question
             </button>
-          )}
-          {exchange && (
+            {mutation.isPending && (
+              <button
+                type="button"
+                onClick={() => {
+                  controller.current?.abort();
+                  mutation.reset();
+                }}
+              >
+                Cancel request
+              </button>
+            )}
+            {exchange && (
+              <button
+                type="button"
+                disabled={mutation.isPending}
+                onClick={() => {
+                  open(null);
+                  setQuestion("");
+                  mutation.reset();
+                }}
+              >
+                New question
+              </button>
+            )}
             <button
-              type="button"
-              disabled={mutation.isPending}
-              onClick={() => {
-                open(null);
-                setQuestion("");
-                mutation.reset();
-              }}
+              className="primary"
+              disabled={!canAsk || mutation.isPending}
             >
-              New question
+              Ask question <ArrowUpRight size={16} aria-hidden="true" />
             </button>
-          )}
+          </div>
         </div>
       </form>
       {mutation.isPending && (
@@ -138,17 +147,25 @@ export default function Research() {
       )}
       {answer && (
         <section className="surface answer">
-          <p className="eyebrow">
-            {answer.status.replaceAll("_", " ")} ·{" "}
-            {Math.round(answer.total_time_ms)} ms
-          </p>
-          <h2>{answer.question}</h2>
+          <header className="answer-header">
+            <p className="answer-meta">
+              <span data-status={answer.status}>
+                {answer.status.replaceAll("_", " ")}
+              </span>
+              <span>
+                {Math.round(answer.total_time_ms).toLocaleString()} ms
+              </span>
+            </p>
+            <h2>{answer.question}</h2>
+          </header>
           <AnswerMarkdown text={answer.answer} sources={answer.sources} />
           {answer.sources.length > 0 && (
-            <>
-              <h3>Evidence sources</h3>
+            <footer className="answer-sources">
+              <h3>
+                <Layers3 size={16} aria-hidden="true" /> Evidence sources
+              </h3>
               <CitationButtons sources={answer.sources} />
-            </>
+            </footer>
           )}
         </section>
       )}

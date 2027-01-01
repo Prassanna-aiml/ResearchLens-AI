@@ -1,10 +1,12 @@
 import {
   Activity,
   BookOpen,
+  ChevronRight,
   Compass,
   FileText,
   FlaskConical,
   GitCompareArrows,
+  History,
   LayoutDashboard,
   Menu,
   Moon,
@@ -46,6 +48,7 @@ export default function Shell({ inspector }: { inspector?: ReactNode }) {
     library,
     selected,
     exchanges,
+    activeExchange,
     openExchange,
     inspectorOpen,
     toggleInspector,
@@ -80,25 +83,10 @@ export default function Shell({ inspector }: { inspector?: ReactNode }) {
           </NavLink>
         ))}
       </nav>
-      {library.length > 0 && (
-        <details className="sidebar-section">
-          <summary>Library papers</summary>
-          <ul className="plain-list sidebar-papers">
-            {library.map((paper) => (
-              <li key={paper.document_id}>
-                <Link
-                  to={`/reader/${paper.document_id}`}
-                  onClick={() => setMobileNav(false)}
-                >
-                  {paperTitle(paper)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
       <div className="sidebar-section">
-        <h2>Selected papers</h2>
+        <h2>
+          Selected papers <span>{selected.length}</span>
+        </h2>
         {selected.length ? (
           library
             .filter((paper) => selected.includes(paper.document_id))
@@ -108,11 +96,33 @@ export default function Shell({ inspector }: { inspector?: ReactNode }) {
                 to={`/reader/${paper.document_id}`}
                 onClick={() => setMobileNav(false)}
               >
+                <FileText size={14} aria-hidden="true" />
                 {paperTitle(paper)}
               </Link>
             ))
         ) : (
           <p>Choose papers in the library.</p>
+        )}
+        {library.length > 0 && (
+          <details className="sidebar-catalog">
+            <summary>
+              <ChevronRight size={14} aria-hidden="true" /> All library papers{" "}
+              <span>{library.length}</span>
+            </summary>
+            <ul className="plain-list sidebar-papers">
+              {library.map((paper) => (
+                <li key={paper.document_id}>
+                  <Link
+                    to={`/reader/${paper.document_id}`}
+                    onClick={() => setMobileNav(false)}
+                  >
+                    <FileText size={14} aria-hidden="true" />
+                    {paperTitle(paper)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </details>
         )}
       </div>
       <div className="sidebar-section">
@@ -121,12 +131,19 @@ export default function Shell({ inspector }: { inspector?: ReactNode }) {
           exchanges.map((exchange) => (
             <button
               key={exchange.id}
+              aria-current={
+                location.pathname === "/research" &&
+                activeExchange === exchange.id
+                  ? "true"
+                  : undefined
+              }
               onClick={() => {
                 openExchange(exchange.id);
                 setMobileNav(false);
                 void navigate("/research");
               }}
             >
+              <History size={14} aria-hidden="true" />
               {exchange.input.query}
             </button>
           ))
@@ -146,9 +163,12 @@ export default function Shell({ inspector }: { inspector?: ReactNode }) {
         <PanelRight size={17} /> Evidence inspector
       </h2>
       {inspector ?? (
-        <Empty title="No evidence selected">
-          Open a citation from a research answer to inspect its source.
-        </Empty>
+        <div className="inspector-empty">
+          <BookOpen size={26} strokeWidth={1.45} aria-hidden="true" />
+          <Empty title="No evidence selected">
+            Open a citation from a research answer to inspect its source.
+          </Empty>
+        </div>
       )}
     </aside>
   );
@@ -170,8 +190,12 @@ export default function Shell({ inspector }: { inspector?: ReactNode }) {
           <Menu size={20} />
         </button>
         <Link className="brand" to="/">
-          <img src="/favicon.svg" alt="" width="34" height="34" /> ResearchLens{" "}
-          <span>AI</span>
+          <span className="brand-mark" aria-hidden="true">
+            <img src="/favicon.svg" alt="" width="34" height="34" />
+          </span>
+          <span className="brand-name">
+            ResearchLens <span>AI</span>
+          </span>
         </Link>
         <div className="top-actions">
           <button

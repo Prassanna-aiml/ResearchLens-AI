@@ -41,6 +41,7 @@ export function Failure({
 export function Pending({ children = "Loading…" }: { children?: ReactNode }) {
   return (
     <p className="pending" role="status">
+      <span aria-hidden="true" />
       {children}
     </p>
   );

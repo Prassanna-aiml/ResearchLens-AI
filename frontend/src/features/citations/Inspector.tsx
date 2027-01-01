@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState } from "react";
+import { ArrowUpRight, FileText } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Empty, Pending } from "../../components/shared/States";
 import { paperTitle, useWorkspace } from "../../stores/workspace";
@@ -33,25 +34,48 @@ export default function Inspector() {
       </Empty>
     );
   if ("asset" in source)
-    return <VisualEvidence key={source.asset.asset_id} asset={source.asset} />;
+    return (
+      <article className="evidence-document">
+        <p className="evidence-meta">
+          <span>Source {source.source_id}</span>
+          <span>Page {source.asset.page_number}</span>
+        </p>
+        <VisualEvidence key={source.asset.asset_id} asset={source.asset} />
+      </article>
+    );
   const paper = library.find((item) => item.document_id === source.document_id);
   return (
-    <article>
-      <p className="eyebrow">
-        Source {source.source_id} · Page {source.page_number}
+    <article className="evidence-document">
+      <p className="evidence-meta">
+        <span>Source {source.source_id}</span>
+        <span>
+          <FileText size={13} aria-hidden="true" /> Page {source.page_number}
+        </span>
       </p>
-      <h3>{paper ? paperTitle(paper) : source.filename}</h3>
+      <h3 className="evidence-title">
+        {paper ? paperTitle(paper) : source.filename}
+      </h3>
       {paper?.metadata.author && (
         <p className="muted">{paper.metadata.author}</p>
       )}
-      <p className="muted">
+      <p className="evidence-section">
         {source.section?.path.join(" › ") || "Section unavailable"}
       </p>
-      <blockquote className="excerpt">{source.text}</blockquote>
+      <div className="evidence-excerpt">
+        <h4>Evidence excerpt</h4>
+        <blockquote
+          className="excerpt"
+          tabIndex={0}
+          aria-label="Evidence excerpt"
+        >
+          {source.text}
+        </blockquote>
+      </div>
       <Link
+        className="action-link evidence-link"
         to={`/reader/${encodeURIComponent(source.document_id)}?page=${source.page_number}`}
       >
-        Open cited PDF page
+        Open cited PDF page <ArrowUpRight size={15} aria-hidden="true" />
       </Link>
       <PdfPreview
         key={`${source.document_id}:${source.page_number}`}
