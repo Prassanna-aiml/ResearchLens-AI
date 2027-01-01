@@ -447,6 +447,8 @@ class ScientificTableExtractor:
         file_bytes: bytes,
         document_id: str,
         filename: str,
+        *,
+        content_sha256: str | None = None,
     ) -> tuple[
         TableExtractionResult,
         list[ExtractedTable],
@@ -472,7 +474,7 @@ class ScientificTableExtractor:
 
         if (
             hashlib.sha256(file_bytes).hexdigest()
-            != document_id
+            != (content_sha256 or document_id)
         ):
             raise ValueError(
                 "Document ID does not match PDF content."

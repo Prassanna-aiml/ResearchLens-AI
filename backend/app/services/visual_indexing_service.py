@@ -238,12 +238,11 @@ class VisualIndexingService:
                 **metrics,
             )
 
-        except Exception:  # noqa: BLE001 - visual ingestion reports partial failure
+        except Exception as exc:  # noqa: BLE001 - visual ingestion reports partial failure
             logger.warning(
-                "Visual ingestion failed at stage %s "
-                "for document %s",
+                "Visual ingestion failed at stage %s: %s",
                 stage,
-                parsed_document.document_id,
+                type(exc).__name__,
             )
 
             metrics[f"{stage}_time_ms"] = (

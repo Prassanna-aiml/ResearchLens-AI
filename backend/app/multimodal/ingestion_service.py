@@ -100,10 +100,18 @@ class MultimodalIngestionService:
                 "Parsed document identity mismatch."
             )
 
+        # Workspace IDs are authorization identifiers. The independently
+        # computed content digest still verifies bytes at each extractor.
+        integrity = (
+            {"content_sha256": parsed.content_sha256}
+            if parsed.content_sha256 is not None
+            else {}
+        )
         _, raster_assets = self.renderer.extract(
             file_bytes,
             document_id,
             filename,
+            **integrity,
         )
 
         with pymupdf.open(
@@ -133,6 +141,7 @@ class MultimodalIngestionService:
                 filename,
                 raster_assets,
                 matches,
+                **integrity,
             )
         )
 
@@ -142,6 +151,7 @@ class MultimodalIngestionService:
                 document_id,
                 filename,
                 existing_assets=grouped_result.assets,
+                **integrity,
             )
         )
 
@@ -150,6 +160,7 @@ class MultimodalIngestionService:
                 file_bytes,
                 document_id,
                 filename,
+                **integrity,
             )
         )
 

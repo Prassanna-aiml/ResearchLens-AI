@@ -133,6 +133,8 @@ class FigureGrouper:
         filename: str,
         extracted: list[ExtractedVisual],
         matches: dict[str, CaptionMatch],
+        *,
+        content_sha256: str | None = None,
     ) -> tuple[
         VisualExtractionResult,
         list[GroupedVisual],
@@ -141,7 +143,7 @@ class FigureGrouper:
 
         if hashlib.sha256(
             file_bytes
-        ).hexdigest() != document_id:
+        ).hexdigest() != (content_sha256 or document_id):
             raise ValueError(
                 "Document ID does not match PDF content."
             )

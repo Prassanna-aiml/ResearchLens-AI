@@ -50,7 +50,8 @@ class DocumentService:
     ) -> tuple[ParsedDocument, bool]:
         self.validate_document(filename, file_bytes)
 
-        document_id = document_id or self.generate_document_id(file_bytes)
+        content_sha256 = self.generate_document_id(file_bytes)
+        document_id = document_id or content_sha256
         if len(document_id) != 64 or any(
             c not in "0123456789abcdef" for c in document_id
         ):
@@ -65,6 +66,11 @@ class DocumentService:
             document_id=document_id,
             filename=filename,
         )
+
+        if document_id != content_sha256:
+            parsed_document = parsed_document.model_copy(
+                update={"content_sha256": content_sha256}
+            )
 
         if not duplicate:
             with NamedTemporaryFile(dir=self.upload_dir, delete=False) as output:

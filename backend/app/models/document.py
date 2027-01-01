@@ -24,6 +24,7 @@ class DocumentMetadata(BaseModel):
 
 class ParsedDocument(BaseModel):
     document_id: str
+    content_sha256: str | None = Field(default=None, exclude=True)
     filename: str
     metadata: DocumentMetadata
     page_count: int

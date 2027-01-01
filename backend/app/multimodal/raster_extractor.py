@@ -180,6 +180,8 @@ class RasterImageExtractor:
         file_bytes: bytes,
         document_id: str,
         filename: str,
+        *,
+        content_sha256: str | None = None,
     ) -> tuple[
         VisualExtractionResult,
         list[ExtractedVisual],
@@ -202,7 +204,7 @@ class RasterImageExtractor:
             file_bytes
         ).hexdigest()
 
-        if document_id != expected_id:
+        if (content_sha256 or document_id) != expected_id:
             raise ValueError(
                 "Document ID does not match PDF content."
             )

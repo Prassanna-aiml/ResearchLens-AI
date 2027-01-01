@@ -374,6 +374,8 @@ class VectorFigureExtractor:
         document_id: str,
         filename: str,
         existing_assets: list[VisualAsset] | None = None,
+        *,
+        content_sha256: str | None = None,
     ) -> tuple[
         VisualExtractionResult,
         list[ExtractedVisual],
@@ -399,7 +401,7 @@ class VectorFigureExtractor:
 
         if (
             hashlib.sha256(file_bytes).hexdigest()
-            != document_id
+            != (content_sha256 or document_id)
         ):
             raise ValueError(
                 "Document ID does not match PDF content."

@@ -2,6 +2,7 @@ import pymupdf
 
 from app.core.config import settings
 from app.main import app
+from app.workspace.store import workspace_store
 from tests.workspace_client import WorkspaceClient
 
 
@@ -79,6 +80,22 @@ def test_private_workspace_survives_restart_and_scopes_retrieval(tmp_path, monke
         assert {hit["document_id"] for hit in ranked.json()["results"]} == {
             other["document_id"]
         }
+        abstention = alice.post(
+            f"{base}/rag/ask",
+            json={
+                "query": "Does this paper prove perpetual motion?",
+                "score_threshold": 1,
+            },
+        )
+        assert abstention.status_code == 200
+        assert abstention.json()["status"] == "insufficient_evidence"
+        assert (
+            alice.get(f"{base}/workspace/exchanges").json()[0]["id"]
+            == abstention.json()["exchange_id"]
+        )
+        assert bob.get(f"{base}/workspace/exchanges").json() == []
+        oversized = bob.post(f"{base}/search/semantic", content=b"x" * 65537)
+        assert oversized.status_code == 413
         persisted_cookies = dict(alice.cookies)
 
     with WorkspaceClient(app, cookies=persisted_cookies) as restarted:
@@ -92,6 +109,10 @@ def test_private_workspace_survives_restart_and_scopes_retrieval(tmp_path, monke
         )
         assert partial.status_code == 206
         assert partial.content == b"%PDF-"
+        assert (
+            restarted.get(f"{base}/workspace/exchanges").json()[0]["id"]
+            == abstention.json()["exchange_id"]
+        )
         assert restarted.post(f"{base}/auth/logout").status_code == 200
         assert restarted.get(f"{base}/auth/session").status_code == 401
         assert (
@@ -106,3 +127,7 @@ def test_private_workspace_survives_restart_and_scopes_retrieval(tmp_path, monke
         )
         assert restarted.post(f"{base}/auth/login", json=credentials).status_code == 200
         assert restarted.get(f"{base}/auth/session").status_code == 200
+
+        with workspace_store().connect() as db:
+            db.execute("UPDATE sessions SET expires_at = 0")
+        assert restarted.get(f"{base}/auth/session").status_code == 401

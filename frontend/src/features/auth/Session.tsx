@@ -29,21 +29,30 @@ const exchanges = z.array(
     answer: z.union([agent, multimodal, rag]),
   }),
 );
-async function restoreWorkspace(signal?: AbortSignal) {
+let workspaceOwner: string | null = null;
+
+async function restoreWorkspace(owner: string, signal?: AbortSignal) {
   const [papers, history] = await Promise.all([
     request("/workspace/documents", catalog, signal),
     request("/workspace/exchanges", exchanges, signal),
   ]);
-  if (!signal?.aborted) useWorkspace.getState().loadWorkspace(papers, history);
+  if (signal?.aborted) return;
+  if (workspaceOwner !== owner) useWorkspace.getState().clearWorkspace();
+  workspaceOwner = owner;
+  useWorkspace.getState().loadWorkspace(papers, history);
 }
 
 async function restoreSession(signal?: AbortSignal) {
   try {
     const user = await request("/auth/session", account, signal);
-    await restoreWorkspace(signal);
+    await restoreWorkspace(user.id, signal);
     return user;
   } catch (error) {
-    if (error instanceof ApiError && error.status === 401) return null;
+    if (error instanceof ApiError && error.status === 401) {
+      workspaceOwner = null;
+      useWorkspace.getState().clearWorkspace();
+      return null;
+    }
     throw error;
   }
 }
@@ -150,7 +159,7 @@ export default function Session({ children }: { children: ReactNode }) {
     queryKey: sessionKey,
     queryFn: ({ signal }) => restoreSession(signal),
     retry: false,
-    refetchOnWindowFocus: false,
+    refetchOnWindowFocus: "always",
     staleTime: Infinity,
   });
   useEffect(() => {
