@@ -1,0 +1,211 @@
+import {
+  Activity,
+  BookOpen,
+  Compass,
+  FileText,
+  FlaskConical,
+  GitCompareArrows,
+  LayoutDashboard,
+  Menu,
+  Moon,
+  PanelRight,
+  Settings,
+  Sun,
+} from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Group, Panel, Separator } from "react-resizable-panels";
+import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import { paperTitle, useWorkspace } from "../../stores/workspace";
+import { Empty } from "../shared/States";
+
+const navigation = [
+  ["/", "Overview", LayoutDashboard],
+  ["/library", "Library", BookOpen],
+  ["/discover", "Discover", Compass],
+  ["/research", "Research", FlaskConical],
+  ["/reader", "Paper reader", FileText],
+  ["/compare", "Compare", GitCompareArrows],
+  ["/evaluation", "Evaluation", Activity],
+  ["/settings", "Settings", Settings],
+] as const;
+
+export default function Shell({ inspector }: { inspector?: ReactNode }) {
+  const [mobileNav, setMobileNav] = useState(false);
+  const [desktop, setDesktop] = useState(
+    () => matchMedia("(min-width: 1050px)").matches,
+  );
+  const {
+    library,
+    selected,
+    exchanges,
+    openExchange,
+    inspectorOpen,
+    toggleInspector,
+    theme,
+    setTheme,
+  } = useWorkspace();
+  const navigate = useNavigate();
+  useEffect(() => {
+    const media = matchMedia("(min-width: 1050px)");
+    const update = () => setDesktop(media.matches);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  const sidebar = (
+    <aside className="sidebar">
+      <nav aria-label="Workspace navigation">
+        {navigation.map(([path, label, Icon]) => (
+          <NavLink
+            key={path}
+            to={path}
+            end={path === "/"}
+            onClick={() => setMobileNav(false)}
+          >
+            <Icon size={17} />
+            {label}
+          </NavLink>
+        ))}
+      </nav>
+      <div className="sidebar-section">
+        <h2>Selected papers</h2>
+        {selected.length ? (
+          library
+            .filter((paper) => selected.includes(paper.document_id))
+            .map((paper) => (
+              <Link
+                key={paper.document_id}
+                to={`/reader/${paper.document_id}`}
+                onClick={() => setMobileNav(false)}
+              >
+                {paperTitle(paper)}
+              </Link>
+            ))
+        ) : (
+          <p>Choose papers in the library.</p>
+        )}
+      </div>
+      <div className="sidebar-section">
+        <h2>Research history</h2>
+        {exchanges.length ? (
+          exchanges.map((exchange) => (
+            <button
+              key={exchange.id}
+              onClick={() => {
+                openExchange(exchange.id);
+                setMobileNav(false);
+                void navigate("/research");
+              }}
+            >
+              {exchange.input.query}
+            </button>
+          ))
+        ) : (
+          <p>Answers from this session appear here.</p>
+        )}
+      </div>
+    </aside>
+  );
+  const evidence = (
+    <aside
+      className="inspector"
+      id="evidence-inspector"
+      aria-label="Evidence inspector"
+    >
+      <h2>
+        <PanelRight size={17} /> Evidence inspector
+      </h2>
+      {inspector ?? (
+        <Empty title="No evidence selected">
+          Open a citation from a research answer to inspect its source.
+        </Empty>
+      )}
+    </aside>
+  );
+  return (
+    <div className="app">
+      <a className="skip" href="#main-content">
+        Skip to content
+      </a>
+      <header className="topbar">
+        {!desktop && (
+          <button
+            className="icon-button"
+            aria-label="Toggle navigation"
+            aria-expanded={mobileNav}
+            onClick={() => setMobileNav(!mobileNav)}
+          >
+            <Menu size={20} />
+          </button>
+        )}
+        <Link className="brand" to="/">
+          <img src="/favicon.svg" alt="" width="34" height="34" /> ResearchLens{" "}
+          <span>AI</span>
+        </Link>
+        <div className="top-actions">
+          <button
+            className="icon-button"
+            aria-label={
+              theme === "light"
+                ? "Switch to dark theme"
+                : "Switch to light theme"
+            }
+            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+          >
+            {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
+          </button>
+          <button
+            className="icon-button"
+            aria-label="Toggle evidence inspector"
+            aria-expanded={inspectorOpen}
+            onClick={toggleInspector}
+          >
+            <PanelRight size={19} />
+          </button>
+        </div>
+      </header>
+      <Group
+        className="workspace"
+        orientation={desktop ? "horizontal" : "vertical"}
+      >
+        {(desktop || mobileNav) && (
+          <Panel
+            id="navigation"
+            defaultSize={desktop ? 218 : "38%"}
+            minSize={desktop ? 175 : "18%"}
+            maxSize={desktop ? 320 : "64%"}
+          >
+            {sidebar}
+          </Panel>
+        )}
+        {(desktop || mobileNav) && (
+          <Separator className="separator" aria-label="Resize navigation" />
+        )}
+        <Panel id="canvas" minSize={desktop ? 390 : "25%"}>
+          <main className="canvas" id="main-content" tabIndex={-1}>
+            <Outlet />
+          </main>
+        </Panel>
+        {inspectorOpen && (desktop || inspector) && (
+          <Separator
+            className="separator"
+            aria-label="Resize evidence inspector"
+          />
+        )}
+        {inspectorOpen && (desktop || inspector) && (
+          <Panel
+            id="inspector"
+            defaultSize={desktop ? 310 : "37%"}
+            minSize={desktop ? 240 : "18%"}
+            maxSize={desktop ? 560 : "60%"}
+          >
+            {evidence}
+          </Panel>
+        )}
+      </Group>
+    </div>
+  );
+}

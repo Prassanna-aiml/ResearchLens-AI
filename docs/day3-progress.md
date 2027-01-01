@@ -6,3 +6,5 @@
 - Phase 1 verified with TypeScript, Oxlint, production build and three API contract tests. Installed dependencies and lockfile were reused.
 - Latest prior commit is `8b33263`. Current milestone commit contains this update.
 - Outstanding phases 2–6.
+- Phase 2 verified with TypeScript, Oxlint, three tests and production build. Added the responsive split workspace, theme preferences, health-backed overview, and original identity. Feature routes will be connected in phases 3–5.
+- Phase 1 commit `2ba4de2`. Outstanding phases 3–6.
