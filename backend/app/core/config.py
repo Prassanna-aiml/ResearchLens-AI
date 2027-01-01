@@ -1,5 +1,6 @@
 from functools import lru_cache
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -26,6 +27,7 @@ class Settings(BaseSettings):
     # Qdrant configuration
     QDRANT_URL: str = ""
     QDRANT_API_KEY: str = ""
+    QDRANT_PATH: Path | None = None
     QDRANT_COLLECTION: str = "researchlens_papers_section_v1"
 
     # Document ingestion settings
@@ -63,13 +65,12 @@ class Settings(BaseSettings):
     RERANKER_MAX_LENGTH: int = 512
     RERANKER_CANDIDATE_TOP_K: int = 20
 
-
-
     # Gemini LLM settings
     GEMINI_MODEL: str = "gemini-3.5-flash-lite"
     GEMINI_TEMPERATURE: float = 0.2
     GEMINI_MAX_OUTPUT_TOKENS: int = 4096
     GEMINI_TIMEOUT_MS: int = 60000
+    GEMINI_ATTEMPTS: int = 2
 
     # RAG settings
     RAG_MAX_CONTEXT_CHARS: int = 24000
@@ -79,7 +80,34 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         case_sensitive=True,
         extra="ignore",
+        hide_input_in_errors=True,
     )
+
+    def configuration_errors(self) -> list[str]:
+        errors = []
+        if not self.GEMINI_API_KEY.strip() or not self.GEMINI_MODEL.strip():
+            errors.append("Configure GEMINI_API_KEY and GEMINI_MODEL.")
+        if self.QDRANT_PATH is None:
+            if not self.QDRANT_URL or not self.QDRANT_API_KEY:
+                errors.append(
+                    "Configure QDRANT_URL and QDRANT_API_KEY, or QDRANT_PATH."
+                )
+            else:
+                try:
+                    endpoint = urlsplit(self.QDRANT_URL)
+                    secure = (
+                        endpoint.scheme == "https"
+                        and endpoint.hostname
+                        and not (endpoint.username or endpoint.password)
+                        and not (endpoint.query or endpoint.fragment)
+                    )
+                except ValueError:
+                    secure = False
+                if not secure:
+                    errors.append(
+                        "QDRANT_URL must be an HTTPS endpoint without credentials."
+                    )
+        return errors
 
 
 @lru_cache

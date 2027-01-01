@@ -7,6 +7,11 @@ from app.core.config import settings
 
 @lru_cache(maxsize=1)
 def get_qdrant_client() -> QdrantClient:
+    if settings.QDRANT_PATH is not None:
+        return QdrantClient(
+            path=str(settings.QDRANT_PATH), force_disable_check_same_thread=True
+        )
+
     if not settings.QDRANT_URL:
         raise RuntimeError("QDRANT_URL is not configured.")
 

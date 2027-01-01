@@ -1,6 +1,6 @@
 # Day 4 production engineering
 
-**Current phase** — Phase 0 audit recorded. Phase 1 provider verification is next.
+**Current phase** — Phase 1 verified. Phase 2 persistence is next.
 
 **Baseline** — Clean `main` and local `origin/main` matched Day 3 closure at `4f8902289fd614b886a58aa676db34c6a993937f`. Local Git evidence does not verify GitHub independently. Day 1 and Day 2 implementation history is recorded in Git and the architecture and feature guides. [Day 3 verification](day3-progress.md) · [Live results](day3-live-acceptance.md) · [Architecture](architecture.md)
 
@@ -39,3 +39,12 @@ VERIFIED denotes an evidenced result in the environment identified in the row. P
 ## Resume
 
 Run `git status --short --branch` and `git log -5 --oneline`. The Phase 0 commit is the commit introducing this file. Continue with configuration validation and minimal provider probes using `backend/researchai`. Use `frontend/` for npm commands. Keep existing secrets and data in place. Public deployment and pushing require explicit approval.
+
+## Phase 1 provider and configuration results
+
+- Configured Gemini credential authenticated for metadata and the configured model was found. Text and image generation retain Day 3 live evidence. Fresh generation is pending confirmation that the configured project uses unpaid quota. API metadata does not establish billing status.
+- Configured Qdrant Cloud credential authenticated. The existing collection uses cosine at dimension 384 and returned a ranked result. No new cloud vectors were written. Readiness checks configuration without contacting AI providers.
+- One live arXiv search and a public PDF download completed. Full import was deferred to private-ingestion verification.
+- Offline CPU smoke run measured 2.02 s through embedding model initialization, 0.07 s for one embedding, 0.03 s for cross-encoder load, 0.07 s for two pairs and 640 MiB process peak RSS on macOS. Both models used their existing cache. This is a lower bound under a small workload and is not Linux container sizing.
+- Targeted backend suite passed 12 tests with five PyMuPDF warnings. Ruff passed on changed files. PyTorch aborts under the default macOS sandbox and ran successfully through approved local execution.
+- Phase 1 adds configuration validation, static readiness, managed-client cleanup, HTTPS validation for the cloud endpoint, a persistent local Qdrant option, and bounded transient Gemini retry. Existing quota responses remain immediate.

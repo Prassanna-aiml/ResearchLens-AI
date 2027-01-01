@@ -1,14 +1,37 @@
+import logging
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.router import api_router
 from app.core.config import settings
+from app.core.qdrant import get_qdrant_client
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    if settings.APP_ENV == "production":
+        issues = settings.configuration_errors()
+        if issues:
+            raise RuntimeError(" ".join(issues))
+    # Provider HTTP debug logs can contain request metadata and URLs.
+    for name in ("httpx", "httpcore", "google.genai"):
+        logging.getLogger(name).setLevel(logging.WARNING)
+    try:
+        yield
+    finally:
+        if get_qdrant_client.cache_info().currsize:
+            get_qdrant_client().close()
+            get_qdrant_client.cache_clear()
+
 
 app = FastAPI(
+    lifespan=lifespan,
     title=settings.APP_NAME,
     description=("Multimodal and Agentic RAG-powered Research Intelligence Platform"),
     version=settings.APP_VERSION,
-    debug=settings.DEBUG,
+    debug=settings.DEBUG and settings.APP_ENV != "production",
     docs_url="/docs",
     redoc_url="/redoc",
 )

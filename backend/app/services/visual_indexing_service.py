@@ -238,8 +238,8 @@ class VisualIndexingService:
                 **metrics,
             )
 
-        except Exception:
-            logger.exception(
+        except Exception:  # noqa: BLE001 - visual ingestion reports partial failure
+            logger.warning(
                 "Visual ingestion failed at stage %s "
                 "for document %s",
                 stage,

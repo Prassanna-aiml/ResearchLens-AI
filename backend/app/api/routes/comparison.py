@@ -106,7 +106,7 @@ async def compare_research_papers(
         ComparisonContextError,
         ComparisonPromptError,
     ) as exc:
-        logger.exception("Comparison pipeline failed.")
+        logger.error("Comparison pipeline failed: %s", type(exc).__name__)
 
         raise HTTPException(
             status_code=500,
