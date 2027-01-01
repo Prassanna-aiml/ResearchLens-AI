@@ -10,7 +10,7 @@ Generation (RAG).
 
 ## Project Status
 
-Day 3 is complete for local development. The React workspace integrates the FastAPI research, discovery, and comparison APIs and displays recorded evaluation results. Deployment is reserved for Day 4.
+Day 4 adds signed-in workspaces, persistent catalogs and research history, and a private self-hosting configuration. Public deployment remains blocked by the zero-cost hosting and approval gate. See the [verification record](docs/day4-progress.md) and [deployment decision](docs/deployment.md).
 
 ## Implemented Features
 
@@ -65,7 +65,7 @@ Day 3 is complete for local development. The React workspace integrates the Fast
 | Code quality | Ruff |
 | Version control | Git, GitHub |
 
-## Day 3 Frontend
+## Research Workspace
 
 ResearchLens AI now has a responsive, three-panel research workspace. It combines PDF upload and search, arXiv discovery and import, multi-paper context selection, and citation-grounded text, multimodal, and agent research. Citations open server-provided evidence and navigate to the stored PDF page. The workspace also includes structured paper comparison and an evaluation dashboard built from the recorded v1 benchmarks.
 
@@ -73,11 +73,29 @@ The frontend uses React 19, TypeScript, Vite, Tailwind CSS 4, React Router, TanS
 
 The final interface refinement clarified the overview and sidebar, centered the research composer on the question, and improved answer typography, evidence navigation, benchmark charts, and mobile controls.
 
-Earlier Day 3 captures show the [light overview](docs/images/day3-overview.png) and [dark evaluation dashboard](docs/images/day3-evaluation.png).
+The [Day 4 local library](docs/images/day4-local-library.png) shows a public arXiv import in a signed-in workspace. Day 3 captures show the [light overview](docs/images/day3-overview.png) and [dark evaluation dashboard](docs/images/day3-evaluation.png).
+
+## Workspace Architecture
+
+```mermaid
+flowchart LR
+    Browser["React workspace and PDF.js"] --> Proxy["Same-origin HTTPS proxy"]
+    Proxy --> API["FastAPI session and ownership checks"]
+    API --> DB["SQLite accounts, catalog and research history"]
+    API --> Files["Private PDFs and scientific visual assets"]
+    API --> RAG["MiniLM, BM25, RRF and cross-encoder reranking"]
+    RAG --> Index["Qdrant text and visual collections"]
+    RAG --> Agent["Text, multimodal, LangGraph and comparison workflows"]
+    Agent --> Gemini["Gemini generation"]
+    Gemini --> Validation["Citation validation and abstention"]
+    Validation --> API
+```
+
+Registration and login issue an expiring HTTP-only session cookie. The server stores only the session token digest and verifies document ownership before reading files or passing document IDs into any retrieval workflow. SQLite keeps accounts, document state, excerpts and cited answers across restarts. The same private volume holds the original files, visual manifests and optional embedded Qdrant index.
 
 ## Local Development
 
-Use Node.js 22.24.0, npm 10.9.9, and the existing Python 3.11 interpreter in `backend/researchai`. Keep the backend's existing `.env`. When configuring a fresh checkout, use `backend/.env.example` as a reference. Qdrant is required for indexing and retrieval, and grounded generation requires configured Gemini access. The provider credentials stay in the backend.
+Use Node.js 22.24.0, npm 10.9.9, and the existing Python 3.11 interpreter in `backend/researchai`. Keep the backend's existing `.env`. When configuring a fresh checkout, use `backend/.env.example` as a reference. Set `GEMINI_API_KEY` and use `QDRANT_URL` with `QDRANT_API_KEY` for the existing cloud cluster. Set `QDRANT_PATH` to use a private local Qdrant directory. Credentials are backend-only. Use `backend/.env.example` for model, storage, session and resource settings.
 
 Start the backend from the repository root:
 
@@ -87,7 +105,7 @@ researchai/bin/python -c 'import sys; print(sys.executable, sys.version.split()[
 researchai/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-In a second terminal at the repository root:
+Run the frontend in a second terminal from the repository root.
 
 ```bash
 cd frontend
@@ -95,12 +113,16 @@ npm ci
 npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-Open [ResearchLens AI](http://127.0.0.1:5173) and [FastAPI documentation](http://127.0.0.1:8000/docs).
+Open [ResearchLens AI](http://127.0.0.1:5173) and create a development account. Existing library entries can be recovered by re-uploading authorized originals. See the [private HTTPS setup](docs/deployment.md#private-self-hosting) for Docker startup and operator-managed onboarding.
 
 ## Selected API Endpoints
 
 | Method | Endpoint |
 |---|---|
+| GET | /api/v1/health and /api/v1/ready |
+| POST | /api/v1/auth/register, /api/v1/auth/login and /api/v1/auth/logout |
+| GET | /api/v1/auth/session |
+| GET | /api/v1/workspace/documents and /api/v1/workspace/exchanges |
 | POST | /api/v1/documents/upload |
 | POST | /api/v1/research/search |
 | POST | /api/v1/research/import |
@@ -112,8 +134,7 @@ Open [ResearchLens AI](http://127.0.0.1:5173) and [FastAPI documentation](http:/
 | GET | /api/v1/documents/{document_id}/visuals |
 | GET | /api/v1/documents/{document_id}/visuals/{asset_id} |
 
-See the generated OpenAPI documentation for complete
-request and response schemas.
+The local OpenAPI documentation describes the request and response schemas. Mutating requests require the `X-ResearchLens-Request: workspace` header. Browser clients use the same origin for API calls and private assets.
 
 ## Testing
 
@@ -139,6 +160,8 @@ PLAYWRIGHT_CHANNEL=chrome npm run test:e2e
 
 The full Day 3 backend regression passed 3,549 tests with eight warnings. After the final UI refinement, seven Vitest tests and four Playwright tests passed. The separate live acceptance run verified Qdrant Cloud retrieval, Gemini text and multimodal generation, agent execution, arXiv import, citation-to-PDF navigation, and a partial two-paper comparison. [Day 3 verification](docs/day3-progress.md) · [Live acceptance record](docs/day3-live-acceptance.md)
 
+The Day 4 local regression passed 3,551 backend tests, seven Vitest tests, four mocked Playwright browser tests and one live loopback browser test. The live test used an isolated workspace and Qdrant index with real arXiv import. Exact commands, dependency check results and pending production checks are in the [Day 4 record](docs/day4-progress.md#phase-6-local-acceptance).
+
 ## Documentation
 
 - [Backend Architecture](docs/architecture.md)
@@ -159,11 +182,12 @@ The full Day 3 backend regression passed 3,549 tests with eight warnings. After 
 - [x] Multi-paper comparison
 - [x] Comprehensive RAG evaluation framework
 - [x] Frontend integration
-- [ ] Deployment
+- [x] Local authentication and persistent private workspace
+- [ ] Public deployment and deployed acceptance
 
 ## Current Limitations
 
-- The document library is browser-local, and research history clears on reload.
+- The durable deployment is single-instance. The library allows up to 20 ready papers per account and shows the latest 100 saved research exchanges. Selections remain in the current workspace. A document deletion API and shared-server migrations remain unavailable.
 - Comparisons depend on available evidence. Live acceptance returned a partial comparison with two supported findings and six sources.
 - The lazy PDF viewer is about 645 kB minified and triggers Vite's chunk-size warning. PDF.js also loads a separate worker.
 - Visual retrieval uses text-based representations,
@@ -178,9 +202,9 @@ The full Day 3 backend regression passed 3,549 tests with eight warnings. After 
 - Hosted service availability depends on provider
   quotas and configuration.
 
-## Day 4 Requirements
+## Provider Data Use
 
-Before public deployment, add authentication and document-level authorization for document retrieval and research operations. Put PDFs and extracted visuals in persistent private storage and verify the deployed app end to end, including SPA routing, upload and PDF range handling, provider connectivity, and access enforcement.
+Gemini receives the research query and selected text excerpts and images for generation. Google may use unpaid Gemini requests and answers for product improvement and human review. Use only material appropriate for those terms and keep sensitive, confidential or personal information out of unpaid Gemini requests. If configured, Qdrant Cloud stores vectors alongside document text and visual metadata. Review provider terms before indexing or generating with third-party content. [Gemini API terms](https://aistudio.google.com/docs/terms#data-use-unpaid) · [Deployment and provider limits](docs/deployment.md)
 
 ## Author
 

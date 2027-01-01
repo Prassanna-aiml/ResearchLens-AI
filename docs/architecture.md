@@ -110,19 +110,17 @@ If visual ingestion fails after successful text
 indexing, the upload response reports the visual
 failure separately.
 
+## Persistence and authorization
+
+A signed-in account owns each document. The catalog assigns an opaque document ID and tracks the SHA-256 content digest independently for same-owner duplicate detection. Text chunk IDs, visual asset IDs and Qdrant payloads are tied to the opaque ID. PDF and image integrity checks use content checksums. Older content-addressed pipeline inputs remain supported by internal services.
+
+SQLite stores users, session digests, document metadata and ingestion state, and saved answers with citation references. An interrupted ingest remains inaccessible until a retry completes and publishes the catalog row. The catalog and private files live on a durable volume alongside the embedded Qdrant index when enabled. The approved data path uses one backend worker. See [deployment and recovery](deployment.md).
+
+An omitted document filter expands to the authenticated owner's ready documents and rejects empty workspaces. Explicit lists must be subsets of that workspace. The scope flows through dense, sparse, hybrid, reranking, multimodal, agent and comparison retrieval. PDF ranges and images use the same ownership check.
+
 ## Architectural Limitations
 
-The system does not yet provide distributed ingestion
-transactions or cross-process storage locking.
-
-Local visual storage requires a deployment-compatible
-persistence strategy before production hosting.
-
-Multi-paper comparative research is implemented.
-Comprehensive evaluation remains a subsequent milestone.
-
-External research caching and rate limiting require
-coordination before multi-worker deployment.
+Parallel application processes would require coordinated ingestion, shared storage, distributed request limits and a different database strategy. Failed attempts can be recovered by re-uploading the same bytes. Offline benchmarks describe a small development dataset. External generation remains subject to model quota and the provider's data terms.
 
 ## Adaptive Research Agent
 

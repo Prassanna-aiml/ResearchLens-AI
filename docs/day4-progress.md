@@ -1,6 +1,6 @@
 # Day 4 production engineering
 
-**Current phase** — Phase 4 feasibility reviewed. Phase 5 public deployment is blocked. Phase 6 local acceptance is in progress.
+**Current phase** — Phases 0–4 and local Phase 6 verification complete. Phase 5 and deployed Phase 6 acceptance are blocked.
 
 **Baseline** — Clean `main` and local `origin/main` matched Day 3 closure at `4f8902289fd614b886a58aa676db34c6a993937f`. Local Git evidence does not verify GitHub independently. Day 1 and Day 2 implementation history is recorded in Git and the architecture and feature guides. [Day 3 verification](day3-progress.md) · [Live results](day3-live-acceptance.md) · [Architecture](architecture.md)
 
@@ -70,3 +70,68 @@ Run `git status --short --branch` and `git log -5 --oneline`. The Phase 0 commit
 - Added a CPU backend Dockerfile, a frontend build and Caddy image, a restricted Docker build context, a workspace volume, an interactive account provisioning command and same-origin loopback HTTPS routing. The production configuration closes public registration and leaves the backend port unpublished.
 - Verified Compose YAML parsed and checked the provisioning CLI and Ruff. A Docker or Podman runtime was not available. Linux image build, runtime startup, TLS and resource validation are pending. The frontend production bundle built locally.
 - Skipped Phase 5 public deployment under the mandatory gate. Continue Phase 6 with live loopback workflow acceptance, dependency checks and full regression. [Deployment decision and setup](deployment.md)
+
+## Phase 6 local acceptance
+
+| Acceptance area | Status | Evidence and remaining work |
+|---|---|---|
+| Accounts, sessions and persistence | VERIFIED locally | Two real accounts, registration, invalid and valid login, logout, restoration, server-side expiry and cross-user denial. A reopened workspace retained catalog, PDF access and an answer with its exchange ID. |
+| Library and private assets | VERIFIED locally | Real PDF upload, duplicate handling, PDF.js rendering, byte ranges, arXiv-imported visuals and owner-only PDF and manifest access. Regression tests cover invalid PDFs and request limits. Deletion is unavailable. |
+| arXiv | VERIFIED locally | Real search and import of public paper `1706.03762` through the application. The import populated the catalog and produced an image served through the authorized visual endpoint. |
+| Dense, BM25, hybrid, RRF and reranking | VERIFIED locally | Cloud metadata and a ranked query passed. The live loopback service used real 384-dimensional embeddings and persistent local Qdrant. Two-user scope and omitted-filter behavior passed. Automated suites cover sparse, hybrid, fusion, section-aware retrieval and reranking. |
+| Grounded text and citations | PARTIAL | Real local abstention and saved history passed. Day 3 verified live Gemini text and source navigation. Fresh paid-status-sensitive Gemini generation and deployed acceptance are pending. |
+| Multimodal RAG | PARTIAL | Real local visual extraction, visual indexing and private delivery passed. Day 3 verified Gemini image reasoning and figure attribution. Fresh live model generation remains pending. |
+| Agentic execution | PARTIAL | Automated agent, retry, evidence and trace checks passed. Day 3 verified live execution. No fresh quota-consuming agent request was sent. |
+| Multi-paper comparison | PARTIAL | Authorization and deterministic tests passed. Day 3 produced a partial result. The v1 benchmark identified retrieval coverage as an observed limitation. It cannot establish the cause of that specific response. [Comparison review](multi-paper-comparison.md#day-4-review) |
+| Evaluation | VERIFIED locally | Production Vite build derived metrics from the committed benchmark artifacts. Browser regression covered the benchmark layout and development context. |
+| UI and accessibility | VERIFIED for exercised workflows | Browser tested the approved navigation, responsive panels, keyboard, theme, library, reader and research controls. The provider-backed portions of the research flow used deterministic responses in the regression suite. |
+| Reliability and dependency checks | PARTIAL | Cross-user access, expired sessions, oversized payloads, SQLite recovery and provider error cases have local coverage. Full production load, cold start and proxy/TLS checks remain unverified. |
+| Public deployment | BLOCKED | No approved zero-cost public host was established. No production URLs or deployed screenshots exist. Compose and Dockerfiles are prepared, but no installed container runtime could build or run them here. |
+
+[Local library screenshot showing the verified arXiv import](images/day4-local-library.png)
+
+### Final regression results
+
+- Backend pytest passed **3,551 tests** with **eight warnings**, zero failures and zero skips. The warnings came from PyMuPDF SWIG bindings and local Qdrant's payload-index behavior. Full backend Ruff and `pip check` passed. OSV returned no affected packages in the 112 committed Python pins.
+- Frontend TypeScript, Oxlint, Prettier, npm dependency tree, seven Vitest tests and the production bundle passed. Four Playwright regression tests used mocked responses. The separate live loopback Playwright test used the backend, isolated SQLite, local Qdrant and live arXiv. The PDF viewer retains Vite's chunk-size warning.
+- npm initially reported four low-severity dependency findings from two transitive KaTeX copies. An npm override deduplicates to the already pinned KaTeX 0.19.8. Re-running the official npm audit reported zero known vulnerabilities. [KaTeX advisory](https://github.com/advisories/GHSA-238p-pmpm-9mq7)
+- The repository secret scan found no configured secret values, recognized credential formats or private data paths among Day 4 changes. Existing environment files and Day 3 data were kept in place.
+- The live browser check uncovered a visual extraction failure caused by using a workspace ID as a byte digest. The extractors now verify independent content digests while keeping visual assets and vectors scoped to the workspace ID.
+
+### Reproduce local acceptance
+
+Build the frontend with `npm run build` in `frontend/`. From `backend/` use the existing interpreter and an isolated state directory. The development server listens on loopback for this test.
+
+```bash
+test_state="$(mktemp -d)"
+WORKSPACE_DB="$test_state/workspace.sqlite3" UPLOAD_DIR="$test_state/uploads" \
+QDRANT_PATH="$test_state/qdrant" APP_ENV=development ALLOW_REGISTRATION=true \
+EMBEDDING_DEVICE=cpu RERANKER_DEVICE=cpu HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+researchai/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 18040
+```
+
+In a second terminal under `frontend/`, run the live test. It creates two test accounts and imports a public PDF. It does not generate Gemini answers.
+
+```bash
+BACKEND_PROXY_TARGET=http://127.0.0.1:18040 RESEARCHLENS_LOCAL_ACCEPTANCE=1 \
+PLAYWRIGHT_CHANNEL=chrome npm run test:e2e -- e2e/local-acceptance.spec.ts
+```
+
+### Local phase commits
+
+| Phase | Commit |
+|---|---|
+| 0 audit | `12e514b` |
+| 1 providers and configuration | `bf6cde2` |
+| 2 storage foundation | `12fa833` |
+| 3 authentication and workspace integration | `5dc30d7` |
+| 4 self-hosting configurations and feasibility | `1c69a74` |
+| 5 public deployment | Blocked at feasibility and approval gate |
+| 6 local acceptance and fixes | `7223167` |
+| Latest local commit | Documentation and screenshot commit containing this table |
+
+### Resume from closure
+
+- Run `git status --short --branch` and `git log --oneline 4f89022..HEAD`. The final documentation commit is the commit recording this closure. Day 4 commits are local and require explicit push approval.
+- Confirm the existing Gemini project is on unpaid quota in AI Studio without sharing secrets. Use only public or non-sensitive fixtures for the remaining live text, multimodal, agent and comparison requests. Capture the comparison's per-dimension evidence audit if it remains partial.
+- If the owner supplies an eligible host and approves publication, validate the production Linux build and private HTTPS configuration first. Verify providers, browser authentication, persistence and the live acceptance matrix on that host. Use the provider's secret manager. Do not enable billing or a paid trial.

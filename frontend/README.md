@@ -27,7 +27,7 @@ Use Node.js 22.24.0 and npm 10.9.9. Open [the workspace](http://127.0.0.1:5173).
 - `src/app` and `src/components/layout` own the router, query cache, responsive panel layout, and route error recovery. CSS theme tokens and system font fallbacks keep the app usable offline.
 - `src/lib/api` centralizes HTTP behavior and validates consumed FastAPI fields with Zod. TanStack Query caches health, discovery and visual manifest requests, cancels outdated reads, and keeps upload, import and generation under explicit user control.
 - `src/features` contains the workspace tools. Research, comparison, evaluation, the inspector and PDF.js load on demand. Markdown disables raw HTML and remote image rendering. Citation controls are generated for IDs in the response's source registry.
-- `src/stores/workspace.ts` persists confirmed ingestion metadata, research selections, and theme in the browser. Research history and selected evidence stay in memory. Answers go through FastAPI as single requests. The displayed agent trace comes from the final backend response.
+- `src/stores/workspace.ts` persists theme in the browser. The authenticated FastAPI catalog and research history hydrate the workspace after sign-in. Paper selection and the active evidence view are temporary. Answers are saved by FastAPI with their citations. The displayed agent trace comes from the final backend response.
 - FastAPI serves stored PDFs by document ID with support for byte ranges. Text is selectable in PDFs with a text layer. Citations navigate to the returned page, with the evidence excerpt shown separately. Figures and tables display from the backend's visual manifest and image endpoints.
 
 ## Evaluation
@@ -66,14 +66,11 @@ The separate [live acceptance run](../docs/day3-live-acceptance.md) used Qdrant 
 
 ## Current limitations
 
-- The backend currently lacks a shared catalog and a deletion API. Papers appear in the local library after ingestion in that browser. Clear the site's stored browser data to discard local metadata. That action leaves the backend files intact.
-- Research history lasts for the current in-memory session and clears on reload. Comparison responses can be partial when evidence is incomplete. The live acceptance comparison returned supported findings for both papers with six sources.
+- The backend owns the catalog and saved research history. Deletion is unavailable in the workspace. Legacy originals can be uploaded into a signed-in account.
+- Comparison responses can be partial when evidence is incomplete. The Day 3 comparison returned supported findings for both papers with six sources.
 - Request cancellation stops the browser from waiting. The backend may finish a request already in progress. Generation requires configured Gemini access and is subject to provider quota.
 - The PDF viewer is the largest lazy JavaScript chunk at about 645 kB minified and triggers Vite's chunk-size warning. The separately loaded PDF.js worker is about 1.27 MB. Scanned PDFs depend on available text, and the browser view can differ for unusual fonts or PDF encodings.
 
-## Day 4 deployment requirements
+## Deployment
 
-- Add authentication and enforce document-level authorization for PDF and visual retrieval, library operations, and research requests.
-- Store PDFs and visual assets privately on persistent storage.
-- Build from a checkout containing the sibling `evaluation/` directory. Serve the static bundle with SPA routing and a same-origin API reverse proxy that forwards upload bodies and PDF range requests.
-- Verify access enforcement, ingestion and asset persistence, citation-to-PDF navigation, provider connectivity, and production limits in the deployed environment. The health endpoint checks FastAPI process availability.
+Build with the sibling `evaluation/` directory available. Serve the SPA and `/api/v1` behind one HTTPS origin. The proxy must forward upload bodies, cookies and PDF range requests. The checked-in Compose setup binds to loopback. See the [deployment decision and setup](../docs/deployment.md) and [Day 4 acceptance record](../docs/day4-progress.md).

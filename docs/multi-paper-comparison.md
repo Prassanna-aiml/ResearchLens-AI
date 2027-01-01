@@ -73,3 +73,9 @@ Endpoint: POST /api/v1/research/compare
 - Production load testing remains outstanding.
 
 No additional external services or dependencies were introduced.
+
+## Day 4 review
+
+The Day 3 live record retained the partial status, two supported per-paper findings and six sources. It did not retain the full response or its per-dimension evidence audit. The exact cause of that request's partial result is unverified.
+
+The separate committed v1 benchmark found all reference passages in the two-paper index, but the original query retrieved half of the reference evidence at 20. Section reordering did not improve recall in that run. Across five completed comparison cases, mean evidence recall was 0.40 and one answer was rated scientifically correct in assistant-assisted review. This identifies retrieval coverage as an observed constraint in the benchmark. It does not establish the cause of the individual Day 3 response. Citation ownership and safe partial responses remain enforced. [Benchmark artifact](../evaluation/results/comparison_benchmark_v1.json)
