@@ -1,0 +1,41 @@
+# Day 4 production engineering
+
+**Current phase** — Phase 0 audit recorded. Phase 1 provider verification is next.
+
+**Baseline** — Clean `main` and local `origin/main` matched Day 3 closure at `4f8902289fd614b886a58aa676db34c6a993937f`. Local Git evidence does not verify GitHub independently. Day 1 and Day 2 implementation history is recorded in Git and the architecture and feature guides. [Day 3 verification](day3-progress.md) · [Live results](day3-live-acceptance.md) · [Architecture](architecture.md)
+
+**Runtime** — Apple Silicon, Node 22.24.0, npm 10.9.9 and the existing Python 3.11.18 environment. Frontend dependencies are present. Docker is not on PATH. No production container or hosting configuration exists at the baseline.
+
+## Traceability matrix
+
+VERIFIED denotes an evidenced result in the environment identified in the row. PARTIAL denotes a demonstrated capability with a known gap. UNVERIFIED denotes missing acceptance evidence. BLOCKED denotes an unmet prerequisite. All deployed acceptance remains unverified.
+
+| Capability | Status | Existing evidence | Outstanding limitation | Production acceptance |
+|---|---|---|---|---|
+| PDF upload, parsing and section-aware chunking | VERIFIED | Day 3 upload indexed a synthetic PDF. Section parser and chunker have backend tests. | No user ownership at baseline | Valid files index by section, invalid and oversized inputs fail, interrupted imports recover |
+| Document catalog, duplicate handling and selection | PARTIAL | Day 3 confirmed single entry for repeat upload and library filtering | Browser-local catalog, globally hash-addressed storage | Owner-only server catalog, per-owner duplicates, restart persistence |
+| Embeddings and Qdrant indexing and retrieval | VERIFIED | Day 3 live indexing and semantic results | Public route and shared namespace | Live compatible dimensions, scoped writes and retrieval |
+| BM25, hybrid and RRF | VERIFIED | Named regression suites and committed development benchmarks | Shared retrieval scope at baseline | Scoped results for all strategies with and without an explicit filter |
+| Cross-encoder reranking | VERIFIED | Named reranking tests and recorded benchmark | Production runtime footprint unmeasured | Real CPU reranking with bounded concurrency and acceptable resource use |
+| Gemini text, citations and abstention | VERIFIED | Day 3 grounded Transformer answer and PDF citation. Abstention has benchmark and regression evidence. | Provider error handling and prompt boundaries need review | Live supported and unsupported questions, validated citations and recoverable provider errors |
+| PDF.js, PDF range delivery and navigation | PARTIAL | Day 3 live cited page and reader, backend range tests | Hash URL lacks owner authorization at baseline | Authorized HTTPS range delivery and cross-user denial |
+| Figures, tables, visual indexing and delivery | VERIFIED | Day 3 imported paper reported 26 assets. Live Figure 1 image loaded. | Visual manifests and assets lack ownership at baseline | Real extraction, scoped searches, private assets, correct figure and page |
+| Gemini multimodal RAG | VERIFIED | Day 3 live figure answer and citation | Private-provider data terms and production behavior unverified | Live image and text reasoning within authorized scope |
+| LangGraph research agent | VERIFIED | Day 3 four-event tool trace and sufficient grounded answer | Production budgets and authorization unverified | Real tool selection, evidence checks, bounded failure and sanitized event trace |
+| arXiv discovery and import | VERIFIED | Day 3 real search and 252 indexed chunks from import | Import storage and duplicate semantics shared at baseline | Live discovery, validated download, scoped and repeatable import |
+| Multi-paper comparison | PARTIAL | Day 3 partial response with two per-paper findings and six sources | Cause of partial coverage unverified | Authorized documents, supported per-paper attribution, explainable abstention |
+| Evaluation dashboard | VERIFIED | Day 3 verified 88 cells, 24 score rows and three aggregates against 11 committed outputs | Offline development evidence | Production bundle renders actual metrics and states experimental context |
+| Research history and citation persistence | PARTIAL | Day 3 research UI and history within one session | History clears on reload | Owner-specific answers and citations survive restart |
+| Authentication, sessions and isolation | UNVERIFIED | Baseline has no application authentication | All protected workflow acceptance pending | Two users, session expiry and owner-only access to every research surface |
+| Workspace, responsive routes and themes | VERIFIED | Day 3 eight routes and 320, 390 and 768 px sweeps | Authenticated UI needs regression | All controls work, keyboard and theme checks, live browser acceptance |
+| Free public deployment | BLOCKED | No deployed URL or provisioned services recorded | Feasibility, external authorization and publication approval pending | Complete application verified over HTTPS at zero additional cost |
+
+## Phase 0 decisions and checks
+
+- FastAPI routes and same-origin frontend proxy are existing integration points. The frontend persists its catalog and selections in Zustand. The backend stores hash-addressed PDFs and visual manifests alongside a shared Qdrant collection.
+- Existing local data and Qdrant records must stay intact. Private workspaces need explicit ownership and a non-destructive re-ingestion path for legacy PDFs.
+- No regression suite was rerun during the audit. Prior counts were 3,549 backend tests with eight warnings, seven Vitest tests and four Playwright tests. Their context is recorded in the Day 3 notes.
+
+## Resume
+
+Run `git status --short --branch` and `git log -5 --oneline`. The Phase 0 commit is the commit introducing this file. Continue with configuration validation and minimal provider probes using `backend/researchai`. Use `frontend/` for npm commands. Keep existing secrets and data in place. Public deployment and pushing require explicit approval.
