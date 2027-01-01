@@ -1,32 +1,68 @@
-# React + TypeScript + Vite
+# ResearchLens AI frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The workspace includes an overview, a research library, arXiv discovery, grounded text and multimodal research, completed agent execution reports, a citation inspector, a PDF reader, paper comparison, evaluation, and settings.
 
-Currently, two official plugins are available:
+## Start the workspace
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use the existing Python 3.11 environment at `backend/researchai`. Leave the backend's existing environment settings in place. Start both commands from the repository root in separate terminals.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+cd backend
+researchai/bin/python -c 'import sys; print(sys.executable, sys.version.split()[0]); assert sys.prefix != sys.base_prefix'
+researchai/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+```bash
+cd frontend
+npm ci
+npm run dev -- --host 127.0.0.1 --port 5173
+```
+
+Use Node.js 22.24.0 and npm 10.9.9. Open [the workspace](http://127.0.0.1:5173). Vite forwards `/api/v1` to `http://127.0.0.1:8000`. Set the server-side `BACKEND_PROXY_TARGET` if your backend listens elsewhere. The application uses `/api/v1` by default. `VITE_API_BASE_PATH` supports a same-origin deployment with a different API mount. The host must route that path to FastAPI. Keep all provider credentials and service settings in the backend.
+
+## Architecture
+
+- `src/app` and `src/components/layout` own the router, query cache, responsive panel layout, and route error recovery. CSS theme tokens and system font fallbacks keep the app usable offline.
+- `src/lib/api` centralizes HTTP behavior and validates consumed FastAPI fields with Zod. TanStack Query caches health, discovery and visual manifest requests, cancels outdated reads, and keeps upload, import and generation under explicit user control.
+- `src/features` contains the workspace tools. Research, comparison, evaluation, the inspector and PDF.js load on demand. Markdown disables raw HTML and remote image rendering. Citation controls are generated for IDs in the response's source registry.
+- `src/stores/workspace.ts` persists confirmed ingestion metadata, research selections, and theme in the browser. Research history and selected evidence stay in memory. Answers go through FastAPI as single requests. The displayed agent trace comes from the final backend response.
+- FastAPI serves stored PDFs by document ID with support for byte ranges. Text is selectable in PDFs with a text layer. Citations navigate to the returned page, with the evidence excerpt shown separately. Figures and tables display from the backend's visual manifest and image endpoints.
+
+## Evaluation
+
+The dashboard projects allowlisted fields from the 11 committed v1 benchmark results at Vite load or build time. It displays retrieval and ranking metrics, answer and citation scores, abstention outcomes, visual retrieval with and without reference promotion, agent routing, comparison, latency, and token usage. Raw case records are outside the served frontend. The figures reflect a small measured development benchmark, with assistant-assisted source review and known weaknesses in comparison and strict abstention.
+
+Regenerate the offline report from the repository root:
+
+```bash
+cd backend
+researchai/bin/python -V
+researchai/bin/python ../scripts/generate_evaluation_report.py
+researchai/bin/python ../scripts/generate_evaluation_summary.py
+```
+
+[Benchmark methodology](../docs/evaluation.md) · [Captured evaluation screen](../docs/images/day3-evaluation.png)
+
+## Tests and production preview
+
+Run inside `frontend/`:
+
+```bash
+npm ls --depth=0
+npm run typecheck
+npm run lint
+npm run format:check
+npm test
+npm run build
+PLAYWRIGHT_CHANNEL=chrome npm run test:e2e
+npm run preview
+```
+
+The browser suite serves the production bundle and mocks API responses for deterministic workflows. An installed Google Chrome works with the command above. For Playwright-managed Chromium, install it with `npx playwright install chromium` and run `npm run test:e2e`. See the [Day 3 progress and verification record](../docs/day3-progress.md) for the distinction between mocked tests and live services.
+
+## Limits and deployment
+
+- The backend currently lacks a shared catalog and a deletion API. Papers appear in the local library after ingestion in that browser. Clear the site's stored browser data to discard local metadata. That action leaves the backend files intact.
+- Request cancellation stops the browser from waiting. The backend may finish a request already in progress. Generation requires configured Gemini access and is subject to provider quota.
+- The PDF viewer and worker are the largest lazy downloads. Scanned PDFs depend on available text, and the browser view can differ for unusual fonts or PDF encodings.
+- Build from a checkout containing the sibling `evaluation/` directory. Deploy the built static frontend with SPA routing and a same-origin API reverse proxy that forwards upload bodies and PDF range requests. Before public hosting, add authentication and document-level authorization in front of the current local-workspace API, with private persistent storage for PDFs and visual assets. Health only confirms that the FastAPI process responds. Verify provider connectivity and production limits separately.

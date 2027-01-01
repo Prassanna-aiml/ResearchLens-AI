@@ -10,13 +10,7 @@ Generation (RAG).
 
 ## Project Status
 
-Under active development.
-
-Advanced text, multimodal and agentic RAG, and arXiv
-research discovery have passed development acceptance.
-
-Multi-paper comparison is implemented.
-Comprehensive evaluation, frontend integration and deployment remain planned.
+Day 3 is complete for local development. The React workspace integrates the FastAPI research, discovery, and comparison APIs and displays recorded evaluation results. Deployment is reserved for Day 4.
 
 ## Implemented Features
 
@@ -71,38 +65,35 @@ Comprehensive evaluation, frontend integration and deployment remain planned.
 | Code quality | Ruff |
 | Version control | Git, GitHub |
 
-### Planned Technologies
+## Day 3 Frontend
 
-- React, TypeScript, and Tailwind CSS
-- Vercel or equivalent frontend hosting
+ResearchLens AI now has a responsive, three-panel research workspace. It combines PDF upload and search, arXiv discovery and import, multi-paper context selection, and citation-grounded text, multimodal, and agent research. Citations open server-provided evidence and navigate to the stored PDF page. The workspace also includes structured paper comparison and an evaluation dashboard built from the recorded v1 benchmarks.
+
+The frontend uses React 19, TypeScript, Vite, Tailwind CSS 4, React Router, TanStack Query, Zustand, and Zod. React Markdown and KaTeX render answers. React PDF and a locally bundled PDF.js worker render original documents. See the [frontend guide](frontend/README.md) for the architecture, verification and deployment considerations.
+
+[Overview in light mode](docs/images/day3-overview.png) · [Evaluation in dark mode](docs/images/day3-evaluation.png)
 
 ## Local Development
 
-Requires Python 3.11 and access to configured Qdrant
-and Gemini services.
+Use Node.js 22.24.0, npm 10.9.9, and the existing Python 3.11 interpreter in `backend/researchai`. Keep the backend's existing `.env`. When configuring a fresh checkout, use `backend/.env.example` as a reference. Qdrant is required for indexing and retrieval, and grounded generation requires configured Gemini access. The provider credentials stay in the backend.
+
+Start the backend from the repository root:
 
 ```bash
 cd backend
-python3.11 -m venv researchai
-source researchai/bin/activate
-python -m pip install -r requirements.txt
-cp .env.example .env
+researchai/bin/python -c 'import sys; print(sys.executable, sys.version.split()[0]); assert sys.prefix != sys.base_prefix'
+researchai/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-Configure the required environment variables using
-the example configuration.
-
-Never commit API keys or local environment files.
-
-Start the backend:
+In a second terminal at the repository root:
 
 ```bash
-uvicorn app.main:app --reload
+cd frontend
+npm ci
+npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-Interactive API documentation:
-
-http://localhost:8000/docs
+Open [ResearchLens AI](http://127.0.0.1:5173) and [FastAPI documentation](http://127.0.0.1:8000/docs).
 
 ## Selected API Endpoints
 
@@ -115,6 +106,7 @@ http://localhost:8000/docs
 | POST | /api/v1/rag/ask |
 | POST | /api/v1/agent/ask |
 | POST | /api/v1/rag/multimodal/ask |
+| GET | /api/v1/documents/{document_id}/pdf |
 | GET | /api/v1/documents/{document_id}/visuals |
 | GET | /api/v1/documents/{document_id}/visuals/{asset_id} |
 
@@ -125,20 +117,25 @@ request and response schemas.
 
 ```bash
 cd backend
-python -m pytest -q
-python -m ruff check app tests
-python -m compileall -q app tests
+researchai/bin/python -V
+researchai/bin/python -m pytest -q
+researchai/bin/ruff check app tests
 ```
 
-At the Step 18 acceptance checkpoint:
+Run the frontend checks from the repository root:
 
-- 1,411 automated tests passed
-- 9/9 final live multimodal acceptance checks passed
-- Both explicitly requested figures were cited
-- Scientific table reasoning and abstention were verified
+```bash
+cd frontend
+npm ls --depth=0
+npm run typecheck
+npm run lint
+npm run format:check
+npm test
+npm run build
+PLAYWRIGHT_CHANNEL=chrome npm run test:e2e
+```
 
-These results describe development experiments, not
-general production accuracy guarantees.
+Day 3 backend regression passed 3,549 tests with eight warnings. Browser coverage uses mocked research APIs. Live smoke checks verified upload, duplicate handling, PDF rendering, semantic search, arXiv search and import, and extracted image delivery with isolated local Qdrant. Live Gemini generation was outside the smoke checks. See [Day 3 verification](docs/day3-progress.md).
 
 ## Documentation
 
@@ -158,8 +155,8 @@ general production accuracy guarantees.
 - [x] Agentic research workflows
 - [x] arXiv paper discovery
 - [x] Multi-paper comparison
-- [ ] Comprehensive RAG evaluation framework
-- [ ] Frontend integration
+- [x] Comprehensive RAG evaluation framework
+- [x] Frontend integration
 - [ ] Deployment
 
 ## Current Limitations
@@ -221,11 +218,9 @@ Endpoints:
 - POST /api/v1/research/search
 - POST /api/v1/research/import
 
-## Latest Backend Verification
+## Earlier Research Discovery Verification
 
-- 3,076 passing automated tests.
-- 115 targeted citation regression tests.
-- 9/9 final live acceptance checks.
+The discovery milestone recorded 3,076 passing automated tests, 115 targeted citation regression tests and nine live acceptance checks.
 
 These are development acceptance measurements,
 not production accuracy guarantees.
@@ -255,7 +250,7 @@ abstention, latency and token consumption.
 
 | Development benchmark | Result |
 |---|---:|
-| Automated regression tests | 3547 passed |
+| Day 2 regression baseline | 3,547 passed |
 | Benchmark questions | 50 |
 | Measured retrieval searches | 132 |
 | Semantic Recall@5 | 50% |

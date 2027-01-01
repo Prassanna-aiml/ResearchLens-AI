@@ -1,19 +1,27 @@
 # Day 3 progress
 
-- Phase 0 verified on main at `8b33263a1f4cde3a993562eb11e3758dfdd50873`. The pre-existing untracked Vite scaffold built. Node 22.24.0, npm 10.9.9 and Python 3.11.18 match the required runtime families. Local environment files are ignored.
-- Exported FastAPI OpenAPI locally. Upload and arXiv import return indexed document metadata. The existing API has no catalog, PDF delivery or deletion. The workspace will keep a browser-local library of confirmed ingestions and add local PDF delivery.
-- Day 2 baseline verified with 3,547 backend tests passed and eight warnings. Evaluation contains a 50-question benchmark, 11 result files and 10 figures.
-- Phase 1 verified with TypeScript, Oxlint, production build and three API contract tests. Installed dependencies and lockfile were reused.
-- Latest prior commit is `8b33263`. Current milestone commit contains this update.
-- Outstanding phases 2–6.
-- Phase 2 verified with TypeScript, Oxlint, three tests and production build. Added the responsive split workspace, theme preferences, health-backed overview, and original identity. Feature routes will be connected in phases 3–5.
-- Phase 1 commit `2ba4de2`. Outstanding phases 3–6.
-- Phase 3 verified with TypeScript, Oxlint, five tests and production build. Library handles confirmed uploads, signature checks, duplicate IDs, metadata, filters and context selection. Discovery uses cancellable arXiv search and confirmed imports. Browser workflows are scheduled for phase 6.
-- Phase 2 commit `9300301`. Outstanding phases 4–6.
-- Phase 4 verified with TypeScript, Oxlint, six frontend tests, production build and 148 targeted backend tests (six warnings). Research supports the three backend modes, safe Markdown/math, evidence selection, stored visual previews, session history and completed agent traces. The reader bundles a local PDF.js worker. The new hash-addressed PDF route supports range requests with private, no-store responses.
-- Phase 3 commit `e057ec2`. Outstanding phases 5–6. Use the verified `backend/researchai` interpreter for backend work and run npm from `frontend/`.
-- Phase 5 verified with TypeScript, Oxlint, six tests and production build. Comparison exposes the backend's criteria, findings, limitations and source registry. Evaluation projects allowlisted aggregates from all 11 benchmark files at build time and exposes sample sizes and measured limitations.
-- Phase 4 commit `677dccf`. Outstanding phase 6. The lazy PDF viewer exceeds Vite's default 500 kB chunk warning threshold.
-- Phase 6 verification passed with seven Vitest tests across three files, three Chromium browser tests, dependency tree and lockfile checks, TypeScript, Oxlint, Prettier, and production build. Full backend regression passed 3,549 tests with eight warnings. Ruff passed on the changed backend files.
-- Live isolated smoke passed for browser startup, upload, duplicate detection, PDF range requests, PDF.js rendering, semantic retrieval, arXiv search and import, and stored visual delivery. No Gemini calls were made.
-- Phase 5 commit `88ce4bb`. Phase 6 documentation and screenshots are the final closure step.
+**Current phase** — Phase 6 complete for local development. Latest implementation commit is `d9645fb`. The documentation closure commit contains this record. Deployment is the next project stage.
+
+| Phase | Completed milestone | Commit |
+|---|---|---|
+| 0 | Audited the existing scaffold, generated FastAPI OpenAPI, checked ignored environment files, inspected 50 benchmark cases, 11 result files and 10 figures, and verified the Day 2 baseline at `8b33263`. | Foundation commit includes audit |
+| 1 | Reused the Vite scaffold and installed dependency set. Added strict TypeScript, Tailwind, same-origin proxy, Zod contracts, query caching, and MSW tests. | `2ba4de2` |
+| 2 | Built the responsive three-panel shell, theme, identity, routing, and health-backed overview. | `9300301` |
+| 3 | Added validated PDF upload, duplicate handling, search/filtering, metadata and selection, plus paginated arXiv discovery and import. | `e057ec2` |
+| 4 | Connected text, multimodal and agent research, Markdown/math, citations, PDF.js, real visual evidence, and completed agent traces. Added a private, no-store, hash-addressed PDF route with range support. | `677dccf` |
+| 5 | Added structured comparison and an evaluation view that projects aggregate values from the 11 benchmark files at build time. | `88ce4bb` |
+| 6 | Verified desktop and mobile workflows, exercised live endpoints, checked the full backend, and documented startup, limitations and deployment considerations. | `d9645fb` |
+
+## Verification
+
+- **Runtimes** — Node 22.24.0, npm 10.9.9 and Python 3.11.18. Backend work used the existing `backend/researchai` interpreter. No Python dependencies or backend environment files changed.
+- **Frontend** — Dependency tree, offline lockfile dry run, TypeScript, Oxlint and Prettier passed. Vitest passed seven tests across three files. Three Playwright tests passed in installed Chrome against the production bundle. Mocked workflows covered upload/duplicate/error handling, discovery/import recovery, research modes and citation navigation, PDF rendering and zoom, visuals, agent reports, comparison and evaluation. Browser checks also covered keyboard focus and panel resizing, sampled 4.5:1 color contrast, mobile navigation and dark theme persistence.
+- **Backend** — Day 2 baseline passed 3,547 tests with eight warnings. Phase 4 targeted regression passed 148 tests with six warnings. Final regression passed 3,549 tests with eight warnings from PyMuPDF bindings and local Qdrant. Ruff check and formatting passed for the changed backend files.
+- **Live integration** — A running frontend and FastAPI passed health, PDF upload and duplicate handling, local semantic retrieval, full and byte-range PDF reads, and PDF.js page rendering using cached embeddings, in-memory Qdrant, and temporary storage. Live arXiv search and import returned HTTP 200. The imported paper was indexed and yielded nine extracted visuals, and a real image returned HTTP 200. The Vite development server returned HTTP 403 for a direct request to the raw benchmark dataset. Gemini generation and hosted Qdrant were outside this smoke run.
+- **Production build** — Vite built successfully. Entry JavaScript was 488.82 kB minified and 150.14 kB gzip. The lazy Markdown/math chunk was 438.13 kB and 130.25 kB gzip. The lazy PDF viewer was 645.31 kB and 194.96 kB gzip, plus a 1.27 MB separate worker. Vite emitted the default chunk-size warning for the PDF viewer. The Evaluation JavaScript was 10.35 kB and 3.42 kB gzip.
+
+## Boundaries and remaining work
+
+The library tracks confirmed ingestions in the current browser because the backend lacks a shared catalog and deletion API. Research history stays in memory. Citations navigate to the reported PDF page and show text excerpts separately. The backend returns complete responses and final agent reports. Evaluation uses offline development measurements. Public deployment requires authentication, document-level authorization, private persistent PDF and visual storage, and end-to-end checks against the deployed provider configuration.
+
+[Light overview](images/day3-overview.png) · [Dark evaluation](images/day3-evaluation.png) · [Frontend guide](../frontend/README.md)
