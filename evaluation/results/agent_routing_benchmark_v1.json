@@ -1,0 +1,57 @@
+{
+  "dataset_version": "1.0.0",
+  "evaluated_questions": 6,
+  "correct_routes": 6,
+  "routing_accuracy": 1.0,
+  "llm_calls": 0,
+  "results": [
+    {
+      "case_id": "AGT-001",
+      "question": "Explain how positional encodings are constructed.",
+      "expected_tool": "text_rag",
+      "actual_tool": "text_rag",
+      "routing_correct": true,
+      "reason": "No explicit visual evidence requirement detected."
+    },
+    {
+      "case_id": "AGT-002",
+      "question": "Which optimizer was used during model training?",
+      "expected_tool": "text_rag",
+      "actual_tool": "text_rag",
+      "routing_correct": true,
+      "reason": "No explicit visual evidence requirement detected."
+    },
+    {
+      "case_id": "AGT-003",
+      "question": "Which dataset was used to pretrain the language models?",
+      "expected_tool": "text_rag",
+      "actual_tool": "text_rag",
+      "routing_correct": true,
+      "reason": "No explicit visual evidence requirement detected."
+    },
+    {
+      "case_id": "AGT-004",
+      "question": "Describe the architecture shown in Figure 1.",
+      "expected_tool": "multimodal_rag",
+      "actual_tool": "multimodal_rag",
+      "routing_correct": true,
+      "reason": "Explicit visual references: Figure 1"
+    },
+    {
+      "case_id": "AGT-005",
+      "question": "Which translation benchmarks are shown in Table 2?",
+      "expected_tool": "multimodal_rag",
+      "actual_tool": "multimodal_rag",
+      "routing_correct": true,
+      "reason": "Explicit visual references: Table 2"
+    },
+    {
+      "case_id": "AGT-006",
+      "question": "What decoding process is illustrated in Figure 2?",
+      "expected_tool": "multimodal_rag",
+      "actual_tool": "multimodal_rag",
+      "routing_correct": true,
+      "reason": "Explicit visual references: Figure 2"
+    }
+  ]
+}

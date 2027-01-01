@@ -1,0 +1,1471 @@
+{
+  "benchmark": "multi_paper_comparison_v1",
+  "created_at": "2027-01-01T13:43:37.076989+00:00",
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "4866e48c3ffd62668b87f65d210c5a581c54a936a8d520aa801a70ea61a5733a",
+  "retrieval_strategy": "reranked",
+  "top_k_per_paper": 5,
+  "summary": {
+    "planned_cases": 6,
+    "attempted_cases": 6,
+    "completed_cases": 5,
+    "failed_cases": 1,
+    "structural_passes": 0,
+    "structural_pass_rate": 0,
+    "mean_dimension_coverage": 1.0,
+    "mean_paper_coverage": 0.9,
+    "mean_supported_finding_coverage": 0.9,
+    "mean_evidence_recall": 0.4,
+    "citation_ownership_accuracy": 1,
+    "citation_registry_accuracy": 1,
+    "mean_wall_time_ms": 6662.7215166110545,
+    "median_wall_time_ms": 6728.3222081605345,
+    "total_input_tokens": 20034,
+    "total_output_tokens": 2565,
+    "total_tokens": 22599,
+    "completed_generations": 5,
+    "scientific_correctness_verified": false,
+    "benchmark_wall_time_ms": 40423.27862489037,
+    "scientific_review_completed": true,
+    "scientifically_reviewed_answers": 5,
+    "scientifically_correct_answers": 1,
+    "partially_correct_answers": 2,
+    "incomplete_answers": 2,
+    "scientific_correctness_accuracy_completed": 0.2,
+    "scientific_correctness_accuracy_attempted": 0.16666666666666666,
+    "independent_human_review": false,
+    "additional_llm_calls": 0
+  },
+  "failures": [
+    {
+      "case_id": "CMP-006",
+      "error_type": "ComparisonEvidenceError",
+      "diagnostic_review": {
+        "status": "unresolved",
+        "notes": "ComparisonEvidenceError recorded. Exact triggering validation condition unavailable."
+      }
+    }
+  ],
+  "results": [
+    {
+      "case_id": "CMP-001",
+      "question": "How do the primary attention mechanisms proposed by the two papers differ?",
+      "reference_answer": "The Transformer is based on attention mechanisms. TPA represents queries, keys and values using tensor decompositions.",
+      "expected_claims": [
+        {
+          "claim_id": "CMP-001-C01",
+          "statement": "The Transformer is based on attention mechanisms.",
+          "evidence_ids": [
+            "CMP-001-E01"
+          ],
+          "required": true
+        },
+        {
+          "claim_id": "CMP-001-C02",
+          "statement": "TPA represents queries, keys and values using tensor decompositions.",
+          "evidence_ids": [
+            "CMP-001-E02"
+          ],
+          "required": true
+        }
+      ],
+      "ground_truth_evidence": [
+        {
+          "evidence_id": "CMP-001-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 1,
+          "modality": "text",
+          "section": null,
+          "reference_text": "based solely on attention mechanisms",
+          "visual_label": null,
+          "relevance_grade": 3
+        },
+        {
+          "evidence_id": "CMP-001-E02",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 1,
+          "modality": "text",
+          "section": null,
+          "reference_text": "uses tensor decompositions to represent queries, keys, and values compactly",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "metrics": {
+        "case_id": "CMP-001",
+        "status": "partial",
+        "question_valid": true,
+        "document_scope_valid": true,
+        "dimension_coverage": 1.0,
+        "paper_coverage": 1.0,
+        "supported_finding_coverage": 1.0,
+        "citation_ownership_valid": true,
+        "citation_registry_valid": true,
+        "evidence_recall": 0.5,
+        "matched_evidence_ids": [
+          "CMP-001-E01"
+        ],
+        "expected_evidence_count": 2,
+        "comparability_labels": [
+          "partially_comparable"
+        ],
+        "limitations_present": true,
+        "generation_performed": true,
+        "retrieval_time_ms": 6099.753708112985,
+        "generation_time_ms": 2993.5115829575807,
+        "total_time_ms": 9976.598209002987,
+        "input_tokens": 4036,
+        "output_tokens": 612,
+        "total_tokens": 4648,
+        "requires_scientific_review": true,
+        "passed": false
+      },
+      "wall_time_ms": 9977.076791925356,
+      "response": {
+        "question": "How do the primary attention mechanisms proposed by the two papers differ?",
+        "status": "partial",
+        "model": "gemini-3.5-flash-lite",
+        "retrieval_strategy": "reranked",
+        "papers": [
+          {
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "indexed_chunks": 66
+          },
+          {
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "filename": "2501.06425v7.pdf",
+            "indexed_chunks": 252
+          }
+        ],
+        "dimensions": [
+          "architecture"
+        ],
+        "comparisons": [
+          {
+            "dimension": "architecture",
+            "findings": [
+              {
+                "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+                "status": "supported",
+                "finding": "The paper proposes the Transformer, an architecture that relies entirely on multi-headed self-attention mechanisms and encoder-decoder attention, dispensing with recurrence and convolutions entirely.",
+                "source_ids": [
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+                "status": "supported",
+                "finding": "The paper proposes Tensor Product Attention (TPA) along with its variant TPA-KVonly, and evaluates them against standard baseline attention mechanisms such as Multi-Head Attention (MHA), Multi-Query Attention (MQA), Grouped Query Attention (GQA), and Multi-head Latent Attention (MLA).",
+                "source_ids": [
+                  7,
+                  8,
+                  10
+                ]
+              }
+            ],
+            "comparability": "partially_comparable",
+            "synthesis": "Both papers focus on attention mechanisms within sequence modeling architectures, but they address different evolutionary stages of attention. P1 introduces the foundational Transformer architecture based on standard multi-head self-attention and encoder-decoder attention to replace recurrence. In contrast, P2 introduces Tensor Product Attention (TPA) as an alternative mechanism compared alongside modern efficiency-oriented variants like MHA, MQA, GQA, and MLA.",
+            "source_ids": [
+              3,
+              8
+            ],
+            "limitations": [
+              "The papers discuss attention mechanisms from different historical eras and architectural paradigms, making direct functional equivalence of the proposed mechanisms partial rather than direct."
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "retrieved_chunks": 5,
+            "context_chunks": 5,
+            "cited_chunks": 3,
+            "retrieval_time_ms": 4655.03
+          },
+          {
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "retrieved_chunks": 5,
+            "context_chunks": 5,
+            "cited_chunks": 3,
+            "retrieval_time_ms": 4705.18
+          }
+        ],
+        "sources": [
+          {
+            "section": {
+              "title": "Applications of Attention in our Model",
+              "number": "3.2.3",
+              "level": 3,
+              "section_type": "methodology",
+              "path": [
+                "Model Architecture",
+                "Attention",
+                "Applications of Attention in our Model"
+              ],
+              "start_page": 5,
+              "detection_method": "outline"
+            },
+            "source_id": 2,
+            "chunk_id": "2cbafcc4847025590b3fdb5b510cba3d04e9e2769fc5f11034dba50367d19a3d",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 5,
+            "text": "3.2.3    Applications of Attention in our Model\n\nThe Transformer uses multi-head attention in three different ways:\n\n        \u2022 In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer,\n          and the memory keys and values come from the output of the encoder. This allows every\n          position in the decoder to attend over all positions in the input sequence. This mimics the\n          typical encoder-decoder attention mechanisms in sequence-to-sequence models such as\n          [38, 2, 9].\n        \u2022 The encoder contains self-attention layers. In a self-attention layer all of the keys, values\n          and queries come from the same place, in this case, the output of the previous layer in the\n          encoder. Each position in the encoder can attend to all positions in the previous layer of the\n          encoder.\n        \u2022 Similarly, self-attention layers in the decoder allow each position in the decoder to attend to\n          all positions in the decoder up to and including that position. We need to prevent",
+            "score": 0.51157176,
+            "citation": "1706.03762v7.pdf, p. 5",
+            "provenance": {
+              "dense_rank": 2,
+              "dense_score": 0.51157176,
+              "sparse_rank": 7,
+              "sparse_score": 14.111098973010384,
+              "fused_rank": 2,
+              "rrf_score": 0.031054405392392875,
+              "reranked_rank": 2,
+              "reranker_score": 0.44717133045196533
+            }
+          },
+          {
+            "section": {
+              "title": "Abstract",
+              "number": null,
+              "level": 1,
+              "section_type": "abstract",
+              "path": [
+                "Abstract"
+              ],
+              "start_page": 1,
+              "detection_method": "known_heading"
+            },
+            "source_id": 3,
+            "chunk_id": "5e8ef3cf76cc1617336ce3952a610d84b5f3fe42feb58edaa21c8e6499df9e55",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 1,
+            "text": "Abstract\n\n          The dominant sequence transduction models are based on complex recurrent or\n          convolutional neural networks that include an encoder and a decoder. The best\n          performing models also connect the encoder and decoder through an attention\n          mechanism. We propose a new simple network architecture, the Transformer,\n          based solely on attention mechanisms, dispensing with recurrence and convolutions\n          entirely. Experiments on two machine translation tasks show these models to\n          be superior in quality while being more parallelizable and requiring significantly\n          less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-\n          to-German translation task, improving over the existing best results, including\n          ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task,\n          our model establishes a new single-model state-of-the-art BLEU score of 41.8 after\n          training for 3.5 days on eight GPUs, a small fraction of the training costs of the\n          best models from the literature. We show that the Transformer",
+            "score": 15.020239015352887,
+            "citation": "1706.03762v7.pdf, p. 1",
+            "provenance": {
+              "dense_rank": null,
+              "dense_score": null,
+              "sparse_rank": 5,
+              "sparse_score": 15.020239015352887,
+              "fused_rank": 15,
+              "rrf_score": 0.015384615384615385,
+              "reranked_rank": 3,
+              "reranker_score": -0.26662227511405945
+            }
+          },
+          {
+            "section": {
+              "title": "Conclusion",
+              "number": "7",
+              "level": 1,
+              "section_type": "conclusion",
+              "path": [
+                "Conclusion"
+              ],
+              "start_page": 10,
+              "detection_method": "outline"
+            },
+            "source_id": 4,
+            "chunk_id": "0a8e68770fb85096a081c8e53cb38065b6612ebb64edcf6abd51cbdaab3c4317",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 10,
+            "text": "7   Conclusion\n\nIn this work, we presented the Transformer, the first sequence transduction model based entirely on\nattention, replacing the recurrent layers most commonly used in encoder-decoder architectures with\nmulti-headed self-attention.\nFor translation tasks, the Transformer can be trained significantly faster than architectures based\non recurrent or convolutional layers. On both WMT 2014 English-to-German and WMT 2014\nEnglish-to-French translation tasks, we achieve a new state of the art. In the former task our best\nmodel outperforms even all previously reported ensembles.\nWe are excited about the future of attention-based models and plan to apply them to other tasks. We\nplan to extend the Transformer to problems involving input and output modalities other than text and\nto investigate local, restricted attention mechanisms to efficiently handle large inputs and outputs\nsuch as images, audio and video. Making generation less sequential is another research goals of ours.\n\nThe code we used to train and evaluate our models is available at https://github.com/\ntensorflow",
+            "score": 15.100669742177152,
+            "citation": "1706.03762v7.pdf, p. 10",
+            "provenance": {
+              "dense_rank": null,
+              "dense_score": null,
+              "sparse_rank": 3,
+              "sparse_score": 15.100669742177152,
+              "fused_rank": 13,
+              "rrf_score": 0.015873015873015872,
+              "reranked_rank": 4,
+              "reranker_score": -0.4177049398422241
+            }
+          },
+          {
+            "section": {
+              "title": "Language Modeling Tasks",
+              "number": "6.1",
+              "level": 2,
+              "section_type": "experiments",
+              "path": [
+                "Experiments",
+                "Language Modeling Tasks"
+              ],
+              "start_page": 8,
+              "detection_method": "outline"
+            },
+            "source_id": 7,
+            "chunk_id": "2e4b9be024b5b70b644b8839a93aed2491a43997561307f24796616da3e5c1d7",
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "filename": "2501.06425v7.pdf",
+            "page_number": 8,
+            "text": "mechanisms\nhave the same number of parameters as the standard Multi-Head Attention (MHA), which has 4d2model\nparameters per attention layer. We train models at four scales: small (124M parameters), medium\n(353M), large (773M), and XL (1.5B). We pretrain all models for 50B tokens (roughly half an epoch\nover FineWeb-Edu-100B). Details on architecture hyperparameters and training hardware are shown\nin Appendix H.1.\n\nTraining & Validation Curves.                                                  Figure 4 compares validation loss curves for the medium (353M),\nlarge (773M), and XL (1.5B) models on FineWeb-Edu-100B. Training loss curves are provided in\nAppendix Figure 3. Overall, TPA (red curves) and its simpler variant TPA-KVonly (pink curves) (see\nAppendix G) converge as fast as or faster than the baselines (MHA, MQA, GQA, MLA) while",
+            "score": 0.47559804,
+            "citation": "2501.06425v7.pdf, p. 8",
+            "provenance": {
+              "dense_rank": 5,
+              "dense_score": 0.47559804,
+              "sparse_rank": null,
+              "sparse_score": null,
+              "fused_rank": 11,
+              "rrf_score": 0.015384615384615385,
+              "reranked_rank": 2,
+              "reranker_score": -1.630673885345459
+            }
+          },
+          {
+            "section": {
+              "title": "Language Modeling Tasks",
+              "number": "6.1",
+              "level": 2,
+              "section_type": "experiments",
+              "path": [
+                "Experiments",
+                "Language Modeling Tasks"
+              ],
+              "start_page": 8,
+              "detection_method": "outline"
+            },
+            "source_id": 8,
+            "chunk_id": "3b5fbb1cfd0ea6f2c23df94e6bacd31df31301416dd1fa7bcefe35855f5f4a28",
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "filename": "2501.06425v7.pdf",
+            "page_number": 8,
+            "text": "6.1          Language Modeling Tasks\n\nAll experiments reported in this paper are implemented based on the nanoGPT codebase [24], and\nwe pretrain our models using the FineWeb-Edu 100B dataset [37]. The dataset contains 100 billion\ntokens for training and 0.1 billion tokens for validation. We compare T6 against the baseline Llama\narchitecture [58] with SwiGLU activation [47] and RoPE embeddings [52], as well as Llama variants\nthat replace Multi-Head Attention (MHA; [60]) with Multi-Query Attention (MQA; [46]), Grouped\nQuery Attention (GQA; [2]), or Multi-head Latent Attention (MLA; [32]). In our experiments, the\nnumber of heads h is adjusted for each attention mechanism to ensure that all attention mechanisms\nhave the same number of parameters as the standard Multi-Head Attention (MHA), which has 4d2model\nparameters per attention layer. We train models at four scales: small (",
+            "score": 0.46000972,
+            "citation": "2501.06425v7.pdf, p. 8",
+            "provenance": {
+              "dense_rank": 7,
+              "dense_score": 0.46000972,
+              "sparse_rank": null,
+              "sparse_score": null,
+              "fused_rank": 14,
+              "rrf_score": 0.014925373134328358,
+              "reranked_rank": 3,
+              "reranker_score": -2.0945992469787598
+            }
+          },
+          {
+            "section": {
+              "title": "Abstract",
+              "number": null,
+              "level": 1,
+              "section_type": "abstract",
+              "path": [
+                "Abstract"
+              ],
+              "start_page": 1,
+              "detection_method": "known_heading"
+            },
+            "source_id": 10,
+            "chunk_id": "8926fc5f10e0663e440e5a643ca76491dd8c65f0b99eef1dc4166ba675b33280",
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "filename": "2501.06425v7.pdf",
+            "page_number": 1,
+            "text": ",\n         Multi-Query Attention (MQA), Grouped-Query Attention (GQA), and Multi-Head\n         Latent Attention (MLA) across various metrics, including perplexity and a range of\n         established evaluation benchmarks. Notably, TPA\u2019s memory efficiency and compu-\n         tational efficiency at the decoding stage enable processing longer sequences under\n         fixed resource constraints, addressing a critical scalability challenge in modern\n         language models. Project Page: https://github.com/tensorgi/TPA.",
+            "score": 0.45528197,
+            "citation": "2501.06425v7.pdf, p. 1",
+            "provenance": {
+              "dense_rank": 9,
+              "dense_score": 0.45528197,
+              "sparse_rank": null,
+              "sparse_score": null,
+              "fused_rank": 19,
+              "rrf_score": 0.014492753623188406,
+              "reranked_rank": 5,
+              "reranker_score": -4.872803211212158
+            }
+          }
+        ],
+        "summary": "The comparison shows that the first paper introduces the foundational multi-head self-attention and encoder-decoder attention mechanisms for the Transformer model, completely replacing recurrence. The second paper proposes Tensor Product Attention (TPA) and evaluates it against various established attention mechanisms like MHA, MQA, GQA, and MLA to improve decoding efficiency.",
+        "limitations": [
+          "The analysis is constrained to the architectural dimension based solely on the provided evidence passages.",
+          "The papers discuss attention mechanisms from different historical eras and architectural paradigms, making direct functional equivalence of the proposed mechanisms partial rather than direct."
+        ],
+        "retrieval_time_ms": 6099.753708112985,
+        "generation_time_ms": 2993.5115829575807,
+        "total_time_ms": 9976.598209002987,
+        "generation_performed": true,
+        "usage": {
+          "input_tokens": 4036,
+          "output_tokens": 612,
+          "total_tokens": 4648
+        }
+      },
+      "scientific_review": {
+        "status": "completed",
+        "correctness": "partially_correct",
+        "notes": "Transformer mechanism identified correctly. TPA tensor decomposition explanation incomplete.",
+        "review_method": "assistant_source_passage_review",
+        "independent_human_review": false
+      }
+    },
+    {
+      "case_id": "CMP-002",
+      "question": "How do the two papers incorporate positional information?",
+      "reference_answer": "The Transformer uses sinusoidal positional encodings. TPA supports rotary positional embeddings applied to query and key factors.",
+      "expected_claims": [
+        {
+          "claim_id": "CMP-002-C01",
+          "statement": "The Transformer uses sinusoidal positional encodings.",
+          "evidence_ids": [
+            "CMP-002-E01"
+          ],
+          "required": true
+        },
+        {
+          "claim_id": "CMP-002-C02",
+          "statement": "TPA supports rotary positional embeddings applied to query and key factors.",
+          "evidence_ids": [
+            "CMP-002-E02"
+          ],
+          "required": true
+        }
+      ],
+      "ground_truth_evidence": [
+        {
+          "evidence_id": "CMP-002-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 6,
+          "modality": "text",
+          "section": null,
+          "reference_text": "sine and cosine functions of different frequencies",
+          "visual_label": null,
+          "relevance_grade": 3
+        },
+        {
+          "evidence_id": "CMP-002-E02",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 2,
+          "modality": "text",
+          "section": null,
+          "reference_text": "rotary position embedding (rope) is applied to the bq(xt) and bk(xt) factors",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "metrics": {
+        "case_id": "CMP-002",
+        "status": "partial",
+        "question_valid": true,
+        "document_scope_valid": true,
+        "dimension_coverage": 1.0,
+        "paper_coverage": 0.5,
+        "supported_finding_coverage": 0.5,
+        "citation_ownership_valid": true,
+        "citation_registry_valid": true,
+        "evidence_recall": 0.5,
+        "matched_evidence_ids": [
+          "CMP-002-E01"
+        ],
+        "expected_evidence_count": 2,
+        "comparability_labels": [
+          "insufficient_evidence"
+        ],
+        "limitations_present": true,
+        "generation_performed": true,
+        "retrieval_time_ms": 1595.2332080341876,
+        "generation_time_ms": 4582.473875023425,
+        "total_time_ms": 6755.114666884765,
+        "input_tokens": 4240,
+        "output_tokens": 427,
+        "total_tokens": 4667,
+        "requires_scientific_review": true,
+        "passed": false
+      },
+      "wall_time_ms": 6755.551917012781,
+      "response": {
+        "question": "How do the two papers incorporate positional information?",
+        "status": "partial",
+        "model": "gemini-3.5-flash-lite",
+        "retrieval_strategy": "reranked",
+        "papers": [
+          {
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "indexed_chunks": 66
+          },
+          {
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "filename": "2501.06425v7.pdf",
+            "indexed_chunks": 252
+          }
+        ],
+        "dimensions": [
+          "methodology"
+        ],
+        "comparisons": [
+          {
+            "dimension": "methodology",
+            "findings": [
+              {
+                "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+                "status": "supported",
+                "finding": "The model incorporates positional information by adding sinusoidal positional encodings (using sine and cosine functions of different frequencies) to the input embeddings at the bottoms of the encoder and decoder stacks.",
+                "source_ids": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+                "status": "insufficient_evidence",
+                "finding": "The provided evidence does not discuss how positional information is incorporated.",
+                "source_ids": []
+              }
+            ],
+            "comparability": "insufficient_evidence",
+            "synthesis": "A meaningful comparison cannot be made because the second paper lacks sufficient evidence regarding positional information incorporation.",
+            "source_ids": [],
+            "limitations": [
+              "Paper P2 lacks relevant evidence regarding the incorporation of positional information."
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "retrieved_chunks": 5,
+            "context_chunks": 5,
+            "cited_chunks": 2,
+            "retrieval_time_ms": 1594.52
+          },
+          {
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "retrieved_chunks": 5,
+            "context_chunks": 5,
+            "cited_chunks": 0,
+            "retrieval_time_ms": 1355.5
+          }
+        ],
+        "sources": [
+          {
+            "section": {
+              "title": "Positional Encoding",
+              "number": "3.5",
+              "level": 2,
+              "section_type": "methodology",
+              "path": [
+                "Model Architecture",
+                "Positional Encoding"
+              ],
+              "start_page": 6,
+              "detection_method": "outline"
+            },
+            "source_id": 1,
+            "chunk_id": "30d3dd9442329f200abda297088c61987f48ef755ed25f1d7b6f62a829a96441",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 6,
+            "text": "+1) = cos(pos/100002i/dmodel)\n\nwhere pos is the position and i is the dimension. That is, each dimension of the positional encoding\ncorresponds to a sinusoid. The wavelengths form a geometric progression from 2\u03c0 to 10000 \u00b7 2\u03c0. We\nchose this function because we hypothesized it would allow the model to easily learn to attend by\nrelative positions, since for any fixed offset k, PEpos+k can be represented as a linear function of\nPEpos.\nWe also experimented with using learned positional embeddings [9] instead, and found that the two\nversions produced nearly identical results (see Table 3 row (E)). We chose the sinusoidal version\nbecause it may allow the model to extrapolate to sequence lengths longer than the ones encountered\nduring training.",
+            "score": 8.117562835033462,
+            "citation": "1706.03762v7.pdf, p. 6",
+            "provenance": {
+              "dense_rank": null,
+              "dense_score": null,
+              "sparse_rank": 3,
+              "sparse_score": 8.117562835033462,
+              "fused_rank": 3,
+              "rrf_score": 0.015873015873015872,
+              "reranked_rank": 1,
+              "reranker_score": -7.46654748916626
+            }
+          },
+          {
+            "section": {
+              "title": "Positional Encoding",
+              "number": "3.5",
+              "level": 2,
+              "section_type": "methodology",
+              "path": [
+                "Model Architecture",
+                "Positional Encoding"
+              ],
+              "start_page": 6,
+              "detection_method": "outline"
+            },
+            "source_id": 2,
+            "chunk_id": "33f700c70348fe982f709f17afa51d7d46ea6a313ceaa337c6118767a24ca14c",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 6,
+            "text": "3.5   Positional Encoding\n\nSince our model contains no recurrence and no convolution, in order for the model to make use of the\norder of the sequence, we must inject some information about the relative or absolute position of the\ntokens in the sequence. To this end, we add \"positional encodings\" to the input embeddings at the\nbottoms of the encoder and decoder stacks. The positional encodings have the same dimension dmodel\nas the embeddings, so that the two can be summed. There are many choices of positional encodings,\nlearned and fixed [9].\nIn this work, we use sine and cosine functions of different frequencies:\n\n\n                                   PE(pos,2i) = sin(pos/100002i/dmodel)\n                                 PE(pos,2i+1) = cos(pos/100002i/dmodel)\n\nwhere pos is the position and i is the dimension. That is, each dimension of the positional",
+            "score": 10.570507638011234,
+            "citation": "1706.03762v7.pdf, p. 6",
+            "provenance": {
+              "dense_rank": null,
+              "dense_score": null,
+              "sparse_rank": 1,
+              "sparse_score": 10.570507638011234,
+              "fused_rank": 1,
+              "rrf_score": 0.01639344262295082,
+              "reranked_rank": 2,
+              "reranker_score": -7.897696018218994
+            }
+          }
+        ],
+        "summary": "Paper P1 incorporates positional information into its Transformer architecture via sinusoidal positional encodings added to the input embeddings, whereas Paper P2 lacks sufficient evidence in the provided passages to discuss positional information.",
+        "limitations": [
+          "P2 / methodology: Available context did not establish a supported finding.",
+          "The analysis is constrained by a lack of relevant evidence in Paper P2 regarding positional information.",
+          "Paper P2 lacks relevant evidence regarding the incorporation of positional information."
+        ],
+        "retrieval_time_ms": 1595.2332080341876,
+        "generation_time_ms": 4582.473875023425,
+        "total_time_ms": 6755.114666884765,
+        "generation_performed": true,
+        "usage": {
+          "input_tokens": 4240,
+          "output_tokens": 427,
+          "total_tokens": 4667
+        }
+      },
+      "scientific_review": {
+        "status": "completed",
+        "correctness": "partially_correct",
+        "notes": "Transformer positional encoding correct. TPA positional encoding evidence insufficient.",
+        "review_method": "assistant_source_passage_review",
+        "independent_human_review": false
+      }
+    },
+    {
+      "case_id": "CMP-003",
+      "question": "What new model architectures are introduced by the two papers?",
+      "reference_answer": "The first paper introduces the Transformer architecture. The second paper introduces the T6 architecture.",
+      "expected_claims": [
+        {
+          "claim_id": "CMP-003-C01",
+          "statement": "The first paper introduces the Transformer architecture.",
+          "evidence_ids": [
+            "CMP-003-E01"
+          ],
+          "required": true
+        },
+        {
+          "claim_id": "CMP-003-C02",
+          "statement": "The second paper introduces the T6 architecture.",
+          "evidence_ids": [
+            "CMP-003-E02"
+          ],
+          "required": true
+        }
+      ],
+      "ground_truth_evidence": [
+        {
+          "evidence_id": "CMP-003-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 1,
+          "modality": "text",
+          "section": null,
+          "reference_text": "the transformer, based solely on attention mechanisms",
+          "visual_label": null,
+          "relevance_grade": 3
+        },
+        {
+          "evidence_id": "CMP-003-E02",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 1,
+          "modality": "text",
+          "section": null,
+          "reference_text": "we introduce the tensor product attention transformer (t6)",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "metrics": {
+        "case_id": "CMP-003",
+        "status": "partial",
+        "question_valid": true,
+        "document_scope_valid": true,
+        "dimension_coverage": 1.0,
+        "paper_coverage": 1.0,
+        "supported_finding_coverage": 1.0,
+        "citation_ownership_valid": true,
+        "citation_registry_valid": true,
+        "evidence_recall": 0.5,
+        "matched_evidence_ids": [
+          "CMP-003-E01"
+        ],
+        "expected_evidence_count": 2,
+        "comparability_labels": [
+          "partially_comparable"
+        ],
+        "limitations_present": true,
+        "generation_performed": true,
+        "retrieval_time_ms": 1624.897708185017,
+        "generation_time_ms": 2247.223084094003,
+        "total_time_ms": 4447.0607079565525,
+        "input_tokens": 3946,
+        "output_tokens": 541,
+        "total_tokens": 4487,
+        "requires_scientific_review": true,
+        "passed": false
+      },
+      "wall_time_ms": 4447.451040847227,
+      "response": {
+        "question": "What new model architectures are introduced by the two papers?",
+        "status": "partial",
+        "model": "gemini-3.5-flash-lite",
+        "retrieval_strategy": "reranked",
+        "papers": [
+          {
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "indexed_chunks": 66
+          },
+          {
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "filename": "2501.06425v7.pdf",
+            "indexed_chunks": 252
+          }
+        ],
+        "dimensions": [
+          "contributions"
+        ],
+        "comparisons": [
+          {
+            "dimension": "contributions",
+            "findings": [
+              {
+                "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+                "status": "supported",
+                "finding": "Introduces the Transformer, a sequence transduction model architecture based entirely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+                "source_ids": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+                "status": "supported",
+                "finding": "Proposes a new architecture called Tensor Product Attention Transformer (T6), which utilizes Tensor Product Attention (TPA) in place of standard multi-head or grouped-query attention within the overall architecture of LLaMA.",
+                "source_ids": [
+                  9
+                ]
+              }
+            ],
+            "comparability": "partially_comparable",
+            "synthesis": "Both papers introduce novel attention-based model architectures designed to advance sequence modeling and transduction. The first paper introduces the Transformer, which replaces recurrence and convolutions entirely with self-attention mechanisms, while the second paper introduces the Tensor Product Attention Transformer (T6), which replaces standard multi-head or grouped-query attention with Tensor Product Attention within an existing LLaMA-based framework.",
+            "source_ids": [
+              1,
+              2,
+              3,
+              9
+            ],
+            "limitations": [
+              "The papers propose architectures targeting different eras and scales of language modeling, making direct architectural equivalence complex to evaluate without controlling for baseline design choices."
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "retrieved_chunks": 5,
+            "context_chunks": 5,
+            "cited_chunks": 3,
+            "retrieval_time_ms": 1624.24
+          },
+          {
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "retrieved_chunks": 5,
+            "context_chunks": 5,
+            "cited_chunks": 1,
+            "retrieval_time_ms": 1378.56
+          }
+        ],
+        "sources": [
+          {
+            "section": {
+              "title": "Introduction",
+              "number": "1",
+              "level": 1,
+              "section_type": "introduction",
+              "path": [
+                "Introduction"
+              ],
+              "start_page": 2,
+              "detection_method": "outline"
+            },
+            "source_id": 1,
+            "chunk_id": "7cb953a5c267bc82b6aaf9d043f01a2d18d403f13b36273d901c2a0b1f169ca1",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 2,
+            "text": "significant improvements in computational efficiency through factorization tricks [21] and conditional\ncomputation [32], while also improving model performance in case of the latter. The fundamental\nconstraint of sequential computation, however, remains.\n\nAttention mechanisms have become an integral part of compelling sequence modeling and transduc-\ntion models in various tasks, allowing modeling of dependencies without regard to their distance in\nthe input or output sequences [2, 19]. In all but a few cases [27], however, such attention mechanisms\nare used in conjunction with a recurrent network.\nIn this work we propose the Transformer, a model architecture eschewing recurrence and instead\nrelying entirely on an attention mechanism to draw global dependencies between input and output.\nThe Transformer allows for significantly more parallelization and can reach a new state of the art in\ntranslation quality after being trained for as little as twelve hours on eight P100 GPUs.",
+            "score": 10.748382865859979,
+            "citation": "1706.03762v7.pdf, p. 2",
+            "provenance": {
+              "dense_rank": null,
+              "dense_score": null,
+              "sparse_rank": 5,
+              "sparse_score": 10.748382865859979,
+              "fused_rank": 7,
+              "rrf_score": 0.015384615384615385,
+              "reranked_rank": 1,
+              "reranker_score": -4.960910797119141
+            }
+          },
+          {
+            "section": {
+              "title": "Abstract",
+              "number": null,
+              "level": 1,
+              "section_type": "abstract",
+              "path": [
+                "Abstract"
+              ],
+              "start_page": 1,
+              "detection_method": "known_heading"
+            },
+            "source_id": 2,
+            "chunk_id": "5e8ef3cf76cc1617336ce3952a610d84b5f3fe42feb58edaa21c8e6499df9e55",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 1,
+            "text": "Abstract\n\n          The dominant sequence transduction models are based on complex recurrent or\n          convolutional neural networks that include an encoder and a decoder. The best\n          performing models also connect the encoder and decoder through an attention\n          mechanism. We propose a new simple network architecture, the Transformer,\n          based solely on attention mechanisms, dispensing with recurrence and convolutions\n          entirely. Experiments on two machine translation tasks show these models to\n          be superior in quality while being more parallelizable and requiring significantly\n          less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-\n          to-German translation task, improving over the existing best results, including\n          ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task,\n          our model establishes a new single-model state-of-the-art BLEU score of 41.8 after\n          training for 3.5 days on eight GPUs, a small fraction of the training costs of the\n          best models from the literature. We show that the Transformer",
+            "score": 10.055384787434638,
+            "citation": "1706.03762v7.pdf, p. 1",
+            "provenance": {
+              "dense_rank": null,
+              "dense_score": null,
+              "sparse_rank": 6,
+              "sparse_score": 10.055384787434638,
+              "fused_rank": 8,
+              "rrf_score": 0.015151515151515152,
+              "reranked_rank": 2,
+              "reranker_score": -5.193497657775879
+            }
+          },
+          {
+            "section": {
+              "title": "Conclusion",
+              "number": "7",
+              "level": 1,
+              "section_type": "conclusion",
+              "path": [
+                "Conclusion"
+              ],
+              "start_page": 10,
+              "detection_method": "outline"
+            },
+            "source_id": 3,
+            "chunk_id": "0a8e68770fb85096a081c8e53cb38065b6612ebb64edcf6abd51cbdaab3c4317",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 10,
+            "text": "7   Conclusion\n\nIn this work, we presented the Transformer, the first sequence transduction model based entirely on\nattention, replacing the recurrent layers most commonly used in encoder-decoder architectures with\nmulti-headed self-attention.\nFor translation tasks, the Transformer can be trained significantly faster than architectures based\non recurrent or convolutional layers. On both WMT 2014 English-to-German and WMT 2014\nEnglish-to-French translation tasks, we achieve a new state of the art. In the former task our best\nmodel outperforms even all previously reported ensembles.\nWe are excited about the future of attention-based models and plan to apply them to other tasks. We\nplan to extend the Transformer to problems involving input and output modalities other than text and\nto investigate local, restricted attention mechanisms to efficiently handle large inputs and outputs\nsuch as images, audio and video. Making generation less sequential is another research goals of ours.\n\nThe code we used to train and evaluate our models is available at https://github.com/\ntensorflow",
+            "score": 12.841481399504298,
+            "citation": "1706.03762v7.pdf, p. 10",
+            "provenance": {
+              "dense_rank": null,
+              "dense_score": null,
+              "sparse_rank": 2,
+              "sparse_score": 12.841481399504298,
+              "fused_rank": 4,
+              "rrf_score": 0.016129032258064516,
+              "reranked_rank": 3,
+              "reranker_score": -6.345941066741943
+            }
+          },
+          {
+            "section": {
+              "title": "Model Architectures",
+              "number": "4.3",
+              "level": 2,
+              "section_type": "unknown",
+              "path": [
+                "Expressing MHA, MQA, GQA as Non-contextual TPA",
+                "Model Architectures"
+              ],
+              "start_page": 7,
+              "detection_method": "outline"
+            },
+            "source_id": 9,
+            "chunk_id": "95e0aa4c7c81d6644b4319d3bcdbe1e96e3bd075add8c8d3f265d234b2d82dd4",
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "filename": "2501.06425v7.pdf",
+            "page_number": 7,
+            "text": "4.3   Model Architectures\n\nWe propose a new architecture called Tensor ProducT ATTenTion Transformer (T6), which uses\nour Tensor Product Attention (TPA) in place of standard MHA (multi-head attention) or GQA\n(grouped-query attention). Building upon the query, key, and value tensors Q, K, V \u2208                       RT \u00d7h\u00d7dh\ndefined in Section 3.1, T6 utilizes the overall architecture of LLaMA [58] while changing the self-\nattention block to our TPA-based version. The feed-forward network (FFN) adopts a SwiGLU layer,\nas in [47, 58].\n\nRotary Positional Embedding (RoPE). As discussed in Section 3.2, RoPE [52] is applied to the Q\nand K. Within TPA, we pre-rotate the factor bQt (xt) and bKs (xs) directly, so that each Ks is already\nrotated prior to caching, see Equation (3.5) and Theorem 3.1.\nSwiGLU Feed",
+            "score": 15.718400250758592,
+            "citation": "2501.06425v7.pdf, p. 7",
+            "provenance": {
+              "dense_rank": null,
+              "dense_score": null,
+              "sparse_rank": 6,
+              "sparse_score": 15.718400250758592,
+              "fused_rank": 12,
+              "rrf_score": 0.015151515151515152,
+              "reranked_rank": 4,
+              "reranker_score": -6.128576278686523
+            }
+          }
+        ],
+        "summary": "The research papers introduce distinct attention-based architectures: the Transformer, which builds sequence transduction entirely on attention and discards recurrence and convolutions, and the Tensor Product Attention Transformer (T6), which integrates Tensor Product Attention into a LLaMA-style backbone.",
+        "limitations": [
+          "The scope is restricted to the new architectures introduced in the supplied papers.",
+          "The papers propose architectures targeting different eras and scales of language modeling, making direct architectural equivalence complex to evaluate without controlling for baseline design choices."
+        ],
+        "retrieval_time_ms": 1624.897708185017,
+        "generation_time_ms": 2247.223084094003,
+        "total_time_ms": 4447.0607079565525,
+        "generation_performed": true,
+        "usage": {
+          "input_tokens": 3946,
+          "output_tokens": 541,
+          "total_tokens": 4487
+        }
+      },
+      "scientific_review": {
+        "status": "completed",
+        "correctness": "correct",
+        "notes": "Both architectural contributions identified. TPA citation uses an alternative passage rather than the annotated reference.",
+        "review_method": "assistant_source_passage_review",
+        "independent_human_review": false
+      }
+    },
+    {
+      "case_id": "CMP-004",
+      "question": "How do the two papers represent attention heads and their inputs?",
+      "reference_answer": "The original Transformer uses eight parallel attention heads. TPA forms query, key and value tensors from factor matrices.",
+      "expected_claims": [
+        {
+          "claim_id": "CMP-004-C01",
+          "statement": "The original Transformer uses eight parallel attention heads.",
+          "evidence_ids": [
+            "CMP-004-E01"
+          ],
+          "required": true
+        },
+        {
+          "claim_id": "CMP-004-C02",
+          "statement": "TPA forms query, key and value tensors from factor matrices.",
+          "evidence_ids": [
+            "CMP-004-E02"
+          ],
+          "required": true
+        }
+      ],
+      "ground_truth_evidence": [
+        {
+          "evidence_id": "CMP-004-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 5,
+          "modality": "text",
+          "section": null,
+          "reference_text": "h = 8 parallel attention layers",
+          "visual_label": null,
+          "relevance_grade": 3
+        },
+        {
+          "evidence_id": "CMP-004-E02",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 2,
+          "modality": "text",
+          "section": null,
+          "reference_text": "the query, key, and value tensors for each attention head",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "metrics": {
+        "case_id": "CMP-004",
+        "status": "answered",
+        "question_valid": true,
+        "document_scope_valid": true,
+        "dimension_coverage": 1.0,
+        "paper_coverage": 1.0,
+        "supported_finding_coverage": 1.0,
+        "citation_ownership_valid": true,
+        "citation_registry_valid": true,
+        "evidence_recall": 0.5,
+        "matched_evidence_ids": [
+          "CMP-004-E01"
+        ],
+        "expected_evidence_count": 2,
+        "comparability_labels": [
+          "comparable"
+        ],
+        "limitations_present": true,
+        "generation_performed": true,
+        "retrieval_time_ms": 1967.9019588511437,
+        "generation_time_ms": 2862.205667188391,
+        "total_time_ms": 5404.708999907598,
+        "input_tokens": 4208,
+        "output_tokens": 497,
+        "total_tokens": 4705,
+        "requires_scientific_review": true,
+        "passed": false
+      },
+      "wall_time_ms": 5405.2056251093745,
+      "response": {
+        "question": "How do the two papers represent attention heads and their inputs?",
+        "status": "answered",
+        "model": "gemini-3.5-flash-lite",
+        "retrieval_strategy": "reranked",
+        "papers": [
+          {
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "indexed_chunks": 66
+          },
+          {
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "filename": "2501.06425v7.pdf",
+            "indexed_chunks": 252
+          }
+        ],
+        "dimensions": [
+          "architecture"
+        ],
+        "comparisons": [
+          {
+            "dimension": "architecture",
+            "findings": [
+              {
+                "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+                "status": "supported",
+                "finding": "The model employs h parallel attention heads, projecting queries, keys, and values using parameter matrices W Q, W K, and W V respectively, and concatenates individual head outputs before a final projection via W O.",
+                "source_ids": [
+                  1
+                ]
+              },
+              {
+                "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+                "status": "supported",
+                "finding": "Attention heads and their inputs are defined using embedding dimension dmodel, h attention heads, head dimension dh, and input xt for the t-th token, with queries, keys, and values denoted as Q, K, V and individual heads denoted as Qi, Ki, Vi.",
+                "source_ids": [
+                  9,
+                  10
+                ]
+              }
+            ],
+            "comparability": "comparable",
+            "synthesis": "Both papers represent multi-head attention by dividing the model's representation into multiple parallel heads with specific projection matrices or head dimensions, combining individual head outputs via concatenation and linear projection.",
+            "source_ids": [
+              1,
+              10
+            ],
+            "limitations": []
+          }
+        ],
+        "evidence": [
+          {
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "retrieved_chunks": 5,
+            "context_chunks": 5,
+            "cited_chunks": 1,
+            "retrieval_time_ms": 1967.29
+          },
+          {
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "retrieved_chunks": 5,
+            "context_chunks": 5,
+            "cited_chunks": 2,
+            "retrieval_time_ms": 1724.15
+          }
+        ],
+        "sources": [
+          {
+            "section": {
+              "title": "Multi-Head Attention",
+              "number": "3.2.2",
+              "level": 3,
+              "section_type": "methodology",
+              "path": [
+                "Model Architecture",
+                "Attention",
+                "Multi-Head Attention"
+              ],
+              "start_page": 4,
+              "detection_method": "outline"
+            },
+            "source_id": 1,
+            "chunk_id": "f430cd49927e1118b6f994b133697eee91216b8c89a84be765ba0a66c7366c2c",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 5,
+            "text": "output values. These are concatenated and once again projected, resulting in the final values, as\ndepicted in Figure 2.\nMulti-head attention allows the model to jointly attend to information from different representation\nsubspaces at different positions. With a single attention head, averaging inhibits this.\n\n                       MultiHead(Q, K, V ) = Concat(head1, ..., headh)W O\n                                   where headi = Attention(QWiQ, KW iK, V W iV )\n\n\nWhere the projections are parameter matrices W Q           \u2208  Rdmodel\u00d7dk, W iK    \u2208  Rdmodel\u00d7dk, W iV   \u2208  Rdmodel\u00d7dv\n                                                        i\nand W O \u2208     Rhdv\u00d7dmodel.\nIn this work we employ h = 8 parallel attention layers, or heads. For each of these we use\ndk = dv = dmodel/h = 64. Due to the reduced dimension of each head, the total computational cost\nis similar to that of single-head attention with full dimensionality.",
+            "score": 0.4928741,
+            "citation": "1706.03762v7.pdf, p. 5",
+            "provenance": {
+              "dense_rank": 4,
+              "dense_score": 0.4928741,
+              "sparse_rank": 16,
+              "sparse_score": 9.916219633827966,
+              "fused_rank": 6,
+              "rrf_score": 0.028782894736842105,
+              "reranked_rank": 1,
+              "reranker_score": 0.3444068431854248
+            }
+          },
+          {
+            "section": {
+              "title": "Background",
+              "number": "2",
+              "level": 1,
+              "section_type": "related_work",
+              "path": [
+                "Background"
+              ],
+              "start_page": 3,
+              "detection_method": "outline"
+            },
+            "source_id": 9,
+            "chunk_id": "81fb4413a859111155befd5a015ff832302882a68f87708d277e5b5f41127d2e",
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "filename": "2501.06425v7.pdf",
+            "page_number": 3,
+            "text": "of a vector or a\nmatrix. Let dmodel be the embedding dimension, h the number of attention heads, dh the dimension\nper head, xt \u2208    Rdmodel the input for the t-th token at a given attention layer, X \u2208            RT \u00d7dmodel denotes\nthe input embeddings for T tokens, and Q, K, V \u2208               RT \u00d7h\u00d7dh denote the queries, keys, and values\nof h heads for T tokens. With a little abuse of notation, Qi, Ki, Vi \u2208                RT \u00d7dh denote the i-th head\nof queries, keys, and values, and Qt, Kt, Vt \u2208               Rh\u00d7dh denote the heads of the query, key, and\nvalue for t-th token. Throughout the paper, W Q, W K, W V denote projection matrices for queries,\nkeys, and values, respectively. In multi-head attention, each head is associated with its own set of\nW Q                                                                   i   \u2208  R dmodel\u00d7dh.5 Similarly, we have an\n   i ,",
+            "score": 0.4637776,
+            "citation": "2501.06425v7.pdf, p. 3",
+            "provenance": {
+              "dense_rank": 7,
+              "dense_score": 0.4637776,
+              "sparse_rank": null,
+              "sparse_score": null,
+              "fused_rank": 16,
+              "rrf_score": 0.014925373134328358,
+              "reranked_rank": 4,
+              "reranker_score": -2.922990083694458
+            }
+          },
+          {
+            "section": {
+              "title": "Multi-Head Attention (MHA)",
+              "number": "2.2",
+              "level": 2,
+              "section_type": "related_work",
+              "path": [
+                "Background",
+                "Multi-Head Attention (MHA)"
+              ],
+              "start_page": 3,
+              "detection_method": "outline"
+            },
+            "source_id": 10,
+            "chunk_id": "675d450e1f076d40add05c7d988182977b1c420cfa48231210328adcf7672e6f",
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "filename": "2501.06425v7.pdf",
+            "page_number": 3,
+            "text": "Qi, Ki, Vi \u2208     RT \u00d7dh are the query, key, and value matrices for the i-th head over T tokens. After\ncomputing each head\u2019s attention output, the results are concatenated and mapped back to the model\u2019s\noriginal dimension via another learnable linear projection matrix W O \u2208                 Rhdh\u00d7dmodel:\n                               MHA(X) = Concat\u0000head1, . . . , headh\u0001              W O.\nMHA enables the model to capture a rich set of dependencies by allowing each head to focus on\ndifferent aspects of the input sequence. We also discuss how MHA, MQA, and GQA relate to TPA in\nthe Section 4.\n\n   5Often, h \u00d7 dh = dmodel, so each head has query/key/value dimension dh.\n\n                                                           3",
+            "score": 0.44573033,
+            "citation": "2501.06425v7.pdf, p. 3",
+            "provenance": {
+              "dense_rank": 15,
+              "dense_score": 0.44573033,
+              "sparse_rank": 15,
+              "sparse_score": 16.280257598393103,
+              "fused_rank": 3,
+              "rrf_score": 0.02666666666666667,
+              "reranked_rank": 5,
+              "reranker_score": -3.0796313285827637
+            }
+          }
+        ],
+        "summary": "Both papers describe multi-head attention architectures that utilize multiple parallel attention heads operating on projected queries, keys, and values, subsequently concatenating the results for the final output projection.",
+        "limitations": [
+          "The analysis is restricted to the architectural representation of attention heads and their inputs as presented in the provided text segments."
+        ],
+        "retrieval_time_ms": 1967.9019588511437,
+        "generation_time_ms": 2862.205667188391,
+        "total_time_ms": 5404.708999907598,
+        "generation_performed": true,
+        "usage": {
+          "input_tokens": 4208,
+          "output_tokens": 497,
+          "total_tokens": 4705
+        }
+      },
+      "scientific_review": {
+        "status": "completed",
+        "correctness": "incomplete",
+        "notes": "Generic attention explanation. Missing eight-head configuration and TPA factorization details.",
+        "review_method": "assistant_source_passage_review",
+        "independent_human_review": false
+      }
+    },
+    {
+      "case_id": "CMP-005",
+      "question": "How do the reported experimental tasks differ between the two papers?",
+      "reference_answer": "The Transformer reports machine translation results. TPA reports language modeling experiments using FineWeb-Edu 100B.",
+      "expected_claims": [
+        {
+          "claim_id": "CMP-005-C01",
+          "statement": "The Transformer reports machine translation results.",
+          "evidence_ids": [
+            "CMP-005-E01"
+          ],
+          "required": true
+        },
+        {
+          "claim_id": "CMP-005-C02",
+          "statement": "TPA reports language modeling experiments using FineWeb-Edu 100B.",
+          "evidence_ids": [
+            "CMP-005-E02"
+          ],
+          "required": true
+        }
+      ],
+      "ground_truth_evidence": [
+        {
+          "evidence_id": "CMP-005-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 1,
+          "modality": "text",
+          "section": null,
+          "reference_text": "28.4 bleu on the wmt 2014 english- to-german translation task",
+          "visual_label": null,
+          "relevance_grade": 3
+        },
+        {
+          "evidence_id": "CMP-005-E02",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 8,
+          "modality": "text",
+          "section": null,
+          "reference_text": "we pretrain our models using the fineweb-edu 100b dataset",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "metrics": {
+        "case_id": "CMP-005",
+        "status": "partial",
+        "question_valid": true,
+        "document_scope_valid": true,
+        "dimension_coverage": 1.0,
+        "paper_coverage": 1.0,
+        "supported_finding_coverage": 1.0,
+        "citation_ownership_valid": true,
+        "citation_registry_valid": true,
+        "evidence_recall": 0.0,
+        "matched_evidence_ids": [],
+        "expected_evidence_count": 2,
+        "comparability_labels": [
+          "partially_comparable"
+        ],
+        "limitations_present": true,
+        "generation_performed": true,
+        "retrieval_time_ms": 1359.878791961819,
+        "generation_time_ms": 4795.316040981561,
+        "total_time_ms": 6727.974249981344,
+        "input_tokens": 3604,
+        "output_tokens": 488,
+        "total_tokens": 4092,
+        "requires_scientific_review": true,
+        "passed": false
+      },
+      "wall_time_ms": 6728.3222081605345,
+      "response": {
+        "question": "How do the reported experimental tasks differ between the two papers?",
+        "status": "partial",
+        "model": "gemini-3.5-flash-lite",
+        "retrieval_strategy": "reranked",
+        "papers": [
+          {
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "indexed_chunks": 66
+          },
+          {
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "filename": "2501.06425v7.pdf",
+            "indexed_chunks": 252
+          }
+        ],
+        "dimensions": [
+          "experimental_results"
+        ],
+        "comparisons": [
+          {
+            "dimension": "experimental_results",
+            "findings": [
+              {
+                "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+                "status": "supported",
+                "finding": "The paper evaluates its Transformer model on tasks such as English constituency parsing using the Penn Treebank dataset.",
+                "source_ids": [
+                  4,
+                  5
+                ]
+              },
+              {
+                "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+                "status": "supported",
+                "finding": "The paper evaluates attention mechanisms like Multi-Query Attention, Grouped-Query Attention, and Multi-Head Latent Attention using perplexity and a range of established evaluation benchmarks.",
+                "source_ids": [
+                  6
+                ]
+              }
+            ],
+            "comparability": "partially_comparable",
+            "synthesis": "Both papers present experimental evaluations involving attention-based architectures, but they focus on different tasks and benchmarks. The first paper targets sequence tasks such as English constituency parsing, whereas the second evaluates attention variants across metrics like perplexity and general evaluation benchmarks.",
+            "source_ids": [
+              4,
+              6
+            ],
+            "limitations": [
+              "The papers evaluate different tasks and specific datasets, restricting direct quantitative comparison of the experimental results."
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "retrieved_chunks": 5,
+            "context_chunks": 5,
+            "cited_chunks": 2,
+            "retrieval_time_ms": 1359.34
+          },
+          {
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "retrieved_chunks": 5,
+            "context_chunks": 5,
+            "cited_chunks": 1,
+            "retrieval_time_ms": 1087.18
+          }
+        ],
+        "sources": [
+          {
+            "section": {
+              "title": "English Constituency Parsing",
+              "number": "6.3",
+              "level": 2,
+              "section_type": "results",
+              "path": [
+                "Results",
+                "English Constituency Parsing"
+              ],
+              "start_page": 9,
+              "detection_method": "outline"
+            },
+            "source_id": 4,
+            "chunk_id": "95a9e2b8d578b23a26717c458c3f4c409eab35444dbf1d1b73721c4382adb37b",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 9,
+            "text": "6.3   English Constituency Parsing\n\nTo evaluate if the Transformer can generalize to other tasks we performed experiments on English\nconstituency parsing. This task presents specific challenges: the output is subject to strong structural\nconstraints and is significantly longer than the input. Furthermore, RNN sequence-to-sequence\nmodels have not been able to attain state-of-the-art results in small-data regimes [37].\n\nWe trained a 4-layer transformer with dmodel = 1024 on the Wall Street Journal (WSJ) portion of the\nPenn Treebank [25], about 40K training sentences. We also trained it in a semi-supervised setting,\nusing the larger high-confidence and BerkleyParser corpora from with approximately 17M sentences\n[37]. We used a vocabulary of 16K tokens for the WSJ only setting and a vocabulary of 32K tokens\nfor the semi-supervised setting.\n\nWe performed only a small number of experiments to select the dropout, both attention and residual\n(section 5.4), learning rates and beam size",
+            "score": 7.5294028414905405,
+            "citation": "1706.03762v7.pdf, p. 9",
+            "provenance": {
+              "dense_rank": null,
+              "dense_score": null,
+              "sparse_rank": 14,
+              "sparse_score": 7.5294028414905405,
+              "fused_rank": 15,
+              "rrf_score": 0.013513513513513514,
+              "reranked_rank": 4,
+              "reranker_score": -8.034605026245117
+            }
+          },
+          {
+            "section": {
+              "title": "English Constituency Parsing",
+              "number": "6.3",
+              "level": 2,
+              "section_type": "results",
+              "path": [
+                "Results",
+                "English Constituency Parsing"
+              ],
+              "start_page": 9,
+              "detection_method": "outline"
+            },
+            "source_id": 5,
+            "chunk_id": "b9861f9c32d56476ae341015e25ffe3d925a7e8f196e26c5da926571a41d723b",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 10,
+            "text": ". (2006) [26]             semi-supervised             92.1\n           Vinyals & Kaiser el al. (2014) [37]        semi-supervised             92.1\n                 Transformer (4 layers)               semi-supervised             92.7\n                Luong et al. (2015) [23]                  multi-task              93.0\n                  Dyer et al. (2016) [8]                 generative               93.3\n\n\nincreased the maximum output length to input length + 300. We used a beam size of 21 and \u03b1 = 0.3\nfor both WSJ only and the semi-supervised setting.\nOur results in Table 4 show that despite the lack of task-specific tuning our model performs sur-\nprisingly well, yielding better results than all previously reported models with the exception of the\nRecurrent Neural Network Grammar [8].\n\nIn contrast to RNN sequence-to-sequence models [37], the Transformer outperforms the Berkeley-\nParser [29] even when training only on the WSJ training set of 40K sentences.",
+            "score": 9.25351401536806,
+            "citation": "1706.03762v7.pdf, p. 10",
+            "provenance": {
+              "dense_rank": null,
+              "dense_score": null,
+              "sparse_rank": 5,
+              "sparse_score": 9.25351401536806,
+              "fused_rank": 6,
+              "rrf_score": 0.015384615384615385,
+              "reranked_rank": 5,
+              "reranker_score": -8.816844940185547
+            }
+          },
+          {
+            "section": {
+              "title": "Abstract",
+              "number": null,
+              "level": 1,
+              "section_type": "abstract",
+              "path": [
+                "Abstract"
+              ],
+              "start_page": 1,
+              "detection_method": "known_heading"
+            },
+            "source_id": 6,
+            "chunk_id": "8926fc5f10e0663e440e5a643ca76491dd8c65f0b99eef1dc4166ba675b33280",
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "filename": "2501.06425v7.pdf",
+            "page_number": 1,
+            "text": ",\n         Multi-Query Attention (MQA), Grouped-Query Attention (GQA), and Multi-Head\n         Latent Attention (MLA) across various metrics, including perplexity and a range of\n         established evaluation benchmarks. Notably, TPA\u2019s memory efficiency and compu-\n         tational efficiency at the decoding stage enable processing longer sequences under\n         fixed resource constraints, addressing a critical scalability challenge in modern\n         language models. Project Page: https://github.com/tensorgi/TPA.",
+            "score": 18.78067749113712,
+            "citation": "2501.06425v7.pdf, p. 1",
+            "provenance": {
+              "dense_rank": null,
+              "dense_score": null,
+              "sparse_rank": 12,
+              "sparse_score": 18.78067749113712,
+              "fused_rank": 18,
+              "rrf_score": 0.013888888888888888,
+              "reranked_rank": 1,
+              "reranker_score": -2.5520987510681152
+            }
+          }
+        ],
+        "summary": "Paper P1 reports experimental results on English constituency parsing using the Penn Treebank, while Paper P2 evaluates various attention mechanisms across perplexity and general evaluation benchmarks.",
+        "limitations": [
+          "The available evidence addresses different experimental tasks and evaluation metrics across the two papers, restricting the scope of direct comparison.",
+          "The papers evaluate different tasks and specific datasets, restricting direct quantitative comparison of the experimental results."
+        ],
+        "retrieval_time_ms": 1359.878791961819,
+        "generation_time_ms": 4795.316040981561,
+        "total_time_ms": 6727.974249981344,
+        "generation_performed": true,
+        "usage": {
+          "input_tokens": 3604,
+          "output_tokens": 488,
+          "total_tokens": 4092
+        }
+      },
+      "scientific_review": {
+        "status": "completed",
+        "correctness": "incomplete",
+        "notes": "Experimental comparison lacks the expected translation and FineWeb training evidence.",
+        "review_method": "assistant_source_passage_review",
+        "independent_human_review": false
+      }
+    }
+  ],
+  "diagnostic_findings": {
+    "indexed_reference_availability": 1.0,
+    "original_query_recall_at_20": 0.5,
+    "section_reordering_improved_recall": false,
+    "production_retrieval_modified": false,
+    "limitations": [
+      "Small two-paper development benchmark.",
+      "Exact reference matching is not semantic entailment.",
+      "Comparison retrieval quality requires improvement.",
+      "One unresolved evidence validation failure.",
+      "Scientific review is not independently human-verified."
+    ]
+  }
+}

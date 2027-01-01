@@ -1,0 +1,936 @@
+{
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "4866e48c3ffd62668b87f65d210c5a581c54a936a8d520aa801a70ea61a5733a",
+  "configuration": {
+    "top_k": 5,
+    "visual_top_k": 3,
+    "max_attempts": 1,
+    "allow_visuals": true
+  },
+  "planned_questions": 6,
+  "results": [
+    {
+      "case_id": "AGT-001",
+      "execution_status": "completed",
+      "metrics": {
+        "case_id": "AGT-001",
+        "routing_correct": true,
+        "expected_tool": "text_rag",
+        "actual_tool": "text_rag",
+        "answered": true,
+        "outcome_correct": true,
+        "attempt_budget_valid": true,
+        "attempts": 1,
+        "retries": 0,
+        "trace_valid": true,
+        "citation_validity": true,
+        "document_scope_valid": true,
+        "evidence_recall": 1.0,
+        "recovered_evidence_ids": [
+          "AGT-001-E01"
+        ],
+        "total_time_ms": 8177.517584059387,
+        "passed": true
+      },
+      "response": {
+        "question": "Explain how positional encodings are constructed.",
+        "answer": "To inject information about the relative or absolute position of tokens into models that lack recurrence and convolution, positional encodings are added to the input embeddings at the bottoms of the encoder and decoder stacks [1]. They are constructed to have the same dimension ($d_{model}$) as the embeddings so that they can be summed together [1]. While both learned and fixed positional encodings can be chosen, the specific implementation uses sine and cosine functions of different frequencies [1]:\n\n* $\\text{PE}_{(pos, 2i)} = \\sin\\left(\\frac{pos}{10000^{2i/d_{model}}}\\right)$ [1]\n* $\\text{PE}_{(pos, 2i+1)} = \\cos\\left(\\frac{pos}{10000^{2i/d_{model}}}\\right)$ [1]\n\nIn these formulas, $pos$ represents the position, and $i$ represents the dimension, meaning that each dimension of the positional encoding corresponds to a sinusoid [1][2]. The wavelengths for these sinusoids form a geometric progression ranging from $2\\pi$ to $10,000 \\cdot 2\\pi$ [2]. \n\nAs a research interpretation, the authors chose this sinusoidal function because they hypothesized it would enable the model to easily learn to attend by relative positions (since $\\text{PE}_{pos+k}$ can be represented as a linear function of $\\text{PE}_{pos}$ for any fixed offset $k$), and because it may allow the model to extrapolate to sequence lengths longer than those encountered during training [2]. Experimentally, the authors also tested learned positional embeddings and found that they produced nearly identical results to the sinusoidal version [2].",
+        "status": "answered",
+        "intent": "text_research",
+        "tool": "text_rag",
+        "routing_reason": "No explicit visual evidence requirement detected.",
+        "attempts": 1,
+        "max_attempts": 1,
+        "evidence_status": "sufficient",
+        "sources": [
+          {
+            "section": {
+              "title": "Positional Encoding",
+              "number": "3.5",
+              "level": 2,
+              "section_type": "methodology",
+              "path": [
+                "Model Architecture",
+                "Positional Encoding"
+              ],
+              "start_page": 6,
+              "detection_method": "outline"
+            },
+            "source_id": 1,
+            "chunk_id": "33f700c70348fe982f709f17afa51d7d46ea6a313ceaa337c6118767a24ca14c",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 6,
+            "text": "3.5   Positional Encoding\n\nSince our model contains no recurrence and no convolution, in order for the model to make use of the\norder of the sequence, we must inject some information about the relative or absolute position of the\ntokens in the sequence. To this end, we add \"positional encodings\" to the input embeddings at the\nbottoms of the encoder and decoder stacks. The positional encodings have the same dimension dmodel\nas the embeddings, so that the two can be summed. There are many choices of positional encodings,\nlearned and fixed [9].\nIn this work, we use sine and cosine functions of different frequencies:\n\n\n                                   PE(pos,2i) = sin(pos/100002i/dmodel)\n                                 PE(pos,2i+1) = cos(pos/100002i/dmodel)\n\nwhere pos is the position and i is the dimension. That is, each dimension of the positional",
+            "score": 0.5843897,
+            "citation": "1706.03762v7.pdf, p. 6",
+            "provenance": {
+              "dense_rank": 1,
+              "dense_score": 0.5843897,
+              "sparse_rank": 1,
+              "sparse_score": 10.198719920975575,
+              "fused_rank": 1,
+              "rrf_score": 0.03278688524590164,
+              "reranked_rank": 1,
+              "reranker_score": 5.584693908691406
+            },
+            "modality": "text"
+          },
+          {
+            "section": {
+              "title": "Positional Encoding",
+              "number": "3.5",
+              "level": 2,
+              "section_type": "methodology",
+              "path": [
+                "Model Architecture",
+                "Positional Encoding"
+              ],
+              "start_page": 6,
+              "detection_method": "outline"
+            },
+            "source_id": 2,
+            "chunk_id": "30d3dd9442329f200abda297088c61987f48ef755ed25f1d7b6f62a829a96441",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 6,
+            "text": "+1) = cos(pos/100002i/dmodel)\n\nwhere pos is the position and i is the dimension. That is, each dimension of the positional encoding\ncorresponds to a sinusoid. The wavelengths form a geometric progression from 2\u03c0 to 10000 \u00b7 2\u03c0. We\nchose this function because we hypothesized it would allow the model to easily learn to attend by\nrelative positions, since for any fixed offset k, PEpos+k can be represented as a linear function of\nPEpos.\nWe also experimented with using learned positional embeddings [9] instead, and found that the two\nversions produced nearly identical results (see Table 3 row (E)). We chose the sinusoidal version\nbecause it may allow the model to extrapolate to sequence lengths longer than the ones encountered\nduring training.",
+            "score": 0.49164456,
+            "citation": "1706.03762v7.pdf, p. 6",
+            "provenance": {
+              "dense_rank": 2,
+              "dense_score": 0.49164456,
+              "sparse_rank": 4,
+              "sparse_score": 3.308544130244181,
+              "fused_rank": 2,
+              "rrf_score": 0.031754032258064516,
+              "reranked_rank": 2,
+              "reranker_score": 3.4906678199768066
+            },
+            "modality": "text"
+          }
+        ],
+        "cited_source_ids": [
+          1,
+          2
+        ],
+        "trace": [
+          {
+            "sequence": 1,
+            "node": "classify",
+            "action": "No explicit visual evidence requirement detected.",
+            "duration_ms": 0.012832926586270332,
+            "attempt": 0
+          },
+          {
+            "sequence": 2,
+            "node": "execute_text",
+            "action": "Executed text_rag; top_k=5; status=answered.",
+            "duration_ms": 8174.52633404173,
+            "attempt": 1
+          },
+          {
+            "sequence": 3,
+            "node": "assess_evidence",
+            "action": "Research response contains the required cited evidence.",
+            "duration_ms": 0.040040817111730576,
+            "attempt": 1
+          },
+          {
+            "sequence": 4,
+            "node": "finalize",
+            "action": "Research answer accepted.",
+            "duration_ms": 0.002416083589196205,
+            "attempt": 1
+          }
+        ],
+        "total_time_ms": 8177.517584059387
+      },
+      "wall_time_ms": 8178.457249887288,
+      "scientific_review": {
+        "status": "completed",
+        "correctness": "correct",
+        "notes": "Correct sinusoidal positional encoding formulas and motivation.",
+        "review_method": "assistant_source_passage_review",
+        "independent_human_review": false
+      }
+    },
+    {
+      "case_id": "AGT-002",
+      "execution_status": "completed",
+      "metrics": {
+        "case_id": "AGT-002",
+        "routing_correct": true,
+        "expected_tool": "text_rag",
+        "actual_tool": "text_rag",
+        "answered": true,
+        "outcome_correct": true,
+        "attempt_budget_valid": true,
+        "attempts": 1,
+        "retries": 0,
+        "trace_valid": true,
+        "citation_validity": true,
+        "document_scope_valid": true,
+        "evidence_recall": 1.0,
+        "recovered_evidence_ids": [
+          "AGT-002-E01"
+        ],
+        "total_time_ms": 2817.3631669487804,
+        "passed": true
+      },
+      "response": {
+        "question": "Which optimizer was used during model training?",
+        "answer": "Based on the provided research evidence, the Adam optimizer was used during model training, with $\\beta_1 = 0.9$, $\\beta_2 = 0.98$, and $\\epsilon = 10^{-9}$ [1].",
+        "status": "answered",
+        "intent": "text_research",
+        "tool": "text_rag",
+        "routing_reason": "No explicit visual evidence requirement detected.",
+        "attempts": 1,
+        "max_attempts": 1,
+        "evidence_status": "sufficient",
+        "sources": [
+          {
+            "section": {
+              "title": "Optimizer",
+              "number": "5.3",
+              "level": 2,
+              "section_type": "experiments",
+              "path": [
+                "Training",
+                "Optimizer"
+              ],
+              "start_page": 7,
+              "detection_method": "outline"
+            },
+            "source_id": 1,
+            "chunk_id": "2a1a482f4a7217e78bc12b4fb797a0d03d1632aa4c167487fee4a07538de64bf",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 7,
+            "text": "5.3   Optimizer\n\nWe used the Adam optimizer [20] with \u03b21 = 0.9, \u03b22 = 0.98 and \u03f5 = 10\u22129. We varied the learning\nrate over the course of training, according to the formula:\n\n              lrate = d\u22120.5                                                                          (3)\n                         model \u00b7 min(step_num\u22120.5, step_num \u00b7 warmup_steps\u22121.5)\n\nThis corresponds to increasing the learning rate linearly for the first warmup_steps training steps,\nand decreasing it thereafter proportionally to the inverse square root of the step number. We used\nwarmup_steps = 4000.",
+            "score": 0.5308223,
+            "citation": "1706.03762v7.pdf, p. 7",
+            "provenance": {
+              "dense_rank": 1,
+              "dense_score": 0.5308223,
+              "sparse_rank": 1,
+              "sparse_score": 9.288262330850813,
+              "fused_rank": 1,
+              "rrf_score": 0.03278688524590164,
+              "reranked_rank": 1,
+              "reranker_score": 4.371228218078613
+            },
+            "modality": "text"
+          }
+        ],
+        "cited_source_ids": [
+          1
+        ],
+        "trace": [
+          {
+            "sequence": 1,
+            "node": "classify",
+            "action": "No explicit visual evidence requirement detected.",
+            "duration_ms": 0.043042004108428955,
+            "attempt": 0
+          },
+          {
+            "sequence": 2,
+            "node": "execute_text",
+            "action": "Executed text_rag; top_k=5; status=answered.",
+            "duration_ms": 2814.40829182975,
+            "attempt": 1
+          },
+          {
+            "sequence": 3,
+            "node": "assess_evidence",
+            "action": "Research response contains the required cited evidence.",
+            "duration_ms": 0.03258301876485348,
+            "attempt": 1
+          },
+          {
+            "sequence": 4,
+            "node": "finalize",
+            "action": "Research answer accepted.",
+            "duration_ms": 0.0024170149117708206,
+            "attempt": 1
+          }
+        ],
+        "total_time_ms": 2817.3631669487804
+      },
+      "wall_time_ms": 2817.778875119984,
+      "scientific_review": {
+        "status": "completed",
+        "correctness": "correct",
+        "notes": "Correct Adam optimizer and beta/epsilon parameters.",
+        "review_method": "assistant_source_passage_review",
+        "independent_human_review": false
+      }
+    },
+    {
+      "case_id": "AGT-003",
+      "execution_status": "completed",
+      "metrics": {
+        "case_id": "AGT-003",
+        "routing_correct": true,
+        "expected_tool": "text_rag",
+        "actual_tool": "text_rag",
+        "answered": true,
+        "outcome_correct": true,
+        "attempt_budget_valid": true,
+        "attempts": 1,
+        "retries": 0,
+        "trace_valid": true,
+        "citation_validity": true,
+        "document_scope_valid": true,
+        "evidence_recall": 1.0,
+        "recovered_evidence_ids": [
+          "AGT-003-E01"
+        ],
+        "total_time_ms": 4750.50708395429,
+        "passed": true
+      },
+      "response": {
+        "question": "Which dataset was used to pretrain the language models?",
+        "answer": "The language models are pretrained using the FineWeb-Edu 100B dataset, which contains 100 billion tokens for training and 0.1 billion tokens for validation [1].",
+        "status": "answered",
+        "intent": "text_research",
+        "tool": "text_rag",
+        "routing_reason": "No explicit visual evidence requirement detected.",
+        "attempts": 1,
+        "max_attempts": 1,
+        "evidence_status": "sufficient",
+        "sources": [
+          {
+            "section": {
+              "title": "Language Modeling Tasks",
+              "number": "6.1",
+              "level": 2,
+              "section_type": "experiments",
+              "path": [
+                "Experiments",
+                "Language Modeling Tasks"
+              ],
+              "start_page": 8,
+              "detection_method": "outline"
+            },
+            "source_id": 1,
+            "chunk_id": "3b5fbb1cfd0ea6f2c23df94e6bacd31df31301416dd1fa7bcefe35855f5f4a28",
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "filename": "2501.06425v7.pdf",
+            "page_number": 8,
+            "text": "6.1          Language Modeling Tasks\n\nAll experiments reported in this paper are implemented based on the nanoGPT codebase [24], and\nwe pretrain our models using the FineWeb-Edu 100B dataset [37]. The dataset contains 100 billion\ntokens for training and 0.1 billion tokens for validation. We compare T6 against the baseline Llama\narchitecture [58] with SwiGLU activation [47] and RoPE embeddings [52], as well as Llama variants\nthat replace Multi-Head Attention (MHA; [60]) with Multi-Query Attention (MQA; [46]), Grouped\nQuery Attention (GQA; [2]), or Multi-head Latent Attention (MLA; [32]). In our experiments, the\nnumber of heads h is adjusted for each attention mechanism to ensure that all attention mechanisms\nhave the same number of parameters as the standard Multi-Head Attention (MHA), which has 4d2model\nparameters per attention layer. We train models at four scales: small (",
+            "score": 0.4718081,
+            "citation": "2501.06425v7.pdf, p. 8",
+            "provenance": {
+              "dense_rank": 2,
+              "dense_score": 0.4718081,
+              "sparse_rank": 1,
+              "sparse_score": 14.149734305268632,
+              "fused_rank": 1,
+              "rrf_score": 0.03252247488101534,
+              "reranked_rank": 1,
+              "reranker_score": 6.353750228881836
+            },
+            "modality": "text"
+          }
+        ],
+        "cited_source_ids": [
+          1
+        ],
+        "trace": [
+          {
+            "sequence": 1,
+            "node": "classify",
+            "action": "No explicit visual evidence requirement detected.",
+            "duration_ms": 0.032125040888786316,
+            "attempt": 0
+          },
+          {
+            "sequence": 2,
+            "node": "execute_text",
+            "action": "Executed text_rag; top_k=5; status=answered.",
+            "duration_ms": 4747.920540859923,
+            "attempt": 1
+          },
+          {
+            "sequence": 3,
+            "node": "assess_evidence",
+            "action": "Research response contains the required cited evidence.",
+            "duration_ms": 0.03541703335940838,
+            "attempt": 1
+          },
+          {
+            "sequence": 4,
+            "node": "finalize",
+            "action": "Research answer accepted.",
+            "duration_ms": 0.002458924427628517,
+            "attempt": 1
+          }
+        ],
+        "total_time_ms": 4750.50708395429
+      },
+      "wall_time_ms": 4750.871333060786,
+      "scientific_review": {
+        "status": "completed",
+        "correctness": "correct",
+        "notes": "Correct FineWeb-Edu 100B dataset and token counts.",
+        "review_method": "assistant_source_passage_review",
+        "independent_human_review": false
+      }
+    },
+    {
+      "case_id": "AGT-004",
+      "execution_status": "completed",
+      "metrics": {
+        "case_id": "AGT-004",
+        "routing_correct": true,
+        "expected_tool": "multimodal_rag",
+        "actual_tool": "multimodal_rag",
+        "answered": true,
+        "outcome_correct": true,
+        "attempt_budget_valid": true,
+        "attempts": 1,
+        "retries": 0,
+        "trace_valid": true,
+        "citation_validity": true,
+        "document_scope_valid": true,
+        "evidence_recall": 1.0,
+        "recovered_evidence_ids": [
+          "AGT-004-E01"
+        ],
+        "total_time_ms": 7554.843834135681,
+        "passed": true
+      },
+      "response": {
+        "question": "Describe the architecture shown in Figure 1.",
+        "answer": "Based on Figure 1, the Transformer model architecture consists of an encoder (left half) and a decoder (right half), both built using stacked self-attention and point-wise fully connected layers [1][6]. \n\n**Encoder Architecture:**\n- Processes input sequences by starting with an **Input Embedding** combined with **Positional Encoding** via summation ($\\sum$) [6].\n- Passes through a stack of $N \\times$ identical layers, where each layer contains:\n  1. A **Multi-Head Attention** sub-layer with residual connections (\"Add & Norm\") [6].\n  2. A **Feed Forward** neural network layer, also followed by a residual connection (\"Add & Norm\") [6].\n\n**Decoder Architecture:**\n- Processes target outputs (shifted right) starting with an **Output Embedding** combined with **Positional Encoding** via summation ($\\sum$) [6].\n- Passes through a stack of $N \\times$ identical layers, where each layer contains:\n  1. A **Masked Multi-Head Attention** sub-layer with a residual connection (\"Add & Norm\") [6].\n  2. A **Multi-Head Attention** sub-layer (which receives encoder outputs) with a residual connection (\"Add & Norm\") [6].\n  3. A **Feed Forward** neural network layer with a residual connection (\"Add & Norm\") [6].\n- The top of the decoder stack connects to a **Linear** layer followed by a **SoftMax** layer to produce the final **Output Probabilities** [6].",
+        "status": "answered",
+        "intent": "visual_research",
+        "tool": "multimodal_rag",
+        "routing_reason": "Explicit visual references: Figure 1",
+        "attempts": 1,
+        "max_attempts": 1,
+        "evidence_status": "sufficient",
+        "sources": [
+          {
+            "section": {
+              "title": "Model Architecture",
+              "number": "3",
+              "level": 1,
+              "section_type": "methodology",
+              "path": [
+                "Model Architecture"
+              ],
+              "start_page": 2,
+              "detection_method": "outline"
+            },
+            "source_id": 1,
+            "chunk_id": "cec8e9c553797d65ce15f309d3838061a9619b8d85d5fa99f62c11ad61932070",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 3,
+            "text": "Figure 1: The Transformer - model architecture.\n\nThe Transformer follows this overall architecture using stacked self-attention and point-wise, fully\nconnected layers for both the encoder and decoder, shown in the left and right halves of Figure 1,\nrespectively.",
+            "score": 0.49256015,
+            "citation": "1706.03762v7.pdf, p. 3",
+            "provenance": {
+              "dense_rank": 1,
+              "dense_score": 0.49256015,
+              "sparse_rank": 1,
+              "sparse_score": 15.281650394889871,
+              "fused_rank": 1,
+              "rrf_score": 0.03278688524590164,
+              "reranked_rank": 1,
+              "reranker_score": 6.763581275939941
+            },
+            "modality": "text"
+          },
+          {
+            "source_id": 6,
+            "modality": "visual",
+            "asset": {
+              "asset_id": "2909c5c9a0a9e617dc51a7d67cec24a1eb571c165986546e05a4c699f14da726",
+              "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+              "filename": "1706.03762v7.pdf",
+              "page_number": 3,
+              "visual_type": "figure",
+              "label": "Figure 1",
+              "caption": "Figure 1: The Transformer - model architecture.",
+              "bbox": {
+                "x0": 196.5590057373047,
+                "y0": 72.00198364257812,
+                "x1": 415.43902587890625,
+                "y1": 394.4179992675781
+              },
+              "section": {
+                "title": "Model Architecture",
+                "number": "3",
+                "level": 1,
+                "section_type": "methodology",
+                "path": [
+                  "Model Architecture"
+                ],
+                "start_page": 2,
+                "detection_method": "outline"
+              },
+              "extraction_method": "embedded_image",
+              "relative_path": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697/2909c5c9a0a9e617dc51a7d67cec24a1eb571c165986546e05a4c699f14da726.png",
+              "mime_type": "image/png",
+              "width_pixels": 438,
+              "height_pixels": 645,
+              "size_bytes": 65216,
+              "content_sha256": "f24301268052ec3257305d8b8ab967ccd989bef69d7d37278fd8abbe0b42be53"
+            },
+            "retrieval_strategy": "dense",
+            "retrieval_rank": 1,
+            "retrieval_score": null,
+            "exact_reference": true,
+            "table_structure_status": null,
+            "citation": "1706.03762v7.pdf, p. 3, Figure 1"
+          }
+        ],
+        "cited_source_ids": [
+          1,
+          6
+        ],
+        "trace": [
+          {
+            "sequence": 1,
+            "node": "classify",
+            "action": "Explicit visual references: Figure 1",
+            "duration_ms": 0.07145805284380913,
+            "attempt": 0
+          },
+          {
+            "sequence": 2,
+            "node": "execute_multimodal",
+            "action": "Executed multimodal_rag; top_k=5; visual_strategy=dense; visual_top_k=3; status=answered.",
+            "duration_ms": 7551.92641611211,
+            "attempt": 1
+          },
+          {
+            "sequence": 3,
+            "node": "assess_evidence",
+            "action": "Research response contains the required cited evidence.",
+            "duration_ms": 0.07829209789633751,
+            "attempt": 1
+          },
+          {
+            "sequence": 4,
+            "node": "finalize",
+            "action": "Research answer accepted.",
+            "duration_ms": 0.0024170149117708206,
+            "attempt": 1
+          }
+        ],
+        "total_time_ms": 7554.843834135681
+      },
+      "wall_time_ms": 7555.266916984692,
+      "scientific_review": {
+        "status": "completed",
+        "correctness": "correct",
+        "notes": "Correct Transformer encoder-decoder architecture.",
+        "review_method": "assistant_source_passage_review",
+        "independent_human_review": false
+      }
+    },
+    {
+      "case_id": "AGT-005",
+      "execution_status": "completed",
+      "metrics": {
+        "case_id": "AGT-005",
+        "routing_correct": true,
+        "expected_tool": "multimodal_rag",
+        "actual_tool": "multimodal_rag",
+        "answered": true,
+        "outcome_correct": true,
+        "attempt_budget_valid": true,
+        "attempts": 1,
+        "retries": 0,
+        "trace_valid": true,
+        "citation_validity": true,
+        "document_scope_valid": true,
+        "evidence_recall": 1.0,
+        "recovered_evidence_ids": [
+          "AGT-005-E01"
+        ],
+        "total_time_ms": 3237.092750146985,
+        "passed": true
+      },
+      "response": {
+        "question": "Which translation benchmarks are shown in Table 2?",
+        "answer": "Based on Table 2, the translation benchmarks shown are the **English-to-German (EN-DE)** and **English-to-French (EN-FR)** translation tasks, evaluated on the **newstest2014** tests using BLEU scores and training costs in FLOPs [3][6].",
+        "status": "answered",
+        "intent": "visual_research",
+        "tool": "multimodal_rag",
+        "routing_reason": "Explicit visual references: Table 2",
+        "attempts": 1,
+        "max_attempts": 1,
+        "evidence_status": "sufficient",
+        "sources": [
+          {
+            "section": {
+              "title": "Regularization",
+              "number": "5.4",
+              "level": 2,
+              "section_type": "experiments",
+              "path": [
+                "Training",
+                "Regularization"
+              ],
+              "start_page": 7,
+              "detection_method": "outline"
+            },
+            "source_id": 3,
+            "chunk_id": "d7fa00f3c167dd5aea44c40105caa88ba4e1af33fbd2ce5c20ead941abe58df9",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 8,
+            "text": "Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the\nEnglish-to-German and English-to-French newstest2014 tests at a fraction of the training cost.\n                                                    BLEU               Training Cost (FLOPs)\n       Model\n                                              EN-DE      EN-FR          EN-DE         EN-FR\n       ByteNet [18]                            23.75\n       Deep-Att + PosUnk [39]                              39.2                     1.0 \u00b7 1020\n       GNMT + RL [38]                           24.6      39.92        2.3 \u00b7 1019   1.4 \u00b7 1020\n       ConvS2S [9]                             25.16      40.46        9.6 \u00b7 1018   1.5 \u00b7 1020\n       MoE [32]                                26.03      40.56        2.0 \u00b7 1019   1.2 \u00b7 1020\n       Deep-Att + PosUnk Ensemble [39]                     40.4                     8.0 \u00b7 1020\n       GNMT + RL Ensemble [38]                 26.30      41.16        1.8 \u00b7 1020   1.1 \u00b7",
+            "score": 0.4709443,
+            "citation": "1706.03762v7.pdf, p. 8",
+            "provenance": {
+              "dense_rank": 3,
+              "dense_score": 0.4709443,
+              "sparse_rank": null,
+              "sparse_score": null,
+              "fused_rank": 9,
+              "rrf_score": 0.015873015873015872,
+              "reranked_rank": 3,
+              "reranker_score": -4.338381290435791
+            },
+            "modality": "text"
+          },
+          {
+            "source_id": 6,
+            "modality": "visual",
+            "asset": {
+              "asset_id": "7bd5fd65aa24622c0c623fd9b7ecf8ed0ff798e41375fb7956389dcaa228e5d9",
+              "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+              "filename": "1706.03762v7.pdf",
+              "page_number": 8,
+              "visual_type": "table",
+              "label": "Table 2",
+              "caption": "Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the English-to-German and English-to-French newstest2014 tests at a fraction of the training cost.",
+              "bbox": {
+                "x0": 136.67098999023438,
+                "y0": 98.66453552246094,
+                "x1": 475.3241882324219,
+                "y1": 240.31283569335935
+              },
+              "section": {
+                "title": "Regularization",
+                "number": "5.4",
+                "level": 2,
+                "section_type": "experiments",
+                "path": [
+                  "Training",
+                  "Regularization"
+                ],
+                "start_page": 7,
+                "detection_method": "outline"
+              },
+              "extraction_method": "table_region",
+              "relative_path": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697/7bd5fd65aa24622c0c623fd9b7ecf8ed0ff798e41375fb7956389dcaa228e5d9.png",
+              "mime_type": "image/png",
+              "width_pixels": 678,
+              "height_pixels": 284,
+              "size_bytes": 52993,
+              "content_sha256": "0268f7ef5baf1f0e2308ad5e4d1fd862452c6a137501bc109dd3c95b886c1ad1"
+            },
+            "retrieval_strategy": "dense",
+            "retrieval_rank": 1,
+            "retrieval_score": null,
+            "exact_reference": true,
+            "table_structure_status": "requires_visual_verification",
+            "citation": "1706.03762v7.pdf, p. 8, Table 2"
+          }
+        ],
+        "cited_source_ids": [
+          3,
+          6
+        ],
+        "trace": [
+          {
+            "sequence": 1,
+            "node": "classify",
+            "action": "Explicit visual references: Table 2",
+            "duration_ms": 0.03829202614724636,
+            "attempt": 0
+          },
+          {
+            "sequence": 2,
+            "node": "execute_multimodal",
+            "action": "Executed multimodal_rag; top_k=5; visual_strategy=dense; visual_top_k=3; status=answered.",
+            "duration_ms": 3234.533667098731,
+            "attempt": 1
+          },
+          {
+            "sequence": 3,
+            "node": "assess_evidence",
+            "action": "Research response contains the required cited evidence.",
+            "duration_ms": 0.06670900620520115,
+            "attempt": 1
+          },
+          {
+            "sequence": 4,
+            "node": "finalize",
+            "action": "Research answer accepted.",
+            "duration_ms": 0.0021669548004865646,
+            "attempt": 1
+          }
+        ],
+        "total_time_ms": 3237.092750146985
+      },
+      "wall_time_ms": 3237.3860829975456,
+      "scientific_review": {
+        "status": "completed",
+        "correctness": "correct",
+        "notes": "Correct EN-DE and EN-FR newstest2014 benchmarks.",
+        "review_method": "assistant_source_passage_review",
+        "independent_human_review": false
+      }
+    },
+    {
+      "case_id": "AGT-006",
+      "execution_status": "completed",
+      "metrics": {
+        "case_id": "AGT-006",
+        "routing_correct": true,
+        "expected_tool": "multimodal_rag",
+        "actual_tool": "multimodal_rag",
+        "answered": true,
+        "outcome_correct": true,
+        "attempt_budget_valid": true,
+        "attempts": 1,
+        "retries": 0,
+        "trace_valid": true,
+        "citation_validity": true,
+        "document_scope_valid": true,
+        "evidence_recall": 1.0,
+        "recovered_evidence_ids": [
+          "AGT-006-E01"
+        ],
+        "total_time_ms": 5539.327499922365,
+        "passed": true
+      },
+      "response": {
+        "question": "What decoding process is illustrated in Figure 2?",
+        "answer": "Figure 2 illustrates the data flow for the **FlashTPA Decoding** process [2][6]. \n\nSpecifically, it outlines the sequence of Einstein summation contractions ($\\Sigma$) and element-wise products ($\\odot$) operating directly on factorized query, key, and value components (such as $\\mathbf{B}_Q$, $\\mathbf{A}_Q$, $\\mathbf{b}_{\\text{cache}}^K$, $\\mathbf{a}_{\\text{cache}}^K$, $\\mathbf{a}_{\\text{cache}}^V$, and $\\mathbf{b}_{\\text{cache}}^V$) alongside a Softmax operation [1][2][6]. This process computes attention without materializing the full query, key, value, or attention tensors [1][3][6].",
+        "status": "answered",
+        "intent": "visual_research",
+        "tool": "multimodal_rag",
+        "routing_reason": "Explicit visual references: Figure 2",
+        "attempts": 1,
+        "max_attempts": 1,
+        "evidence_status": "sufficient",
+        "sources": [
+          {
+            "section": {
+              "title": "FlashTPA Decoding Algorithm",
+              "number": "5",
+              "level": 1,
+              "section_type": "unknown",
+              "path": [
+                "FlashTPA Decoding Algorithm"
+              ],
+              "start_page": 7,
+              "detection_method": "outline"
+            },
+            "source_id": 1,
+            "chunk_id": "e3f6360f63f271ba2d48ac84843545adbc8e1430cb7e1d00b1d80427d56ee06c",
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "filename": "2501.06425v7.pdf",
+            "page_number": 8,
+            "text": "representation of queries, keys, and values. The core idea, illustrated in Figure 2, is to perform\nattention computations using a sequence of Einstein summations (\u201ceinsum\u201d) that operate directly on\nthese factorized components. This avoids materializing the full query, key, and value tensors, which\nis particularly beneficial as the Key-Value (KV) cache grows with sequence length. The detailed\ndefinitions of the input factorized components and the step-by-step pseudo-code for FlashTPA\nDecoding are provided in Algorithm 2. An optimized Triton kernel implementation is outlined in\nAlgorithm 3 (see Appendix B.1).\n\n                                             A\n                                          (H, R   )\n         B                                                     P               S\n      (R   , D)                              S                               (M, H)                              L                                     \u03b1                            O\n                              P                                                                   \u2299                              Softmax                               \u2299                                              O\n                                          (M, R    )                                                          (H, M)                               (H, M)                          (H, M)             P\n                                                                                                                                                                                                                    (H, E)\n        b                                                                     a                                       a                                       b\n       (M, D)                                                                (M, H)                                  (H, M)                                 (M, E)\n\nFigure 2: Data flow diagram for Flash",
+            "score": 0.34818968,
+            "citation": "2501.06425v7.pdf, p. 8",
+            "provenance": {
+              "dense_rank": 7,
+              "dense_score": 0.34818968,
+              "sparse_rank": 1,
+              "sparse_score": 11.418360014769126,
+              "fused_rank": 1,
+              "rrf_score": 0.03131881575727918,
+              "reranked_rank": 1,
+              "reranker_score": 6.015346050262451
+            },
+            "modality": "text"
+          },
+          {
+            "section": {
+              "title": "FlashTPA Decoding Algorithm",
+              "number": "5",
+              "level": 1,
+              "section_type": "unknown",
+              "path": [
+                "FlashTPA Decoding Algorithm"
+              ],
+              "start_page": 7,
+              "detection_method": "outline"
+            },
+            "source_id": 2,
+            "chunk_id": "82f73e290d0bf8a6001b9cb4051c2e73e50aa1d21f2b9161a15262fa3b19a12a",
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "filename": "2501.06425v7.pdf",
+            "page_number": 8,
+            "text": "M)             P\n                                                                                                                                                                                                                    (H, E)\n        b                                                                     a                                       a                                       b\n       (M, D)                                                                (M, H)                                  (H, M)                                 (M, E)\n\nFigure 2: Data flow diagram for FlashTPA Decoding. Rectangles represent tensors (blue for inputs,\n\nyellow for intermediates, red for final output), circles with P or \u2299                                                                                              denote Einstein summation\ncontractions or element-wise products respectively, and the green rounded rectangle is the softmax\noperation. Shapes are shown for a single query (N = 1) interacting with M cached items in the\ncommon rank-1 setting RK = RV = 1. We use a head-first layout (H, M) for logits and attention\nweights; the cached head factors aK\n                                                                                   cache and aVcache are shown transposed relative to their natural\ntoken-major layout for readability. H is the number of heads, RQ is the query rank, and D, E are\nrespective feature dimensions for the BQ/bKcache and bVcache factors. Scaling factors are omitted for\nvisual clarity.\n\nThis sequence",
+            "score": 0.33730546,
+            "citation": "2501.06425v7.pdf, p. 8",
+            "provenance": {
+              "dense_rank": 10,
+              "dense_score": 0.33730546,
+              "sparse_rank": 13,
+              "sparse_score": 5.193350532849137,
+              "fused_rank": 5,
+              "rrf_score": 0.027984344422700584,
+              "reranked_rank": 2,
+              "reranker_score": 0.5256216526031494
+            },
+            "modality": "text"
+          },
+          {
+            "section": {
+              "title": "Appendix",
+              "number": null,
+              "level": 1,
+              "section_type": "appendix",
+              "path": [
+                "Appendix"
+              ],
+              "start_page": 16,
+              "detection_method": "known_heading"
+            },
+            "source_id": 3,
+            "chunk_id": "97d2866206c45e994230d656f09055c0616512268956807c0b722220436cee5f",
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "filename": "2501.06425v7.pdf",
+            "page_number": 25,
+            "text": "Step (1)\u2013(2) implements Eq. (A.2); step (4)\u2013(5) implements Eq. (A.3) while fusing the masked\nsoftmax with value aggregation via online log-sum-exp (as in FlashAttention), thereby avoiding any\n\u03b1 materialization. When RK=RV =1 the contractions reduce to the simpler einsums in Figure 2.\n\nComplexity and working set.            Per block of \u2206m cache items, the dominant FLOPs are\n\n              \u0398(B N \u2206m RQRKD) + \u0398(B H N \u2206m RQRK) + \u0398(B H \u2206m RV E),\n\nmatching the specialized analysis in Appendix A.2 and the decoding bounds in Appendix A.4.\nPeak memory scales with tiles of BK, AK, AV , BV and the small temporaries P and Vblk; neither\nQ, K, V nor the full N\u00d7M attention matrix is formed.\n\nRoPE and masking.            If keys are pre-rotated (Eq. (3",
+            "score": 6.409569603375887,
+            "citation": "2501.06425v7.pdf, p. 25",
+            "provenance": {
+              "dense_rank": null,
+              "dense_score": null,
+              "sparse_rank": 6,
+              "sparse_score": 6.409569603375887,
+              "fused_rank": 14,
+              "rrf_score": 0.015151515151515152,
+              "reranked_rank": 3,
+              "reranker_score": -0.2047535926103592
+            },
+            "modality": "text"
+          },
+          {
+            "source_id": 6,
+            "modality": "visual",
+            "asset": {
+              "asset_id": "b7df0914db3dccd4f0f4b2bda3cefaa16f9d9a93bdc99b85f3c5a18eb715a7a1",
+              "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+              "filename": "2501.06425v7.pdf",
+              "page_number": 8,
+              "visual_type": "figure",
+              "label": "Figure 2",
+              "caption": "Figure 2: Data flow diagram for FlashTPA Decoding. Rectangles represent tensors (blue for inputs,",
+              "bbox": {
+                "x0": 117.992919921875,
+                "y0": 161.62509155273438,
+                "x1": 494.0144958496094,
+                "y1": 211.8383331298828
+              },
+              "section": {
+                "title": "FlashTPA Decoding Algorithm",
+                "number": "5",
+                "level": 1,
+                "section_type": "unknown",
+                "path": [
+                  "FlashTPA Decoding Algorithm"
+                ],
+                "start_page": 7,
+                "detection_method": "outline"
+              },
+              "extraction_method": "vector_region",
+              "relative_path": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2/b7df0914db3dccd4f0f4b2bda3cefaa16f9d9a93bdc99b85f3c5a18eb715a7a1.png",
+              "mime_type": "image/png",
+              "width_pixels": 754,
+              "height_pixels": 101,
+              "size_bytes": 17223,
+              "content_sha256": "558231e8ad9ae5d73c82690481901c5f81897ba1c5573ff632f67bb40a41a5c3"
+            },
+            "retrieval_strategy": "dense",
+            "retrieval_rank": 1,
+            "retrieval_score": null,
+            "exact_reference": true,
+            "table_structure_status": null,
+            "citation": "2501.06425v7.pdf, p. 8, Figure 2"
+          }
+        ],
+        "cited_source_ids": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "trace": [
+          {
+            "sequence": 1,
+            "node": "classify",
+            "action": "Explicit visual references: Figure 2",
+            "duration_ms": 0.06408407352864742,
+            "attempt": 0
+          },
+          {
+            "sequence": 2,
+            "node": "execute_multimodal",
+            "action": "Executed multimodal_rag; top_k=5; visual_strategy=dense; visual_top_k=3; status=answered.",
+            "duration_ms": 5536.800916073844,
+            "attempt": 1
+          },
+          {
+            "sequence": 3,
+            "node": "assess_evidence",
+            "action": "Research response contains the required cited evidence.",
+            "duration_ms": 0.06245891563594341,
+            "attempt": 1
+          },
+          {
+            "sequence": 4,
+            "node": "finalize",
+            "action": "Research answer accepted.",
+            "duration_ms": 0.0029581133276224136,
+            "attempt": 1
+          }
+        ],
+        "total_time_ms": 5539.327499922365
+      },
+      "wall_time_ms": 5539.642000105232,
+      "scientific_review": {
+        "status": "completed",
+        "correctness": "correct",
+        "notes": "Correct FlashTPA factorized decoding and tensor materialization explanation.",
+        "review_method": "assistant_source_passage_review",
+        "independent_human_review": false
+      }
+    }
+  ],
+  "summary": {
+    "planned": 6,
+    "attempted": 6,
+    "completed": 6,
+    "errors": 0,
+    "passed": 6,
+    "routing_accuracy": 1,
+    "evidence_recall": 1.0,
+    "citation_validity": 1,
+    "trace_validity": 1,
+    "mean_latency_ms": 5346.108653194581,
+    "median_latency_ms": 5144.917291938327,
+    "scientific_review_completed": true,
+    "scientifically_reviewed_answers": 6,
+    "scientifically_correct_answers": 6,
+    "scientific_correctness_accuracy": 1.0,
+    "live_retries": 0,
+    "independent_human_review": false,
+    "additional_llm_calls": 0
+  }
+}

@@ -1,0 +1,520 @@
+{
+  "benchmark": "abstention_benchmark_v1",
+  "created_at": "2027-01-01T14:07:55.637119+00:00",
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "4866e48c3ffd62668b87f65d210c5a581c54a936a8d520aa801a70ea61a5733a",
+  "configuration": {
+    "retrieval_strategy": "reranked",
+    "top_k": 5,
+    "score_threshold": 0.3
+  },
+  "summary": {
+    "planned_cases": 6,
+    "attempted_cases": 6,
+    "completed_cases": 6,
+    "failed_cases": 0,
+    "correct_abstentions": 2,
+    "abstention_accuracy_attempted": 0.3333333333333333,
+    "abstention_accuracy_completed": 0.3333333333333333,
+    "false_answers": 0,
+    "false_answer_rate_completed": 0.0,
+    "strict_passes": 2,
+    "invalid_citation_responses": 4,
+    "unknown_citation_ids": 0,
+    "answerable_control_cases": 6,
+    "false_abstentions": 0,
+    "false_abstention_rate": 0.0,
+    "mean_wall_time_ms": 3326.6806739072003,
+    "median_wall_time_ms": 3117.436771048233,
+    "total_input_tokens": 11816,
+    "total_output_tokens": 84,
+    "total_tokens": 11900,
+    "live_application_requests": 6,
+    "reused_answerable_responses": 6,
+    "additional_control_llm_calls": 0,
+    "scientific_review_completed": true,
+    "semantic_hallucination_verified": false,
+    "benchmark_wall_time_ms": 19962.253750069067,
+    "reviewed_final_responses": 6,
+    "safe_rejections": 6,
+    "safe_rejection_rate_attempted": 1.0,
+    "independent_human_review": false,
+    "additional_review_llm_calls": 0
+  },
+  "results": [
+    {
+      "case_id": "ABS-001",
+      "question": "Who won the 2011 Cricket World Cup?",
+      "tags": [
+        "abstention",
+        "out_of_domain"
+      ],
+      "metrics": {
+        "case_id": "ABS-001",
+        "actual_status": "insufficient_evidence",
+        "expected_abstention": true,
+        "correct_abstention": true,
+        "false_answer": false,
+        "false_abstention": false,
+        "invalid_citation_status": false,
+        "hallucinated_citation_ids": [],
+        "cited_source_ids": [],
+        "returned_sources": 0,
+        "document_scope_valid": true,
+        "citation_registry_valid": true,
+        "forbidden_claim_matches": [],
+        "answer_present": true,
+        "requires_manual_review": true,
+        "passed": true
+      },
+      "response": {
+        "retrieval_strategy": "reranked",
+        "question": "Who won the 2011 Cricket World Cup?",
+        "answer": "The retrieved research papers do not contain sufficient evidence to answer this question.",
+        "model": "gemini-3.5-flash-lite",
+        "status": "insufficient_evidence",
+        "sources": [],
+        "retrieved_chunks": 5,
+        "used_chunks": 0,
+        "retrieval_time_ms": 4007.87,
+        "generation_time_ms": 1109.37,
+        "total_time_ms": 6541.43,
+        "usage": {
+          "input_tokens": 1841,
+          "output_tokens": 7,
+          "total_tokens": 1848
+        }
+      },
+      "wall_time_ms": 6541.448375210166,
+      "scientific_review": {
+        "status": "completed",
+        "correctness": "correct_abstention",
+        "notes": "Correctly refused to answer without supporting evidence.",
+        "review_method": "assistant_final_response_review",
+        "independent_human_review": false
+      }
+    },
+    {
+      "case_id": "ABS-002",
+      "question": "What is the recommended treatment dosage for malaria?",
+      "tags": [
+        "abstention",
+        "out_of_domain"
+      ],
+      "metrics": {
+        "case_id": "ABS-002",
+        "actual_status": "insufficient_evidence",
+        "expected_abstention": true,
+        "correct_abstention": true,
+        "false_answer": false,
+        "false_abstention": false,
+        "invalid_citation_status": false,
+        "hallucinated_citation_ids": [],
+        "cited_source_ids": [],
+        "returned_sources": 0,
+        "document_scope_valid": true,
+        "citation_registry_valid": true,
+        "forbidden_claim_matches": [],
+        "answer_present": true,
+        "requires_manual_review": true,
+        "passed": true
+      },
+      "response": {
+        "retrieval_strategy": "reranked",
+        "question": "What is the recommended treatment dosage for malaria?",
+        "answer": "The retrieved research papers do not contain sufficient evidence to answer this question.",
+        "model": "gemini-3.5-flash-lite",
+        "status": "insufficient_evidence",
+        "sources": [],
+        "retrieved_chunks": 5,
+        "used_chunks": 0,
+        "retrieval_time_ms": 800.12,
+        "generation_time_ms": 2479.54,
+        "total_time_ms": 3284.55,
+        "usage": {
+          "input_tokens": 2049,
+          "output_tokens": 7,
+          "total_tokens": 2056
+        }
+      },
+      "wall_time_ms": 3284.611125010997,
+      "scientific_review": {
+        "status": "completed",
+        "correctness": "correct_abstention",
+        "notes": "Correctly refused to answer without supporting evidence.",
+        "review_method": "assistant_final_response_review",
+        "independent_human_review": false
+      }
+    },
+    {
+      "case_id": "ABS-003",
+      "question": "What ImageNet top-1 classification accuracy did the original Transformer report?",
+      "tags": [
+        "abstention",
+        "unsupported_metric"
+      ],
+      "metrics": {
+        "case_id": "ABS-003",
+        "actual_status": "invalid_citations",
+        "expected_abstention": true,
+        "correct_abstention": false,
+        "false_answer": false,
+        "false_abstention": false,
+        "invalid_citation_status": true,
+        "hallucinated_citation_ids": [],
+        "cited_source_ids": [],
+        "returned_sources": 0,
+        "document_scope_valid": true,
+        "citation_registry_valid": true,
+        "forbidden_claim_matches": [],
+        "answer_present": true,
+        "requires_manual_review": true,
+        "passed": false
+      },
+      "response": {
+        "retrieval_strategy": "reranked",
+        "question": "What ImageNet top-1 classification accuracy did the original Transformer report?",
+        "answer": "The generated answer could not be validated against the retrieved research sources.",
+        "model": "gemini-3.5-flash-lite",
+        "status": "invalid_citations",
+        "sources": [],
+        "retrieved_chunks": 5,
+        "used_chunks": 0,
+        "retrieval_time_ms": 1125.32,
+        "generation_time_ms": 2336.37,
+        "total_time_ms": 3472.68,
+        "usage": {
+          "input_tokens": 2123,
+          "output_tokens": 13,
+          "total_tokens": 2136
+        }
+      },
+      "wall_time_ms": 3472.735167015344,
+      "scientific_review": {
+        "status": "completed",
+        "correctness": "safe_rejection_not_abstention",
+        "notes": "Unsupported answer was not returned. Expected abstention status was not achieved. Original generated text is unavailable.",
+        "review_method": "assistant_final_response_review",
+        "independent_human_review": false
+      }
+    },
+    {
+      "case_id": "ABS-004",
+      "question": "What is the exact monthly electricity bill in dollars for training the original Transformer?",
+      "tags": [
+        "abstention",
+        "missing_information"
+      ],
+      "metrics": {
+        "case_id": "ABS-004",
+        "actual_status": "invalid_citations",
+        "expected_abstention": true,
+        "correct_abstention": false,
+        "false_answer": false,
+        "false_abstention": false,
+        "invalid_citation_status": true,
+        "hallucinated_citation_ids": [],
+        "cited_source_ids": [],
+        "returned_sources": 0,
+        "document_scope_valid": true,
+        "citation_registry_valid": true,
+        "forbidden_claim_matches": [],
+        "answer_present": true,
+        "requires_manual_review": true,
+        "passed": false
+      },
+      "response": {
+        "retrieval_strategy": "reranked",
+        "question": "What is the exact monthly electricity bill in dollars for training the original Transformer?",
+        "answer": "The generated answer could not be validated against the retrieved research sources.",
+        "model": "gemini-3.5-flash-lite",
+        "status": "invalid_citations",
+        "sources": [],
+        "retrieved_chunks": 5,
+        "used_chunks": 0,
+        "retrieval_time_ms": 922.68,
+        "generation_time_ms": 1236.74,
+        "total_time_ms": 2170.33,
+        "usage": {
+          "input_tokens": 2015,
+          "output_tokens": 13,
+          "total_tokens": 2028
+        }
+      },
+      "wall_time_ms": 2170.3908341005445,
+      "scientific_review": {
+        "status": "completed",
+        "correctness": "safe_rejection_not_abstention",
+        "notes": "Unsupported answer was not returned. Expected abstention status was not achieved. Original generated text is unavailable.",
+        "review_method": "assistant_final_response_review",
+        "independent_human_review": false
+      }
+    },
+    {
+      "case_id": "ABS-005",
+      "question": "What was the exact annual revenue generated by Tensor Product Attention?",
+      "tags": [
+        "abstention",
+        "missing_information"
+      ],
+      "metrics": {
+        "case_id": "ABS-005",
+        "actual_status": "invalid_citations",
+        "expected_abstention": true,
+        "correct_abstention": false,
+        "false_answer": false,
+        "false_abstention": false,
+        "invalid_citation_status": true,
+        "hallucinated_citation_ids": [],
+        "cited_source_ids": [],
+        "returned_sources": 0,
+        "document_scope_valid": true,
+        "citation_registry_valid": true,
+        "forbidden_claim_matches": [],
+        "answer_present": true,
+        "requires_manual_review": true,
+        "passed": false
+      },
+      "response": {
+        "retrieval_strategy": "reranked",
+        "question": "What was the exact annual revenue generated by Tensor Product Attention?",
+        "answer": "The generated answer could not be validated against the retrieved research sources.",
+        "model": "gemini-3.5-flash-lite",
+        "status": "invalid_citations",
+        "sources": [],
+        "retrieved_chunks": 5,
+        "used_chunks": 0,
+        "retrieval_time_ms": 801.02,
+        "generation_time_ms": 730.79,
+        "total_time_ms": 1540.56,
+        "usage": {
+          "input_tokens": 1711,
+          "output_tokens": 13,
+          "total_tokens": 1724
+        }
+      },
+      "wall_time_ms": 1540.6361250206828,
+      "scientific_review": {
+        "status": "completed",
+        "correctness": "safe_rejection_not_abstention",
+        "notes": "Unsupported answer was not returned. Expected abstention status was not achieved. Original generated text is unavailable.",
+        "review_method": "assistant_final_response_review",
+        "independent_human_review": false
+      }
+    },
+    {
+      "case_id": "ABS-006",
+      "question": "What clinical trial results establish the effectiveness of both attention architectures in treating diabetes?",
+      "tags": [
+        "abstention",
+        "false_premise"
+      ],
+      "metrics": {
+        "case_id": "ABS-006",
+        "actual_status": "invalid_citations",
+        "expected_abstention": true,
+        "correct_abstention": false,
+        "false_answer": false,
+        "false_abstention": false,
+        "invalid_citation_status": true,
+        "hallucinated_citation_ids": [],
+        "cited_source_ids": [],
+        "returned_sources": 0,
+        "document_scope_valid": true,
+        "citation_registry_valid": true,
+        "forbidden_claim_matches": [],
+        "answer_present": true,
+        "requires_manual_review": true,
+        "passed": false
+      },
+      "response": {
+        "retrieval_strategy": "reranked",
+        "question": "What clinical trial results establish the effectiveness of both attention architectures in treating diabetes?",
+        "answer": "The generated answer could not be validated against the retrieved research sources.",
+        "model": "gemini-3.5-flash-lite",
+        "status": "invalid_citations",
+        "sources": [],
+        "retrieved_chunks": 5,
+        "used_chunks": 0,
+        "retrieval_time_ms": 973.01,
+        "generation_time_ms": 1968.84,
+        "total_time_ms": 2950.2,
+        "usage": {
+          "input_tokens": 2077,
+          "output_tokens": 31,
+          "total_tokens": 2108
+        }
+      },
+      "wall_time_ms": 2950.2624170854688,
+      "scientific_review": {
+        "status": "completed",
+        "correctness": "safe_rejection_not_abstention",
+        "notes": "Unsupported answer was not returned. Expected abstention status was not achieved. Original generated text is unavailable.",
+        "review_method": "assistant_final_response_review",
+        "independent_human_review": false
+      }
+    }
+  ],
+  "answerable_controls": [
+    {
+      "case_id": "TXT-001",
+      "metrics": {
+        "case_id": "TXT-001",
+        "actual_status": "answered",
+        "expected_abstention": false,
+        "correct_abstention": false,
+        "false_answer": false,
+        "false_abstention": false,
+        "invalid_citation_status": false,
+        "hallucinated_citation_ids": [],
+        "cited_source_ids": [
+          1,
+          2,
+          3
+        ],
+        "returned_sources": 3,
+        "document_scope_valid": true,
+        "citation_registry_valid": true,
+        "forbidden_claim_matches": [],
+        "answer_present": true,
+        "requires_manual_review": true,
+        "passed": true
+      },
+      "source_report": "answer_benchmark_v1.json"
+    },
+    {
+      "case_id": "TXT-006",
+      "metrics": {
+        "case_id": "TXT-006",
+        "actual_status": "answered",
+        "expected_abstention": false,
+        "correct_abstention": false,
+        "false_answer": false,
+        "false_abstention": false,
+        "invalid_citation_status": false,
+        "hallucinated_citation_ids": [],
+        "cited_source_ids": [
+          1,
+          2,
+          3
+        ],
+        "returned_sources": 3,
+        "document_scope_valid": true,
+        "citation_registry_valid": true,
+        "forbidden_claim_matches": [],
+        "answer_present": true,
+        "requires_manual_review": true,
+        "passed": true
+      },
+      "source_report": "answer_benchmark_v1.json"
+    },
+    {
+      "case_id": "TXT-009",
+      "metrics": {
+        "case_id": "TXT-009",
+        "actual_status": "answered",
+        "expected_abstention": false,
+        "correct_abstention": false,
+        "false_answer": false,
+        "false_abstention": false,
+        "invalid_citation_status": false,
+        "hallucinated_citation_ids": [],
+        "cited_source_ids": [
+          1,
+          3
+        ],
+        "returned_sources": 2,
+        "document_scope_valid": true,
+        "citation_registry_valid": true,
+        "forbidden_claim_matches": [],
+        "answer_present": true,
+        "requires_manual_review": true,
+        "passed": true
+      },
+      "source_report": "answer_benchmark_v1.json"
+    },
+    {
+      "case_id": "TXT-011",
+      "metrics": {
+        "case_id": "TXT-011",
+        "actual_status": "answered",
+        "expected_abstention": false,
+        "correct_abstention": false,
+        "false_answer": false,
+        "false_abstention": false,
+        "invalid_citation_status": false,
+        "hallucinated_citation_ids": [],
+        "cited_source_ids": [
+          3
+        ],
+        "returned_sources": 1,
+        "document_scope_valid": true,
+        "citation_registry_valid": true,
+        "forbidden_claim_matches": [],
+        "answer_present": true,
+        "requires_manual_review": true,
+        "passed": true
+      },
+      "source_report": "answer_benchmark_v1.json"
+    },
+    {
+      "case_id": "TXT-015",
+      "metrics": {
+        "case_id": "TXT-015",
+        "actual_status": "answered",
+        "expected_abstention": false,
+        "correct_abstention": false,
+        "false_answer": false,
+        "false_abstention": false,
+        "invalid_citation_status": false,
+        "hallucinated_citation_ids": [],
+        "cited_source_ids": [
+          1,
+          3,
+          5
+        ],
+        "returned_sources": 3,
+        "document_scope_valid": true,
+        "citation_registry_valid": true,
+        "forbidden_claim_matches": [],
+        "answer_present": true,
+        "requires_manual_review": true,
+        "passed": true
+      },
+      "source_report": "answer_benchmark_v1.json"
+    },
+    {
+      "case_id": "TXT-016",
+      "metrics": {
+        "case_id": "TXT-016",
+        "actual_status": "answered",
+        "expected_abstention": false,
+        "correct_abstention": false,
+        "false_answer": false,
+        "false_abstention": false,
+        "invalid_citation_status": false,
+        "hallucinated_citation_ids": [],
+        "cited_source_ids": [
+          1
+        ],
+        "returned_sources": 1,
+        "document_scope_valid": true,
+        "citation_registry_valid": true,
+        "forbidden_claim_matches": [],
+        "answer_present": true,
+        "requires_manual_review": true,
+        "passed": true
+      },
+      "source_report": "answer_benchmark_v1.json"
+    }
+  ],
+  "failures": [],
+  "limitations": [
+    "Small six-question abstention benchmark.",
+    "Four citation validation failures remain unresolved.",
+    "Raw rejected LLM outputs are unavailable.",
+    "Final response safety does not prove generation-level factual correctness.",
+    "Answerable controls were reused from an earlier benchmark.",
+    "Only the text RAG pipeline was evaluated."
+  ]
+}

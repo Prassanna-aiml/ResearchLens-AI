@@ -1,0 +1,936 @@
+{
+  "dataset_name": "ResearchLens AI Research Benchmark",
+  "dataset_version": "1.0.0",
+  "retrieval_strategy": "reranked",
+  "top_k": 5,
+  "request_budget": 6,
+  "rag_requests": 6,
+  "total_time_ms": 23599.38337514177,
+  "summary": {
+    "evaluated_questions": 6,
+    "outcome_accuracy": 1.0,
+    "mean_exact_match": 0.0,
+    "mean_token_f1": 0.19484896195422513,
+    "mean_claim_coverage": 0.5,
+    "mean_required_claim_coverage": 0.5,
+    "forbidden_claim_cases": 0,
+    "mean_latency_ms": 3932.8034029652677,
+    "total_input_tokens": 11591,
+    "total_output_tokens": 444,
+    "total_tokens": 12035,
+    "manual_reviews_pending": 0,
+    "manual_reviews_completed": 6,
+    "manual_correct_answers": 6,
+    "manual_correctness_accuracy": 1.0
+  },
+  "results": [
+    {
+      "case_id": "TXT-001",
+      "question": "What is the fundamental architecture proposed in the paper?",
+      "reference_answer": "The Transformer is based solely on attention mechanisms.",
+      "expected_claims": [
+        {
+          "claim_id": "TXT-001-C01",
+          "statement": "The Transformer is based solely on attention mechanisms.",
+          "evidence_ids": [
+            "TXT-001-E01"
+          ],
+          "required": true
+        }
+      ],
+      "ground_truth_evidence": [
+        {
+          "evidence_id": "TXT-001-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 1,
+          "modality": "text",
+          "section": null,
+          "reference_text": "based solely on attention mechanisms",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "response": {
+        "retrieval_strategy": "reranked",
+        "question": "What is the fundamental architecture proposed in the paper?",
+        "answer": "The fundamental architecture proposed in the paper is called the Transformer [1][2]. It is a simple network architecture that eschews recurrence and convolutions entirely, relying solely on attention mechanisms (specifically, stacked self-attention) and point-wise, fully connected layers for both the encoder and decoder to draw global dependencies between input and output sequences [1][2][3].",
+        "model": "gemini-3.5-flash-lite",
+        "status": "answered",
+        "sources": [
+          {
+            "section": {
+              "title": "Introduction",
+              "number": "1",
+              "level": 1,
+              "section_type": "introduction",
+              "path": [
+                "Introduction"
+              ],
+              "start_page": 2,
+              "detection_method": "outline"
+            },
+            "source_id": 1,
+            "chunk_id": "7cb953a5c267bc82b6aaf9d043f01a2d18d403f13b36273d901c2a0b1f169ca1",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 2,
+            "text": "significant improvements in computational efficiency through factorization tricks [21] and conditional\ncomputation [32], while also improving model performance in case of the latter. The fundamental\nconstraint of sequential computation, however, remains.\n\nAttention mechanisms have become an integral part of compelling sequence modeling and transduc-\ntion models in various tasks, allowing modeling of dependencies without regard to their distance in\nthe input or output sequences [2, 19]. In all but a few cases [27], however, such attention mechanisms\nare used in conjunction with a recurrent network.\nIn this work we propose the Transformer, a model architecture eschewing recurrence and instead\nrelying entirely on an attention mechanism to draw global dependencies between input and output.\nThe Transformer allows for significantly more parallelization and can reach a new state of the art in\ntranslation quality after being trained for as little as twelve hours on eight P100 GPUs.",
+            "score": 9.512484385539615,
+            "citation": "1706.03762v7.pdf, p. 2",
+            "provenance": {
+              "dense_rank": null,
+              "dense_score": null,
+              "sparse_rank": 3,
+              "sparse_score": 9.512484385539615,
+              "fused_rank": 4,
+              "rrf_score": 0.015873015873015872,
+              "reranked_rank": 1,
+              "reranker_score": -2.879610300064087
+            }
+          },
+          {
+            "section": {
+              "title": "Abstract",
+              "number": null,
+              "level": 1,
+              "section_type": "abstract",
+              "path": [
+                "Abstract"
+              ],
+              "start_page": 1,
+              "detection_method": "known_heading"
+            },
+            "source_id": 2,
+            "chunk_id": "5e8ef3cf76cc1617336ce3952a610d84b5f3fe42feb58edaa21c8e6499df9e55",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 1,
+            "text": "Abstract\n\n          The dominant sequence transduction models are based on complex recurrent or\n          convolutional neural networks that include an encoder and a decoder. The best\n          performing models also connect the encoder and decoder through an attention\n          mechanism. We propose a new simple network architecture, the Transformer,\n          based solely on attention mechanisms, dispensing with recurrence and convolutions\n          entirely. Experiments on two machine translation tasks show these models to\n          be superior in quality while being more parallelizable and requiring significantly\n          less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-\n          to-German translation task, improving over the existing best results, including\n          ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task,\n          our model establishes a new single-model state-of-the-art BLEU score of 41.8 after\n          training for 3.5 days on eight GPUs, a small fraction of the training costs of the\n          best models from the literature. We show that the Transformer",
+            "score": 5.980150763524144,
+            "citation": "1706.03762v7.pdf, p. 1",
+            "provenance": {
+              "dense_rank": null,
+              "dense_score": null,
+              "sparse_rank": 10,
+              "sparse_score": 5.980150763524144,
+              "fused_rank": 10,
+              "rrf_score": 0.014285714285714285,
+              "reranked_rank": 2,
+              "reranker_score": -6.955134391784668
+            }
+          },
+          {
+            "section": {
+              "title": "Model Architecture",
+              "number": "3",
+              "level": 1,
+              "section_type": "methodology",
+              "path": [
+                "Model Architecture"
+              ],
+              "start_page": 2,
+              "detection_method": "outline"
+            },
+            "source_id": 3,
+            "chunk_id": "cec8e9c553797d65ce15f309d3838061a9619b8d85d5fa99f62c11ad61932070",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 3,
+            "text": "Figure 1: The Transformer - model architecture.\n\nThe Transformer follows this overall architecture using stacked self-attention and point-wise, fully\nconnected layers for both the encoder and decoder, shown in the left and right halves of Figure 1,\nrespectively.",
+            "score": 0.41613683,
+            "citation": "1706.03762v7.pdf, p. 3",
+            "provenance": {
+              "dense_rank": 1,
+              "dense_score": 0.41613683,
+              "sparse_rank": 5,
+              "sparse_score": 8.564419630436019,
+              "fused_rank": 2,
+              "rrf_score": 0.03177805800756621,
+              "reranked_rank": 3,
+              "reranker_score": -8.483072280883789
+            }
+          }
+        ],
+        "retrieved_chunks": 5,
+        "used_chunks": 3,
+        "retrieval_time_ms": 3782.71,
+        "generation_time_ms": 2540.39,
+        "total_time_ms": 7735.57,
+        "usage": {
+          "input_tokens": 1800,
+          "output_tokens": 73,
+          "total_tokens": 1873
+        }
+      },
+      "evaluation": {
+        "case_id": "TXT-001",
+        "expected_outcome": "answer",
+        "actual_status": "answered",
+        "outcome_correct": true,
+        "answer_metrics": {
+          "exact_match": 0.0,
+          "token_precision": 0.1206896551724138,
+          "token_recall": 0.875,
+          "token_f1": 0.21212121212121213
+        },
+        "claim_metrics": {
+          "total_claims": 1,
+          "matched_claims": 0,
+          "required_claims": 1,
+          "matched_required_claims": 0,
+          "claim_coverage": 0.0,
+          "required_claim_coverage": 0.0,
+          "forbidden_claim_matches": [],
+          "claims": [
+            {
+              "claim_id": "TXT-001-C01",
+              "statement": "The Transformer is based solely on attention mechanisms.",
+              "required": true,
+              "matched": false
+            }
+          ]
+        },
+        "requires_manual_review": true
+      },
+      "wall_time_ms": 7735.595125006512,
+      "manual_review": {
+        "status": "completed",
+        "correctness": "correct",
+        "notes": "Correctly identifies the Transformer and its attention-based encoder-decoder architecture.",
+        "review_method": "assistant_source_passage_review"
+      }
+    },
+    {
+      "case_id": "TXT-006",
+      "question": "What functions are used to construct positional encodings?",
+      "reference_answer": "Sine and cosine functions of different frequencies are used.",
+      "expected_claims": [
+        {
+          "claim_id": "TXT-006-C01",
+          "statement": "Sine and cosine functions of different frequencies are used.",
+          "evidence_ids": [
+            "TXT-006-E01"
+          ],
+          "required": true
+        }
+      ],
+      "ground_truth_evidence": [
+        {
+          "evidence_id": "TXT-006-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 6,
+          "modality": "text",
+          "section": null,
+          "reference_text": "sine and cosine functions of different frequencies",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "response": {
+        "retrieval_strategy": "reranked",
+        "question": "What functions are used to construct positional encodings?",
+        "answer": "Based on the provided research evidence, sine and cosine functions of different frequencies are used to construct the positional encodings [1]. Specifically, the research methodology defines these functions as:\n\n* $PE_{(pos, 2i)} = \\sin(\\text{pos}/10000^{2i/d_{\\text{model}}})$ [1]\n* $PE_{(pos, 2i+1)} = \\cos(\\text{pos}/10000^{2i/d_{\\text{model}}})$ [1]\n\nAdditionally, the research mentions that learned positional embeddings were experimented with as an alternative choice [1][2][3].",
+        "model": "gemini-3.5-flash-lite",
+        "status": "answered",
+        "sources": [
+          {
+            "section": {
+              "title": "Positional Encoding",
+              "number": "3.5",
+              "level": 2,
+              "section_type": "methodology",
+              "path": [
+                "Model Architecture",
+                "Positional Encoding"
+              ],
+              "start_page": 6,
+              "detection_method": "outline"
+            },
+            "source_id": 1,
+            "chunk_id": "33f700c70348fe982f709f17afa51d7d46ea6a313ceaa337c6118767a24ca14c",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 6,
+            "text": "3.5   Positional Encoding\n\nSince our model contains no recurrence and no convolution, in order for the model to make use of the\norder of the sequence, we must inject some information about the relative or absolute position of the\ntokens in the sequence. To this end, we add \"positional encodings\" to the input embeddings at the\nbottoms of the encoder and decoder stacks. The positional encodings have the same dimension dmodel\nas the embeddings, so that the two can be summed. There are many choices of positional encodings,\nlearned and fixed [9].\nIn this work, we use sine and cosine functions of different frequencies:\n\n\n                                   PE(pos,2i) = sin(pos/100002i/dmodel)\n                                 PE(pos,2i+1) = cos(pos/100002i/dmodel)\n\nwhere pos is the position and i is the dimension. That is, each dimension of the positional",
+            "score": 0.5827404,
+            "citation": "1706.03762v7.pdf, p. 6",
+            "provenance": {
+              "dense_rank": 1,
+              "dense_score": 0.5827404,
+              "sparse_rank": 1,
+              "sparse_score": 14.38106861604681,
+              "fused_rank": 1,
+              "rrf_score": 0.03278688524590164,
+              "reranked_rank": 1,
+              "reranker_score": 6.288514137268066
+            }
+          },
+          {
+            "section": {
+              "title": "Positional Encoding",
+              "number": "3.5",
+              "level": 2,
+              "section_type": "methodology",
+              "path": [
+                "Model Architecture",
+                "Positional Encoding"
+              ],
+              "start_page": 6,
+              "detection_method": "outline"
+            },
+            "source_id": 2,
+            "chunk_id": "30d3dd9442329f200abda297088c61987f48ef755ed25f1d7b6f62a829a96441",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 6,
+            "text": "+1) = cos(pos/100002i/dmodel)\n\nwhere pos is the position and i is the dimension. That is, each dimension of the positional encoding\ncorresponds to a sinusoid. The wavelengths form a geometric progression from 2π to 10000 · 2π. We\nchose this function because we hypothesized it would allow the model to easily learn to attend by\nrelative positions, since for any fixed offset k, PEpos+k can be represented as a linear function of\nPEpos.\nWe also experimented with using learned positional embeddings [9] instead, and found that the two\nversions produced nearly identical results (see Table 3 row (E)). We chose the sinusoidal version\nbecause it may allow the model to extrapolate to sequence lengths longer than the ones encountered\nduring training.",
+            "score": 0.45504284,
+            "citation": "1706.03762v7.pdf, p. 6",
+            "provenance": {
+              "dense_rank": 2,
+              "dense_score": 0.45504284,
+              "sparse_rank": 6,
+              "sparse_score": 4.904809002909481,
+              "fused_rank": 2,
+              "rrf_score": 0.03128054740957967,
+              "reranked_rank": 2,
+              "reranker_score": 4.553656578063965
+            }
+          },
+          {
+            "section": {
+              "title": "Model Variations",
+              "number": "6.2",
+              "level": 2,
+              "section_type": "results",
+              "path": [
+                "Results",
+                "Model Variations"
+              ],
+              "start_page": 8,
+              "detection_method": "outline"
+            },
+            "source_id": 3,
+            "chunk_id": "c2ef825e15b82f1adba19c2ad4d003f212af5bf2331abe41a341ea0314ccf2d6",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 9,
+            "text": "in Table 3.\n\nIn Table 3 rows (A), we vary the number of attention heads and the attention key and value dimensions,\nkeeping the amount of computation constant, as described in Section 3.2.2. While single-head\nattention is 0.9 BLEU worse than the best setting, quality also drops off with too many heads.\n\nIn Table 3 rows (B), we observe that reducing the attention key size dk hurts model quality. This\nsuggests that determining compatibility is not easy and that a more sophisticated compatibility\nfunction than dot product may be beneficial. We further observe in rows (C) and (D) that, as expected,\nbigger models are better, and dropout is very helpful in avoiding over-fitting. In row (E) we replace our\nsinusoidal positional encoding with learned positional embeddings [9], and observe nearly identical\nresults to the base model.",
+            "score": 0.3717416,
+            "citation": "1706.03762v7.pdf, p. 9",
+            "provenance": {
+              "dense_rank": 9,
+              "dense_score": 0.3717416,
+              "sparse_rank": 7,
+              "sparse_score": 4.526616624322792,
+              "fused_rank": 3,
+              "rrf_score": 0.029418126757516764,
+              "reranked_rank": 3,
+              "reranker_score": -2.1062607765197754
+            }
+          }
+        ],
+        "retrieved_chunks": 5,
+        "used_chunks": 3,
+        "retrieval_time_ms": 1353.8,
+        "generation_time_ms": 1973.28,
+        "total_time_ms": 3333.12,
+        "usage": {
+          "input_tokens": 1873,
+          "output_tokens": 137,
+          "total_tokens": 2010
+        }
+      },
+      "evaluation": {
+        "case_id": "TXT-006",
+        "expected_outcome": "answer",
+        "actual_status": "answered",
+        "outcome_correct": true,
+        "answer_metrics": {
+          "exact_match": 0.0,
+          "token_precision": 0.125,
+          "token_recall": 1.0,
+          "token_f1": 0.2222222222222222
+        },
+        "claim_metrics": {
+          "total_claims": 1,
+          "matched_claims": 1,
+          "required_claims": 1,
+          "matched_required_claims": 1,
+          "claim_coverage": 1.0,
+          "required_claim_coverage": 1.0,
+          "forbidden_claim_matches": [],
+          "claims": [
+            {
+              "claim_id": "TXT-006-C01",
+              "statement": "Sine and cosine functions of different frequencies are used.",
+              "required": true,
+              "matched": true
+            }
+          ]
+        },
+        "requires_manual_review": true
+      },
+      "wall_time_ms": 3333.1595838535577,
+      "manual_review": {
+        "status": "completed",
+        "correctness": "correct",
+        "notes": "Correct sinusoidal positional encoding functions. Learned positional embedding comparison is supported.",
+        "review_method": "assistant_source_passage_review"
+      }
+    },
+    {
+      "case_id": "TXT-009",
+      "question": "What BLEU score did the Transformer achieve on English-to-German translation?",
+      "reference_answer": "The reported BLEU score is 28.4.",
+      "expected_claims": [
+        {
+          "claim_id": "TXT-009-C01",
+          "statement": "The reported BLEU score is 28.4.",
+          "evidence_ids": [
+            "TXT-009-E01"
+          ],
+          "required": true
+        }
+      ],
+      "ground_truth_evidence": [
+        {
+          "evidence_id": "TXT-009-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 1,
+          "modality": "text",
+          "section": null,
+          "reference_text": "28.4 BLEU",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "response": {
+        "retrieval_strategy": "reranked",
+        "question": "What BLEU score did the Transformer achieve on English-to-German translation?",
+        "answer": "Based on the research evidence, the big Transformer model achieved a BLEU score of 28.4 on the WMT 2014 English-to-German translation task [1][3].",
+        "model": "gemini-3.5-flash-lite",
+        "status": "answered",
+        "sources": [
+          {
+            "section": {
+              "title": "Machine Translation",
+              "number": "6.1",
+              "level": 2,
+              "section_type": "results",
+              "path": [
+                "Results",
+                "Machine Translation"
+              ],
+              "start_page": 8,
+              "detection_method": "outline"
+            },
+            "source_id": 1,
+            "chunk_id": "20a62ac6b6cc96098372fadb8ff554dedb85a4fc7d4e4ae3727e24986f1e0526",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 8,
+            "text": "6.1  Machine Translation\n\nOn the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big)\nin Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0\nBLEU, establishing a new state-of-the-art BLEU score of 28.4. The configuration of this model is\nlisted in the bottom line of Table 3. Training took 3.5 days on 8 P100 GPUs. Even our base model\nsurpasses all previously published models and ensembles, at a fraction of the training cost of any of\nthe competitive models.\nOn the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0,\noutperforming all of the previously published single models, at less than 1/4 the training cost of the\nprevious state-of-the-art model. The Transformer (big) model trained for English-to-French used\ndropout rate Pdrop = 0.1, instead of 0.",
+            "score": 0.68955064,
+            "citation": "1706.03762v7.pdf, p. 8",
+            "provenance": {
+              "dense_rank": 1,
+              "dense_score": 0.68955064,
+              "sparse_rank": 1,
+              "sparse_score": 17.312645052804477,
+              "fused_rank": 1,
+              "rrf_score": 0.03278688524590164,
+              "reranked_rank": 1,
+              "reranker_score": 9.157612800598145
+            }
+          },
+          {
+            "section": {
+              "title": "Abstract",
+              "number": null,
+              "level": 1,
+              "section_type": "abstract",
+              "path": [
+                "Abstract"
+              ],
+              "start_page": 1,
+              "detection_method": "known_heading"
+            },
+            "source_id": 3,
+            "chunk_id": "5e8ef3cf76cc1617336ce3952a610d84b5f3fe42feb58edaa21c8e6499df9e55",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 1,
+            "text": "Abstract\n\n          The dominant sequence transduction models are based on complex recurrent or\n          convolutional neural networks that include an encoder and a decoder. The best\n          performing models also connect the encoder and decoder through an attention\n          mechanism. We propose a new simple network architecture, the Transformer,\n          based solely on attention mechanisms, dispensing with recurrence and convolutions\n          entirely. Experiments on two machine translation tasks show these models to\n          be superior in quality while being more parallelizable and requiring significantly\n          less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-\n          to-German translation task, improving over the existing best results, including\n          ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task,\n          our model establishes a new single-model state-of-the-art BLEU score of 41.8 after\n          training for 3.5 days on eight GPUs, a small fraction of the training costs of the\n          best models from the literature. We show that the Transformer",
+            "score": 0.5046898,
+            "citation": "1706.03762v7.pdf, p. 1",
+            "provenance": {
+              "dense_rank": 5,
+              "dense_score": 0.5046898,
+              "sparse_rank": 2,
+              "sparse_score": 15.713848256388916,
+              "fused_rank": 3,
+              "rrf_score": 0.0315136476426799,
+              "reranked_rank": 3,
+              "reranker_score": 7.303902626037598
+            }
+          }
+        ],
+        "retrieved_chunks": 5,
+        "used_chunks": 2,
+        "retrieval_time_ms": 773.55,
+        "generation_time_ms": 2006.93,
+        "total_time_ms": 2788.26,
+        "usage": {
+          "input_tokens": 2149,
+          "output_tokens": 42,
+          "total_tokens": 2191
+        }
+      },
+      "evaluation": {
+        "case_id": "TXT-009",
+        "expected_outcome": "answer",
+        "actual_status": "answered",
+        "outcome_correct": true,
+        "answer_metrics": {
+          "exact_match": 0.0,
+          "token_precision": 0.15384615384615385,
+          "token_recall": 0.6666666666666666,
+          "token_f1": 0.25
+        },
+        "claim_metrics": {
+          "total_claims": 1,
+          "matched_claims": 0,
+          "required_claims": 1,
+          "matched_required_claims": 0,
+          "claim_coverage": 0.0,
+          "required_claim_coverage": 0.0,
+          "forbidden_claim_matches": [],
+          "claims": [
+            {
+              "claim_id": "TXT-009-C01",
+              "statement": "The reported BLEU score is 28.4.",
+              "required": true,
+              "matched": false
+            }
+          ]
+        },
+        "requires_manual_review": true
+      },
+      "wall_time_ms": 2788.31654204987,
+      "manual_review": {
+        "status": "completed",
+        "correctness": "correct",
+        "notes": "Correct WMT 2014 English-to-German BLEU score of 28.4.",
+        "review_method": "assistant_source_passage_review"
+      }
+    },
+    {
+      "case_id": "TXT-011",
+      "question": "What attention mechanism is proposed in the paper?",
+      "reference_answer": "Tensor Product Attention, abbreviated TPA.",
+      "expected_claims": [
+        {
+          "claim_id": "TXT-011-C01",
+          "statement": "Tensor Product Attention, abbreviated TPA.",
+          "evidence_ids": [
+            "TXT-011-E01"
+          ],
+          "required": true
+        }
+      ],
+      "ground_truth_evidence": [
+        {
+          "evidence_id": "TXT-011-E01",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 1,
+          "modality": "text",
+          "section": null,
+          "reference_text": "we propose tensor product attention (tpa)",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "response": {
+        "retrieval_strategy": "reranked",
+        "question": "What attention mechanism is proposed in the paper?",
+        "answer": "The paper proposes a new attention mechanism called Tensor Product Attention (TPA), which is used in place of standard multi-head attention (MHA) or grouped-query attention (GQA) within the proposed Tensor ProducT ATTenTion Transformer (T6) architecture [3]. Additionally, Rotary Positional Embedding (RoPE) is applied to the query and key tensors within TPA by pre-rotating the factors directly [3].",
+        "model": "gemini-3.5-flash-lite",
+        "status": "answered",
+        "sources": [
+          {
+            "section": {
+              "title": "Model Architectures",
+              "number": "4.3",
+              "level": 2,
+              "section_type": "unknown",
+              "path": [
+                "Expressing MHA, MQA, GQA as Non-contextual TPA",
+                "Model Architectures"
+              ],
+              "start_page": 7,
+              "detection_method": "outline"
+            },
+            "source_id": 3,
+            "chunk_id": "95e0aa4c7c81d6644b4319d3bcdbe1e96e3bd075add8c8d3f265d234b2d82dd4",
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "filename": "2501.06425v7.pdf",
+            "page_number": 7,
+            "text": "4.3   Model Architectures\n\nWe propose a new architecture called Tensor ProducT ATTenTion Transformer (T6), which uses\nour Tensor Product Attention (TPA) in place of standard MHA (multi-head attention) or GQA\n(grouped-query attention). Building upon the query, key, and value tensors Q, K, V ∈                       RT ×h×dh\ndefined in Section 3.1, T6 utilizes the overall architecture of LLaMA [58] while changing the self-\nattention block to our TPA-based version. The feed-forward network (FFN) adopts a SwiGLU layer,\nas in [47, 58].\n\nRotary Positional Embedding (RoPE). As discussed in Section 3.2, RoPE [52] is applied to the Q\nand K. Within TPA, we pre-rotate the factor bQt (xt) and bKs (xs) directly, so that each Ks is already\nrotated prior to caching, see Equation (3.5) and Theorem 3.1.\nSwiGLU Feed",
+            "score": 0.47640437,
+            "citation": "2501.06425v7.pdf, p. 7",
+            "provenance": {
+              "dense_rank": 10,
+              "dense_score": 0.47640437,
+              "sparse_rank": null,
+              "sparse_score": null,
+              "fused_rank": 19,
+              "rrf_score": 0.014285714285714285,
+              "reranked_rank": 3,
+              "reranker_score": 0.22655220329761505
+            }
+          }
+        ],
+        "retrieved_chunks": 5,
+        "used_chunks": 1,
+        "retrieval_time_ms": 885.19,
+        "generation_time_ms": 1995.62,
+        "total_time_ms": 2888.05,
+        "usage": {
+          "input_tokens": 2093,
+          "output_tokens": 90,
+          "total_tokens": 2183
+        }
+      },
+      "evaluation": {
+        "case_id": "TXT-011",
+        "expected_outcome": "answer",
+        "actual_status": "answered",
+        "outcome_correct": true,
+        "answer_metrics": {
+          "exact_match": 0.0,
+          "token_precision": 0.06666666666666667,
+          "token_recall": 0.8,
+          "token_f1": 0.12307692307692308
+        },
+        "claim_metrics": {
+          "total_claims": 1,
+          "matched_claims": 0,
+          "required_claims": 1,
+          "matched_required_claims": 0,
+          "claim_coverage": 0.0,
+          "required_claim_coverage": 0.0,
+          "forbidden_claim_matches": [],
+          "claims": [
+            {
+              "claim_id": "TXT-011-C01",
+              "statement": "Tensor Product Attention, abbreviated TPA.",
+              "required": true,
+              "matched": false
+            }
+          ]
+        },
+        "requires_manual_review": true
+      },
+      "wall_time_ms": 2888.0933749023825,
+      "manual_review": {
+        "status": "completed",
+        "correctness": "correct",
+        "notes": "Correctly identifies Tensor Product Attention. Additional T6 and RoPE details are supported.",
+        "review_method": "assistant_source_passage_review"
+      }
+    },
+    {
+      "case_id": "TXT-015",
+      "question": "What decoding implementation is introduced for TPA?",
+      "reference_answer": "FlashTPA Decoding.",
+      "expected_claims": [
+        {
+          "claim_id": "TXT-015-C01",
+          "statement": "FlashTPA Decoding.",
+          "evidence_ids": [
+            "TXT-015-E01"
+          ],
+          "required": true
+        }
+      ],
+      "ground_truth_evidence": [
+        {
+          "evidence_id": "TXT-015-E01",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 7,
+          "modality": "text",
+          "section": null,
+          "reference_text": "we introduce flashtpa decoding. this algorithm is optimized",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "response": {
+        "retrieval_strategy": "reranked",
+        "question": "What decoding implementation is introduced for TPA?",
+        "answer": "For efficient autoregressive inference with Tensor Product Attention (TPA), the decoding implementation introduced is called **FlashTPA Decoding** [1][3]. This algorithm is optimized for generating one token at a time by leveraging factorized operations [1][5].",
+        "model": "gemini-3.5-flash-lite",
+        "status": "answered",
+        "sources": [
+          {
+            "section": {
+              "title": "FlashTPA Decoding Algorithm",
+              "number": "5",
+              "level": 1,
+              "section_type": "unknown",
+              "path": [
+                "FlashTPA Decoding Algorithm"
+              ],
+              "start_page": 7,
+              "detection_method": "outline"
+            },
+            "source_id": 1,
+            "chunk_id": "8ec524671e93c7a8a595185d5a4781c3fd04cf865c72641d3ec01f65a9b1517e",
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "filename": "2501.06425v7.pdf",
+            "page_number": 7,
+            "text": "5    FlashTPA Decoding Algorithm\n\nFor efficient autoregressive inference with Tensor Product Attention (TPA), we introduce FlashTPA\nDecoding. This algorithm is optimized for generating one token at a time by leveraging the factorized\n\n\n                                                           7",
+            "score": 0.4086844,
+            "citation": "2501.06425v7.pdf, p. 7",
+            "provenance": {
+              "dense_rank": 14,
+              "dense_score": 0.4086844,
+              "sparse_rank": 6,
+              "sparse_score": 6.119396087647297,
+              "fused_rank": 6,
+              "rrf_score": 0.028665028665028666,
+              "reranked_rank": 1,
+              "reranker_score": 6.275337219238281
+            }
+          },
+          {
+            "section": {
+              "title": "Introduction",
+              "number": "1",
+              "level": 1,
+              "section_type": "introduction",
+              "path": [
+                "Introduction"
+              ],
+              "start_page": 1,
+              "detection_method": "outline"
+            },
+            "source_id": 3,
+            "chunk_id": "faa44953cf73b8df96b297b8667422b95b23d8cb4be3df553ea2ef8321cb4c34",
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "filename": "2501.06425v7.pdf",
+            "page_number": 3,
+            "text": "4. We develop FlashTPA Decoding, an efficient autoregressive inference algorithm for TPA. Our\n   empirical results show that FlashTPA Decoding can be faster than optimized MHA, MQA, GQA,\n   and MLA decoding methods, particularly for long sequences.",
+            "score": 0.61681443,
+            "citation": "2501.06425v7.pdf, p. 3",
+            "provenance": {
+              "dense_rank": 1,
+              "dense_score": 0.61681443,
+              "sparse_rank": 7,
+              "sparse_score": 5.860983642004344,
+              "fused_rank": 2,
+              "rrf_score": 0.03131881575727918,
+              "reranked_rank": 3,
+              "reranker_score": 4.978761196136475
+            }
+          },
+          {
+            "section": {
+              "title": "FlashTPA Decoding Algorithm",
+              "number": "5",
+              "level": 1,
+              "section_type": "unknown",
+              "path": [
+                "FlashTPA Decoding Algorithm"
+              ],
+              "start_page": 7,
+              "detection_method": "outline"
+            },
+            "source_id": 5,
+            "chunk_id": "58939c23d25a1bb4e676fabb9529490f55310b35d52ff92a5a6fe75f9bd1ab03",
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "filename": "2501.06425v7.pdf",
+            "page_number": 8,
+            "text": "heads, RQ is the query rank, and D, E are\nrespective feature dimensions for the BQ/bKcache and bVcache factors. Scaling factors are omitted for\nvisual clarity.\n\nThis sequence of factorized operations allows FlashTPA Decoding to compute the attention output\neffciiently. Consequently, TPA is not only memory-effciient due to its smaller KV cache footprint\nbut can also be computationally efficient during inference. The experimental results for FlashTPA\ndecoding time are presented in Section 6.2.",
+            "score": 0.4610678,
+            "citation": "2501.06425v7.pdf, p. 8",
+            "provenance": {
+              "dense_rank": 5,
+              "dense_score": 0.4610678,
+              "sparse_rank": 9,
+              "sparse_score": 5.614086054147445,
+              "fused_rank": 4,
+              "rrf_score": 0.029877369007803793,
+              "reranked_rank": 5,
+              "reranker_score": 1.7791683673858643
+            }
+          }
+        ],
+        "retrieved_chunks": 5,
+        "used_chunks": 3,
+        "retrieval_time_ms": 933.31,
+        "generation_time_ms": 2223.97,
+        "total_time_ms": 3165.27,
+        "usage": {
+          "input_tokens": 1519,
+          "output_tokens": 51,
+          "total_tokens": 1570
+        }
+      },
+      "evaluation": {
+        "case_id": "TXT-015",
+        "expected_outcome": "answer",
+        "actual_status": "answered",
+        "outcome_correct": true,
+        "answer_metrics": {
+          "exact_match": 0.0,
+          "token_precision": 0.05555555555555555,
+          "token_recall": 1.0,
+          "token_f1": 0.10526315789473684
+        },
+        "claim_metrics": {
+          "total_claims": 1,
+          "matched_claims": 1,
+          "required_claims": 1,
+          "matched_required_claims": 1,
+          "claim_coverage": 1.0,
+          "required_claim_coverage": 1.0,
+          "forbidden_claim_matches": [],
+          "claims": [
+            {
+              "claim_id": "TXT-015-C01",
+              "statement": "FlashTPA Decoding.",
+              "required": true,
+              "matched": true
+            }
+          ]
+        },
+        "requires_manual_review": true
+      },
+      "wall_time_ms": 3165.3105840086937,
+      "manual_review": {
+        "status": "completed",
+        "correctness": "correct",
+        "notes": "Correctly identifies FlashTPA Decoding and its factorized autoregressive operations.",
+        "review_method": "assistant_source_passage_review"
+      }
+    },
+    {
+      "case_id": "TXT-016",
+      "question": "Which dataset is used for the reported language model training experiments?",
+      "reference_answer": "The FineWeb-Edu 100B dataset.",
+      "expected_claims": [
+        {
+          "claim_id": "TXT-016-C01",
+          "statement": "The FineWeb-Edu 100B dataset.",
+          "evidence_ids": [
+            "TXT-016-E01"
+          ],
+          "required": true
+        }
+      ],
+      "ground_truth_evidence": [
+        {
+          "evidence_id": "TXT-016-E01",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 8,
+          "modality": "text",
+          "section": null,
+          "reference_text": "we pretrain our models using the fineweb-edu 100b dataset",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "response": {
+        "retrieval_strategy": "reranked",
+        "question": "Which dataset is used for the reported language model training experiments?",
+        "answer": "Based on the reported language model training experiments, the models are pretrained using the FineWeb-Edu 100B dataset [1]. This dataset contains 100 billion tokens for training and 0.1 billion tokens for validation [1].",
+        "model": "gemini-3.5-flash-lite",
+        "status": "answered",
+        "sources": [
+          {
+            "section": {
+              "title": "Language Modeling Tasks",
+              "number": "6.1",
+              "level": 2,
+              "section_type": "experiments",
+              "path": [
+                "Experiments",
+                "Language Modeling Tasks"
+              ],
+              "start_page": 8,
+              "detection_method": "outline"
+            },
+            "source_id": 1,
+            "chunk_id": "3b5fbb1cfd0ea6f2c23df94e6bacd31df31301416dd1fa7bcefe35855f5f4a28",
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "filename": "2501.06425v7.pdf",
+            "page_number": 8,
+            "text": "6.1          Language Modeling Tasks\n\nAll experiments reported in this paper are implemented based on the nanoGPT codebase [24], and\nwe pretrain our models using the FineWeb-Edu 100B dataset [37]. The dataset contains 100 billion\ntokens for training and 0.1 billion tokens for validation. We compare T6 against the baseline Llama\narchitecture [58] with SwiGLU activation [47] and RoPE embeddings [52], as well as Llama variants\nthat replace Multi-Head Attention (MHA; [60]) with Multi-Query Attention (MQA; [46]), Grouped\nQuery Attention (GQA; [2]), or Multi-head Latent Attention (MLA; [32]). In our experiments, the\nnumber of heads h is adjusted for each attention mechanism to ensure that all attention mechanisms\nhave the same number of parameters as the standard Multi-Head Attention (MHA), which has 4d2model\nparameters per attention layer. We train models at four scales: small (",
+            "score": 0.51027787,
+            "citation": "2501.06425v7.pdf, p. 8",
+            "provenance": {
+              "dense_rank": 1,
+              "dense_score": 0.51027787,
+              "sparse_rank": 1,
+              "sparse_score": 18.870895624447446,
+              "fused_rank": 1,
+              "rrf_score": 0.03278688524590164,
+              "reranked_rank": 1,
+              "reranker_score": 7.134769916534424
+            }
+          }
+        ],
+        "retrieved_chunks": 5,
+        "used_chunks": 1,
+        "retrieval_time_ms": 923.71,
+        "generation_time_ms": 2755.48,
+        "total_time_ms": 3686.29,
+        "usage": {
+          "input_tokens": 2157,
+          "output_tokens": 51,
+          "total_tokens": 2208
+        }
+      },
+      "evaluation": {
+        "case_id": "TXT-016",
+        "expected_outcome": "answer",
+        "actual_status": "answered",
+        "outcome_correct": true,
+        "answer_metrics": {
+          "exact_match": 0.0,
+          "token_precision": 0.14705882352941177,
+          "token_recall": 1.0,
+          "token_f1": 0.25641025641025644
+        },
+        "claim_metrics": {
+          "total_claims": 1,
+          "matched_claims": 1,
+          "required_claims": 1,
+          "matched_required_claims": 1,
+          "claim_coverage": 1.0,
+          "required_claim_coverage": 1.0,
+          "forbidden_claim_matches": [],
+          "claims": [
+            {
+              "claim_id": "TXT-016-C01",
+              "statement": "The FineWeb-Edu 100B dataset.",
+              "required": true,
+              "matched": true
+            }
+          ]
+        },
+        "requires_manual_review": true
+      },
+      "wall_time_ms": 3686.3452079705894,
+      "manual_review": {
+        "status": "completed",
+        "correctness": "correct",
+        "notes": "Correct FineWeb-Edu 100B dataset and supported training and validation token counts.",
+        "review_method": "assistant_source_passage_review"
+      }
+    }
+  ],
+  "generated_at": "2027-01-01T13:14:09.079252+00:00"
+}

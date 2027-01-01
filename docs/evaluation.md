@@ -132,8 +132,7 @@ also verified during earlier live experiments.
 - Local image storage durability not yet evaluated
   in a hosted environment
 
-A comprehensive retrieval and generation evaluation
-framework is a planned development milestone.
+The comprehensive evaluation framework is documented in Step 22 below.
 
 
 ## Step 19 — Agentic RAG Acceptance
@@ -255,7 +254,7 @@ Strict citation validation was preserved.
 - No automated paper license enforcement.
 - No hosted storage durability evaluation.
 
-Comprehensive evaluation remains a subsequent milestone.
+Comprehensive evaluation results are documented in Step 22.
 
 
 ## Step 21 - Multi-Paper Comparison
@@ -300,3 +299,105 @@ checklist guidelines as research limitations.
 
 Structural citation validation does not establish
 scientific correctness or semantic entailment.
+
+## Step 22 — Comprehensive RAG Evaluation
+
+### Evaluation Infrastructure
+
+| Metric | Result |
+|---|---:|
+| Benchmark questions | 50 |
+| Research papers | 2 |
+| Research pages | 61 |
+| Ground-truth evidence annotations | 50 |
+| Expected scientific claims | 50 |
+| Measured retrieval searches | 132 |
+| Completed pipeline requests | 27 |
+| Benchmark reports | 11 |
+| Evaluation figures | 10 |
+| Automated regression tests | 3547 |
+
+### Text Retrieval Results
+
+| Strategy | Recall@1 | Recall@3 | Recall@5 | Recall@10 | MRR@5 |
+|---|---:|---:|---:|---:|---:|
+| Semantic | 15% | 30% | 50% | 55% | 0.2425 |
+| Hybrid RRF | 20% | 50% | 65% | 85% | 0.3600 |
+| Reranked | 30% | 70% | 75% | 85% | 0.4767 |
+
+Reranking achieved a 25 percentage-point improvement
+in Recall@5, equivalent to a 50% relative improvement
+over semantic retrieval on this development dataset.
+
+### Visual Retrieval
+
+| Strategy | Recall@1 | Recall@3 | Recall@5 |
+|---|---:|---:|---:|
+| Dense | 33.33% | 66.67% | 83.33% |
+| BM25 | 33.33% | 75.00% | 91.67% |
+| Hybrid RRF | 41.67% | 83.33% | 83.33% |
+
+Exact-reference promotion recovered the expected visual
+asset at rank one in all 36 measured searches involving
+explicitly labelled figures and tables.
+
+This does not establish equivalent performance on
+unlabelled or image-only questions.
+
+### Generation and Scientific Review
+
+| Pipeline | Assistant-reviewed correct answers |
+|---|---:|
+| Text RAG | 6/6 |
+| Multimodal RAG | 4/4 |
+| Agentic RAG | 6/6 |
+| Multi-paper comparison | 1/6 attempted |
+
+These are assistant-assisted scientific source reviews,
+not independent expert assessments.
+
+### Known Quality Limitations
+
+- Strict abstention succeeded in only 2 of 6 cases.
+- Multi-paper comparison remains a major quality bottleneck.
+- One comparison request failed during execution.
+- No completed comparison passed every strict evaluation criterion.
+- Citation identifier validity does not establish semantic entailment.
+- Agentic retry behavior was evaluated using controlled offline tests.
+- Agentic token consumption is not currently exposed.
+- Six historical benchmark reports lack dataset checksums.
+- The benchmark is small and uses only two research papers.
+- No production load testing or independent scientific review was performed.
+
+### Performance
+
+The benchmark recorded 71,149 reported tokens across
+21 requests with available token usage.
+
+Six completed agentic requests lacked token telemetry.
+Missing usage must not be interpreted as zero.
+
+### Reproducibility
+
+From the backend directory with the project environment active:
+
+    python -m app.evaluation.runner
+
+Live benchmarks require explicit permission:
+
+    python -m app.evaluation.runner --mode retrieval --allow-live
+    python -m app.evaluation.runner --mode visual --allow-live
+    python -m app.evaluation.runner --mode answer --allow-live
+
+Generate reports offline:
+
+    python -m pip install -r ../evaluation/requirements.txt
+    python ../scripts/generate_evaluation_report.py
+    python ../scripts/generate_evaluation_summary.py
+
+### Evaluation Artifacts
+
+- [Consolidated evaluation report](../evaluation/reports/evaluation_report_v1.md)
+- [Benchmark dataset](../evaluation/datasets/research_benchmark_v1.json)
+- [Raw benchmark results](../evaluation/results/)
+- [Evaluation figures](../evaluation/reports/figures/)

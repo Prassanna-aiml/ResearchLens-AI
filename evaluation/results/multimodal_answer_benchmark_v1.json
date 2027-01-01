@@ -1,0 +1,601 @@
+{
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "4866e48c3ffd62668b87f65d210c5a581c54a936a8d520aa801a70ea61a5733a",
+  "selected_cases": [
+    "VIS-001",
+    "VIS-004",
+    "VIS-008",
+    "VIS-011"
+  ],
+  "retrieval_strategy": "reranked",
+  "visual_strategy": "dense",
+  "summary": {
+    "planned_questions": 4,
+    "completed_questions": 4,
+    "failed_requests": 0,
+    "structural_passes": 4,
+    "structural_pass_rate": 1.0,
+    "mean_visual_evidence_recall_completed": 1.0,
+    "mean_visual_reference_precision_completed": 1.0,
+    "mean_latency_ms": 6146.039582963567,
+    "median_latency_ms": 5650.580582907423,
+    "reported_total_tokens": 24615,
+    "generation_performed_responses": 4,
+    "scientific_correctness_verified": true,
+    "scientifically_reviewed_answers": 4,
+    "scientifically_correct_answers": 4,
+    "scientific_correctness_accuracy": 1.0,
+    "numerical_values_reviewed": 32,
+    "numerical_values_correct": 32,
+    "numerical_accuracy": 1.0,
+    "independent_human_review": false,
+    "additional_llm_calls": 0
+  },
+  "failures": [],
+  "results": [
+    {
+      "case_id": "VIS-001",
+      "reference_answer": "Figure 1 illustrates the Transformer model architecture.",
+      "expected_claims": [
+        {
+          "claim_id": "VIS-001-C01",
+          "statement": "Figure 1 illustrates the Transformer model architecture.",
+          "evidence_ids": [
+            "VIS-001-E01"
+          ],
+          "required": true
+        }
+      ],
+      "metrics": {
+        "case_id": "VIS-001",
+        "answered": true,
+        "generation_performed": true,
+        "citation_validity": true,
+        "document_scope_valid": true,
+        "visual_citation_present": true,
+        "visual_evidence_recovered": true,
+        "visual_evidence_recall": 1.0,
+        "visual_reference_precision": 1.0,
+        "cited_visual_sources": 1,
+        "matching_visual_sources": 1,
+        "expected_visual_evidence": 1,
+        "recovered_evidence_ids": [
+          "VIS-001-E01"
+        ],
+        "passed": true
+      },
+      "wall_time_ms": 8819.337958004326,
+      "response": {
+        "question": "What architecture is illustrated in Figure 1?",
+        "answer": "Figure 1 illustrates the Transformer model architecture, which consists of stacked self-attention and point-wise, fully connected layers for both the encoder (shown on the left) and the decoder (shown on the right) [1][6].",
+        "model": "gemini-3.5-flash-lite",
+        "status": "answered",
+        "retrieval_strategy": "reranked",
+        "visual_strategy": "dense",
+        "visual_enabled": true,
+        "sources": [
+          {
+            "section": {
+              "title": "Model Architecture",
+              "number": "3",
+              "level": 1,
+              "section_type": "methodology",
+              "path": [
+                "Model Architecture"
+              ],
+              "start_page": 2,
+              "detection_method": "outline"
+            },
+            "source_id": 1,
+            "chunk_id": "cec8e9c553797d65ce15f309d3838061a9619b8d85d5fa99f62c11ad61932070",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 3,
+            "text": "Figure 1: The Transformer - model architecture.\n\nThe Transformer follows this overall architecture using stacked self-attention and point-wise, fully\nconnected layers for both the encoder and decoder, shown in the left and right halves of Figure 1,\nrespectively.",
+            "score": 0.43209293,
+            "citation": "1706.03762v7.pdf, p. 3",
+            "provenance": {
+              "dense_rank": 1,
+              "dense_score": 0.43209293,
+              "sparse_rank": 1,
+              "sparse_score": 9.505091224982284,
+              "fused_rank": 1,
+              "rrf_score": 0.03278688524590164,
+              "reranked_rank": 1,
+              "reranker_score": 6.3932905197143555
+            },
+            "modality": "text"
+          },
+          {
+            "source_id": 6,
+            "modality": "visual",
+            "asset": {
+              "asset_id": "2909c5c9a0a9e617dc51a7d67cec24a1eb571c165986546e05a4c699f14da726",
+              "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+              "filename": "1706.03762v7.pdf",
+              "page_number": 3,
+              "visual_type": "figure",
+              "label": "Figure 1",
+              "caption": "Figure 1: The Transformer - model architecture.",
+              "bbox": {
+                "x0": 196.5590057373047,
+                "y0": 72.00198364257812,
+                "x1": 415.43902587890625,
+                "y1": 394.4179992675781
+              },
+              "section": {
+                "title": "Model Architecture",
+                "number": "3",
+                "level": 1,
+                "section_type": "methodology",
+                "path": [
+                  "Model Architecture"
+                ],
+                "start_page": 2,
+                "detection_method": "outline"
+              },
+              "extraction_method": "embedded_image",
+              "relative_path": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697/2909c5c9a0a9e617dc51a7d67cec24a1eb571c165986546e05a4c699f14da726.png",
+              "mime_type": "image/png",
+              "width_pixels": 438,
+              "height_pixels": 645,
+              "size_bytes": 65216,
+              "content_sha256": "f24301268052ec3257305d8b8ab967ccd989bef69d7d37278fd8abbe0b42be53"
+            },
+            "retrieval_strategy": "dense",
+            "retrieval_rank": 1,
+            "retrieval_score": null,
+            "exact_reference": true,
+            "table_structure_status": null,
+            "citation": "1706.03762v7.pdf, p. 3, Figure 1"
+          }
+        ],
+        "cited_source_ids": [
+          1,
+          6
+        ],
+        "retrieved_text_chunks": 5,
+        "retrieved_visual_assets": 3,
+        "context_text_sources": 5,
+        "context_visual_sources": 3,
+        "used_text_sources": 1,
+        "used_visual_sources": 1,
+        "skipped_text_sources": 0,
+        "skipped_visual_sources": 0,
+        "total_image_bytes": 281508,
+        "retrieval_time_ms": 7179.07,
+        "context_time_ms": 8.68,
+        "generation_time_ms": 1623.47,
+        "total_time_ms": 8818.99,
+        "generation_performed": true,
+        "usage": {
+          "input_tokens": 5627,
+          "output_tokens": 48,
+          "total_tokens": 5675
+        }
+      },
+      "scientific_review": {
+        "status": "completed",
+        "correctness": "correct",
+        "notes": "Correct Transformer encoder-decoder architecture.",
+        "review_method": "assistant_source_passage_review"
+      }
+    },
+    {
+      "case_id": "VIS-004",
+      "reference_answer": "English-to-German and English-to-French newstest2014.",
+      "expected_claims": [
+        {
+          "claim_id": "VIS-004-C01",
+          "statement": "English-to-German and English-to-French newstest2014.",
+          "evidence_ids": [
+            "VIS-004-E01"
+          ],
+          "required": true
+        }
+      ],
+      "metrics": {
+        "case_id": "VIS-004",
+        "answered": true,
+        "generation_performed": true,
+        "citation_validity": true,
+        "document_scope_valid": true,
+        "visual_citation_present": true,
+        "visual_evidence_recovered": true,
+        "visual_evidence_recall": 1.0,
+        "visual_reference_precision": 1.0,
+        "cited_visual_sources": 1,
+        "matching_visual_sources": 1,
+        "expected_visual_evidence": 1,
+        "recovered_evidence_ids": [
+          "VIS-004-E01"
+        ],
+        "passed": true
+      },
+      "wall_time_ms": 5926.784249953926,
+      "response": {
+        "question": "Which translation benchmarks are reported in Table 2?",
+        "answer": "Based on the provided text and visual evidence, Table 2 reports translation results on the **English-to-German (EN-DE)** and **English-to-French (EN-FR)** translation tasks, specifically evaluating models on the **newstest2014** tests [3][6].",
+        "model": "gemini-3.5-flash-lite",
+        "status": "answered",
+        "retrieval_strategy": "reranked",
+        "visual_strategy": "dense",
+        "visual_enabled": true,
+        "sources": [
+          {
+            "section": {
+              "title": "Regularization",
+              "number": "5.4",
+              "level": 2,
+              "section_type": "experiments",
+              "path": [
+                "Training",
+                "Regularization"
+              ],
+              "start_page": 7,
+              "detection_method": "outline"
+            },
+            "source_id": 3,
+            "chunk_id": "d7fa00f3c167dd5aea44c40105caa88ba4e1af33fbd2ce5c20ead941abe58df9",
+            "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "filename": "1706.03762v7.pdf",
+            "page_number": 8,
+            "text": "Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the\nEnglish-to-German and English-to-French newstest2014 tests at a fraction of the training cost.\n                                                    BLEU               Training Cost (FLOPs)\n       Model\n                                              EN-DE      EN-FR          EN-DE         EN-FR\n       ByteNet [18]                            23.75\n       Deep-Att + PosUnk [39]                              39.2                     1.0 \u00b7 1020\n       GNMT + RL [38]                           24.6      39.92        2.3 \u00b7 1019   1.4 \u00b7 1020\n       ConvS2S [9]                             25.16      40.46        9.6 \u00b7 1018   1.5 \u00b7 1020\n       MoE [32]                                26.03      40.56        2.0 \u00b7 1019   1.2 \u00b7 1020\n       Deep-Att + PosUnk Ensemble [39]                     40.4                     8.0 \u00b7 1020\n       GNMT + RL Ensemble [38]                 26.30      41.16        1.8 \u00b7 1020   1.1 \u00b7",
+            "score": 0.46014425,
+            "citation": "1706.03762v7.pdf, p. 8",
+            "provenance": {
+              "dense_rank": 3,
+              "dense_score": 0.46014425,
+              "sparse_rank": null,
+              "sparse_score": null,
+              "fused_rank": 9,
+              "rrf_score": 0.015873015873015872,
+              "reranked_rank": 3,
+              "reranker_score": -3.9686644077301025
+            },
+            "modality": "text"
+          },
+          {
+            "source_id": 6,
+            "modality": "visual",
+            "asset": {
+              "asset_id": "7bd5fd65aa24622c0c623fd9b7ecf8ed0ff798e41375fb7956389dcaa228e5d9",
+              "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+              "filename": "1706.03762v7.pdf",
+              "page_number": 8,
+              "visual_type": "table",
+              "label": "Table 2",
+              "caption": "Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the English-to-German and English-to-French newstest2014 tests at a fraction of the training cost.",
+              "bbox": {
+                "x0": 136.67098999023438,
+                "y0": 98.66453552246094,
+                "x1": 475.3241882324219,
+                "y1": 240.31283569335935
+              },
+              "section": {
+                "title": "Regularization",
+                "number": "5.4",
+                "level": 2,
+                "section_type": "experiments",
+                "path": [
+                  "Training",
+                  "Regularization"
+                ],
+                "start_page": 7,
+                "detection_method": "outline"
+              },
+              "extraction_method": "table_region",
+              "relative_path": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697/7bd5fd65aa24622c0c623fd9b7ecf8ed0ff798e41375fb7956389dcaa228e5d9.png",
+              "mime_type": "image/png",
+              "width_pixels": 678,
+              "height_pixels": 284,
+              "size_bytes": 52993,
+              "content_sha256": "0268f7ef5baf1f0e2308ad5e4d1fd862452c6a137501bc109dd3c95b886c1ad1"
+            },
+            "retrieval_strategy": "dense",
+            "retrieval_rank": 1,
+            "retrieval_score": null,
+            "exact_reference": true,
+            "table_structure_status": "requires_visual_verification",
+            "citation": "1706.03762v7.pdf, p. 8, Table 2"
+          }
+        ],
+        "cited_source_ids": [
+          3,
+          6
+        ],
+        "retrieved_text_chunks": 5,
+        "retrieved_visual_assets": 3,
+        "context_text_sources": 5,
+        "context_visual_sources": 3,
+        "used_text_sources": 1,
+        "used_visual_sources": 1,
+        "skipped_text_sources": 0,
+        "skipped_visual_sources": 0,
+        "total_image_bytes": 182703,
+        "retrieval_time_ms": 1324.96,
+        "context_time_ms": 12.92,
+        "generation_time_ms": 4581.94,
+        "total_time_ms": 5926.65,
+        "generation_performed": true,
+        "usage": {
+          "input_tokens": 6307,
+          "output_tokens": 62,
+          "total_tokens": 6369
+        }
+      },
+      "scientific_review": {
+        "status": "completed",
+        "correctness": "correct",
+        "notes": "Correct EN-DE and EN-FR newstest2014 benchmarks.",
+        "review_method": "assistant_source_passage_review"
+      }
+    },
+    {
+      "case_id": "VIS-008",
+      "reference_answer": "The data flow for FlashTPA decoding.",
+      "expected_claims": [
+        {
+          "claim_id": "VIS-008-C01",
+          "statement": "The data flow for FlashTPA decoding.",
+          "evidence_ids": [
+            "VIS-008-E01"
+          ],
+          "required": true
+        }
+      ],
+      "metrics": {
+        "case_id": "VIS-008",
+        "answered": true,
+        "generation_performed": true,
+        "citation_validity": true,
+        "document_scope_valid": true,
+        "visual_citation_present": true,
+        "visual_evidence_recovered": true,
+        "visual_evidence_recall": 1.0,
+        "visual_reference_precision": 1.0,
+        "cited_visual_sources": 1,
+        "matching_visual_sources": 1,
+        "expected_visual_evidence": 1,
+        "recovered_evidence_ids": [
+          "VIS-008-E01"
+        ],
+        "passed": true
+      },
+      "wall_time_ms": 4463.6592080350965,
+      "response": {
+        "question": "What computation does Figure 2 illustrate?",
+        "answer": "Figure 2 illustrates attention computations performed using a sequence of Einstein summations (\"einsum\") that operate directly on factorized components for FlashTPA Decoding [1][6]. This data flow avoids materializing the full query, key, and value tensors [1][6].",
+        "model": "gemini-3.5-flash-lite",
+        "status": "answered",
+        "retrieval_strategy": "reranked",
+        "visual_strategy": "dense",
+        "visual_enabled": true,
+        "sources": [
+          {
+            "section": {
+              "title": "FlashTPA Decoding Algorithm",
+              "number": "5",
+              "level": 1,
+              "section_type": "unknown",
+              "path": [
+                "FlashTPA Decoding Algorithm"
+              ],
+              "start_page": 7,
+              "detection_method": "outline"
+            },
+            "source_id": 1,
+            "chunk_id": "e3f6360f63f271ba2d48ac84843545adbc8e1430cb7e1d00b1d80427d56ee06c",
+            "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+            "filename": "2501.06425v7.pdf",
+            "page_number": 8,
+            "text": "representation of queries, keys, and values. The core idea, illustrated in Figure 2, is to perform\nattention computations using a sequence of Einstein summations (\u201ceinsum\u201d) that operate directly on\nthese factorized components. This avoids materializing the full query, key, and value tensors, which\nis particularly beneficial as the Key-Value (KV) cache grows with sequence length. The detailed\ndefinitions of the input factorized components and the step-by-step pseudo-code for FlashTPA\nDecoding are provided in Algorithm 2. An optimized Triton kernel implementation is outlined in\nAlgorithm 3 (see Appendix B.1).\n\n                                             A\n                                          (H, R   )\n         B                                                     P               S\n      (R   , D)                              S                               (M, H)                              L                                     \u03b1                            O\n                              P                                                                   \u2299                              Softmax                               \u2299                                              O\n                                          (M, R    )                                                          (H, M)                               (H, M)                          (H, M)             P\n                                                                                                                                                                                                                    (H, E)\n        b                                                                     a                                       a                                       b\n       (M, D)                                                                (M, H)                                  (H, M)                                 (M, E)\n\nFigure 2: Data flow diagram for Flash",
+            "score": 3.4319497962608603,
+            "citation": "2501.06425v7.pdf, p. 8",
+            "provenance": {
+              "dense_rank": null,
+              "dense_score": null,
+              "sparse_rank": 15,
+              "sparse_score": 3.4319497962608603,
+              "fused_rank": 16,
+              "rrf_score": 0.013333333333333334,
+              "reranked_rank": 1,
+              "reranker_score": 4.490285396575928
+            },
+            "modality": "text"
+          },
+          {
+            "source_id": 6,
+            "modality": "visual",
+            "asset": {
+              "asset_id": "b7df0914db3dccd4f0f4b2bda3cefaa16f9d9a93bdc99b85f3c5a18eb715a7a1",
+              "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+              "filename": "2501.06425v7.pdf",
+              "page_number": 8,
+              "visual_type": "figure",
+              "label": "Figure 2",
+              "caption": "Figure 2: Data flow diagram for FlashTPA Decoding. Rectangles represent tensors (blue for inputs,",
+              "bbox": {
+                "x0": 117.992919921875,
+                "y0": 161.62509155273438,
+                "x1": 494.0144958496094,
+                "y1": 211.8383331298828
+              },
+              "section": {
+                "title": "FlashTPA Decoding Algorithm",
+                "number": "5",
+                "level": 1,
+                "section_type": "unknown",
+                "path": [
+                  "FlashTPA Decoding Algorithm"
+                ],
+                "start_page": 7,
+                "detection_method": "outline"
+              },
+              "extraction_method": "vector_region",
+              "relative_path": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2/b7df0914db3dccd4f0f4b2bda3cefaa16f9d9a93bdc99b85f3c5a18eb715a7a1.png",
+              "mime_type": "image/png",
+              "width_pixels": 754,
+              "height_pixels": 101,
+              "size_bytes": 17223,
+              "content_sha256": "558231e8ad9ae5d73c82690481901c5f81897ba1c5573ff632f67bb40a41a5c3"
+            },
+            "retrieval_strategy": "dense",
+            "retrieval_rank": 1,
+            "retrieval_score": null,
+            "exact_reference": true,
+            "table_structure_status": null,
+            "citation": "2501.06425v7.pdf, p. 8, Figure 2"
+          }
+        ],
+        "cited_source_ids": [
+          1,
+          6
+        ],
+        "retrieved_text_chunks": 5,
+        "retrieved_visual_assets": 3,
+        "context_text_sources": 5,
+        "context_visual_sources": 3,
+        "used_text_sources": 1,
+        "used_visual_sources": 1,
+        "skipped_text_sources": 0,
+        "skipped_visual_sources": 0,
+        "total_image_bytes": 190962,
+        "retrieval_time_ms": 1366.03,
+        "context_time_ms": 12.72,
+        "generation_time_ms": 3078.63,
+        "total_time_ms": 4463.53,
+        "generation_performed": true,
+        "usage": {
+          "input_tokens": 5888,
+          "output_tokens": 56,
+          "total_tokens": 5944
+        }
+      },
+      "scientific_review": {
+        "status": "completed",
+        "correctness": "correct",
+        "notes": "Correct factorized FlashTPA decoding data flow.",
+        "review_method": "assistant_source_passage_review"
+      }
+    },
+    {
+      "case_id": "VIS-011",
+      "reference_answer": "Architecture hyperparameters for different models.",
+      "expected_claims": [
+        {
+          "claim_id": "VIS-011-C01",
+          "statement": "Architecture hyperparameters for different models.",
+          "evidence_ids": [
+            "VIS-011-E01"
+          ],
+          "required": true
+        }
+      ],
+      "metrics": {
+        "case_id": "VIS-011",
+        "answered": true,
+        "generation_performed": true,
+        "citation_validity": true,
+        "document_scope_valid": true,
+        "visual_citation_present": true,
+        "visual_evidence_recovered": true,
+        "visual_evidence_recall": 1.0,
+        "visual_reference_precision": 1.0,
+        "cited_visual_sources": 1,
+        "matching_visual_sources": 1,
+        "expected_visual_evidence": 1,
+        "recovered_evidence_ids": [
+          "VIS-011-E01"
+        ],
+        "passed": true
+      },
+      "wall_time_ms": 5374.376915860921,
+      "response": {
+        "question": "What information is presented in Table 10?",
+        "answer": "Based on Table 10, the table presents the architecture hyper-parameters for different models across four model sizes (Small, Medium, Large, and XL) [6]. Specifically, it details:\n\n- The values for $h$ across different attention mechanisms:\n  - $h$ (MHA): 12 (Small), 16 (Medium), 20 (Large), 25 (XL) [6]\n  - $h$ (MQA): 23 (Small), 31 (Medium), 39 (Large), 49 (XL) [6]\n  - $h$ (GQA): 22 (Small), 30 (Medium), 38 (Large), 48 (XL) [6]\n  - $h$ (MLA): 12 (Small), 23 (Medium), 34 (Large), 49 (XL) [6]\n  - $h$ (TPA-KVONLY): 22 (Small), 29 (Medium), 37 (Large), 47 (XL) [6]\n  - $h$ (TPA): 34 (Small), 47 (Medium), 61 (Large), 78 (XL) [6]\n\n- The MLA compression dimensions:\n  - $d_c$ (MLA): 256 for Small, and 512 for Medium, Large, and XL [6]\n  - $d'_c$ (MLA): 512 for Small, and 1024 for Medium, Large, and XL [6]",
+        "model": "gemini-3.5-flash-lite",
+        "status": "answered",
+        "retrieval_strategy": "reranked",
+        "visual_strategy": "dense",
+        "visual_enabled": true,
+        "sources": [
+          {
+            "source_id": 6,
+            "modality": "visual",
+            "asset": {
+              "asset_id": "22b79efbd984a23ac6cc1e25baef1280136ba71ca43cf526a838da97d9604c62",
+              "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+              "filename": "2501.06425v7.pdf",
+              "page_number": 37,
+              "visual_type": "table",
+              "label": "Table 10",
+              "caption": "Table 10: The architecture hyper-parameters for different models.",
+              "bbox": {
+                "x0": 191.56300354003903,
+                "y0": 98.48668670654295,
+                "x1": 417.97216796875,
+                "y1": 196.45277404785156
+              },
+              "section": {
+                "title": "Appendix",
+                "number": null,
+                "level": 1,
+                "section_type": "appendix",
+                "path": [
+                  "Appendix"
+                ],
+                "start_page": 16,
+                "detection_method": "known_heading"
+              },
+              "extraction_method": "table_region",
+              "relative_path": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2/22b79efbd984a23ac6cc1e25baef1280136ba71ca43cf526a838da97d9604c62.png",
+              "mime_type": "image/png",
+              "width_pixels": 453,
+              "height_pixels": 197,
+              "size_bytes": 19535,
+              "content_sha256": "e70a615db55e8b31ee225de8074f80a7bc7a695115a6e97b5baecfa3d7a2453a"
+            },
+            "retrieval_strategy": "dense",
+            "retrieval_rank": 1,
+            "retrieval_score": null,
+            "exact_reference": true,
+            "table_structure_status": "requires_visual_verification",
+            "citation": "2501.06425v7.pdf, p. 37, Table 10"
+          }
+        ],
+        "cited_source_ids": [
+          6
+        ],
+        "retrieved_text_chunks": 5,
+        "retrieved_visual_assets": 3,
+        "context_text_sources": 5,
+        "context_visual_sources": 3,
+        "used_text_sources": 0,
+        "used_visual_sources": 1,
+        "skipped_text_sources": 0,
+        "skipped_visual_sources": 0,
+        "total_image_bytes": 94952,
+        "retrieval_time_ms": 1330.71,
+        "context_time_ms": 8.4,
+        "generation_time_ms": 4027.15,
+        "total_time_ms": 5374.21,
+        "generation_performed": true,
+        "usage": {
+          "input_tokens": 6276,
+          "output_tokens": 351,
+          "total_tokens": 6627
+        }
+      },
+      "scientific_review": {
+        "status": "completed",
+        "correctness": "correct",
+        "notes": "Correct architecture hyperparameters. All 32 numerical values match original PDF Table 10.",
+        "review_method": "assistant_source_passage_review",
+        "numerical_values_reviewed": 32,
+        "numerical_values_correct": 32,
+        "numerical_accuracy": 1.0
+      }
+    }
+  ]
+}

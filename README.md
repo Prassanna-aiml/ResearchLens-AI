@@ -245,3 +245,30 @@ Independent paper retrieval, balanced evidence allocation,
 structured comparison generation and citation ownership validation.
 
 See [Multi-Paper Comparison](docs/multi-paper-comparison.md).
+
+## Evaluation and Benchmarking
+
+ResearchLens AI includes a reproducible evaluation framework
+covering text retrieval, multimodal retrieval, answer correctness,
+citation integrity, agentic routing, multi-paper comparison,
+abstention, latency and token consumption.
+
+| Development benchmark | Result |
+|---|---:|
+| Automated regression tests | 3547 passed |
+| Benchmark questions | 50 |
+| Measured retrieval searches | 132 |
+| Semantic Recall@5 | 50% |
+| Hybrid RRF Recall@5 | 65% |
+| Reranked Recall@5 | 75% |
+| Explicit visual reference Recall@1 | 100% |
+| Evaluation reports | 11 |
+| Evaluation visualizations | 10 |
+
+These results describe a limited two-paper development benchmark.
+Multi-paper comparison and strict abstention remain areas
+requiring improvement.
+
+- [Full evaluation report](evaluation/reports/evaluation_report_v1.md)
+- [Evaluation methodology](docs/evaluation.md)
+- [Benchmark dataset](evaluation/datasets/research_benchmark_v1.json)

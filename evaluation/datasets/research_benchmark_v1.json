@@ -1,0 +1,2049 @@
+{
+  "schema_version": 1,
+  "dataset_name": "ResearchLens AI Research Benchmark",
+  "dataset_version": "1.0.0",
+  "description": "Development benchmark grounded in two versioned research papers.",
+  "papers": [
+    {
+      "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "arxiv_id": "1706.03762v7",
+      "title": "Attention Is All You Need",
+      "filename": "1706.03762v7.pdf",
+      "page_count": 15
+    },
+    {
+      "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+      "arxiv_id": "2501.06425v7",
+      "title": "Tensor Product Attention Is All You Need",
+      "filename": "2501.06425v7.pdf",
+      "page_count": 46
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "TXT-001",
+      "task": "text",
+      "difficulty": "easy",
+      "question": "What is the fundamental architecture proposed in the paper?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "The Transformer is based solely on attention mechanisms.",
+      "evidence": [
+        {
+          "evidence_id": "TXT-001-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 1,
+          "modality": "text",
+          "section": null,
+          "reference_text": "based solely on attention mechanisms",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "TXT-001-C01",
+          "statement": "The Transformer is based solely on attention mechanisms.",
+          "evidence_ids": [
+            "TXT-001-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "text_retrieval",
+        "architecture"
+      ]
+    },
+    {
+      "case_id": "TXT-002",
+      "task": "text",
+      "difficulty": "easy",
+      "question": "How many layers are used in the original Transformer encoder?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "The encoder consists of six identical layers.",
+      "evidence": [
+        {
+          "evidence_id": "TXT-002-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 3,
+          "modality": "text",
+          "section": null,
+          "reference_text": "a stack of N = 6 identical layers",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "TXT-002-C01",
+          "statement": "The encoder consists of six identical layers.",
+          "evidence_ids": [
+            "TXT-002-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "text_retrieval",
+        "architecture"
+      ]
+    },
+    {
+      "case_id": "TXT-003",
+      "task": "text",
+      "difficulty": "easy",
+      "question": "What is the dimensionality of the Transformer base model?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "The model dimension is 512.",
+      "evidence": [
+        {
+          "evidence_id": "TXT-003-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 3,
+          "modality": "text",
+          "section": null,
+          "reference_text": "produce outputs of dimension dmodel = 512",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "TXT-003-C01",
+          "statement": "The model dimension is 512.",
+          "evidence_ids": [
+            "TXT-003-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "text_retrieval",
+        "architecture"
+      ]
+    },
+    {
+      "case_id": "TXT-004",
+      "task": "text",
+      "difficulty": "easy",
+      "question": "How many attention heads are used in the base Transformer?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "The base Transformer uses eight parallel attention heads.",
+      "evidence": [
+        {
+          "evidence_id": "TXT-004-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 5,
+          "modality": "text",
+          "section": null,
+          "reference_text": "h = 8 parallel attention layers",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "TXT-004-C01",
+          "statement": "The base Transformer uses eight parallel attention heads.",
+          "evidence_ids": [
+            "TXT-004-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "text_retrieval",
+        "attention"
+      ]
+    },
+    {
+      "case_id": "TXT-005",
+      "task": "text",
+      "difficulty": "medium",
+      "question": "Which activation function is used in the position-wise feed-forward network?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "The feed-forward network uses ReLU activation.",
+      "evidence": [
+        {
+          "evidence_id": "TXT-005-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 5,
+          "modality": "text",
+          "section": null,
+          "reference_text": "with a ReLU activation in between",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "TXT-005-C01",
+          "statement": "The feed-forward network uses ReLU activation.",
+          "evidence_ids": [
+            "TXT-005-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "text_retrieval",
+        "feed_forward"
+      ]
+    },
+    {
+      "case_id": "TXT-006",
+      "task": "text",
+      "difficulty": "medium",
+      "question": "What functions are used to construct positional encodings?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "Sine and cosine functions of different frequencies are used.",
+      "evidence": [
+        {
+          "evidence_id": "TXT-006-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 6,
+          "modality": "text",
+          "section": null,
+          "reference_text": "sine and cosine functions of different frequencies",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "TXT-006-C01",
+          "statement": "Sine and cosine functions of different frequencies are used.",
+          "evidence_ids": [
+            "TXT-006-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "text_retrieval",
+        "positional_encoding"
+      ]
+    },
+    {
+      "case_id": "TXT-007",
+      "task": "text",
+      "difficulty": "easy",
+      "question": "Which optimizer was used to train the Transformer?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "The Adam optimizer was used.",
+      "evidence": [
+        {
+          "evidence_id": "TXT-007-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 7,
+          "modality": "text",
+          "section": null,
+          "reference_text": "We used the Adam optimizer",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "TXT-007-C01",
+          "statement": "The Adam optimizer was used.",
+          "evidence_ids": [
+            "TXT-007-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "text_retrieval",
+        "training"
+      ]
+    },
+    {
+      "case_id": "TXT-008",
+      "task": "text",
+      "difficulty": "medium",
+      "question": "What is the purpose of masking in decoder self-attention?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "Masking prevents positions from attending to subsequent positions.",
+      "evidence": [
+        {
+          "evidence_id": "TXT-008-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 3,
+          "modality": "text",
+          "section": null,
+          "reference_text": "prevent positions from attending to subsequent positions",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "TXT-008-C01",
+          "statement": "Masking prevents positions from attending to subsequent positions.",
+          "evidence_ids": [
+            "TXT-008-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "text_retrieval",
+        "attention_mask"
+      ]
+    },
+    {
+      "case_id": "TXT-009",
+      "task": "text",
+      "difficulty": "medium",
+      "question": "What BLEU score did the Transformer achieve on English-to-German translation?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "The reported BLEU score is 28.4.",
+      "evidence": [
+        {
+          "evidence_id": "TXT-009-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 1,
+          "modality": "text",
+          "section": null,
+          "reference_text": "28.4 BLEU",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "TXT-009-C01",
+          "statement": "The reported BLEU score is 28.4.",
+          "evidence_ids": [
+            "TXT-009-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "text_retrieval",
+        "experimental_results"
+      ]
+    },
+    {
+      "case_id": "TXT-010",
+      "task": "text",
+      "difficulty": "medium",
+      "question": "What BLEU score did the Transformer achieve on English-to-French translation?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "The reported BLEU score is 41.8.",
+      "evidence": [
+        {
+          "evidence_id": "TXT-010-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 1,
+          "modality": "text",
+          "section": null,
+          "reference_text": "bleu score of 41.8",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "TXT-010-C01",
+          "statement": "The reported BLEU score is 41.8.",
+          "evidence_ids": [
+            "TXT-010-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "text_retrieval",
+        "experimental_results"
+      ]
+    },
+    {
+      "case_id": "TXT-011",
+      "task": "text",
+      "difficulty": "easy",
+      "question": "What attention mechanism is proposed in the paper?",
+      "document_ids": [
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "Tensor Product Attention, abbreviated TPA.",
+      "evidence": [
+        {
+          "evidence_id": "TXT-011-E01",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 1,
+          "modality": "text",
+          "section": null,
+          "reference_text": "we propose tensor product attention (tpa)",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "TXT-011-C01",
+          "statement": "Tensor Product Attention, abbreviated TPA.",
+          "evidence_ids": [
+            "TXT-011-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "text_retrieval",
+        "architecture"
+      ]
+    },
+    {
+      "case_id": "TXT-012",
+      "task": "text",
+      "difficulty": "easy",
+      "question": "What transformer architecture is introduced using TPA?",
+      "document_ids": [
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "The Tensor Product Attention Transformer, called T6.",
+      "evidence": [
+        {
+          "evidence_id": "TXT-012-E01",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 1,
+          "modality": "text",
+          "section": null,
+          "reference_text": "we introduce the tensor product attention transformer (t6)",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "TXT-012-C01",
+          "statement": "The Tensor Product Attention Transformer, called T6.",
+          "evidence_ids": [
+            "TXT-012-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "text_retrieval",
+        "architecture"
+      ]
+    },
+    {
+      "case_id": "TXT-013",
+      "task": "text",
+      "difficulty": "medium",
+      "question": "Which tensors are represented using tensor product factors?",
+      "document_ids": [
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "The query, key and value tensors.",
+      "evidence": [
+        {
+          "evidence_id": "TXT-013-E01",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 2,
+          "modality": "text",
+          "section": null,
+          "reference_text": "the query, key, and value tensors for each attention head",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "TXT-013-C01",
+          "statement": "The query, key and value tensors.",
+          "evidence_ids": [
+            "TXT-013-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "text_retrieval",
+        "factorization"
+      ]
+    },
+    {
+      "case_id": "TXT-014",
+      "task": "text",
+      "difficulty": "medium",
+      "question": "Which positional embedding technique is compatible with TPA?",
+      "document_ids": [
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "Rotary Position Embedding, or RoPE.",
+      "evidence": [
+        {
+          "evidence_id": "TXT-014-E01",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 2,
+          "modality": "text",
+          "section": null,
+          "reference_text": "rotary position embedding (rope) is applied to the bq(xt) and bk(xt) factors",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "TXT-014-C01",
+          "statement": "Rotary Position Embedding, or RoPE.",
+          "evidence_ids": [
+            "TXT-014-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "text_retrieval",
+        "positional_encoding"
+      ]
+    },
+    {
+      "case_id": "TXT-015",
+      "task": "text",
+      "difficulty": "easy",
+      "question": "What decoding implementation is introduced for TPA?",
+      "document_ids": [
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "FlashTPA Decoding.",
+      "evidence": [
+        {
+          "evidence_id": "TXT-015-E01",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 7,
+          "modality": "text",
+          "section": null,
+          "reference_text": "we introduce flashtpa decoding. this algorithm is optimized",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "TXT-015-C01",
+          "statement": "FlashTPA Decoding.",
+          "evidence_ids": [
+            "TXT-015-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "text_retrieval",
+        "decoding"
+      ]
+    },
+    {
+      "case_id": "TXT-016",
+      "task": "text",
+      "difficulty": "easy",
+      "question": "Which dataset is used for the reported language model training experiments?",
+      "document_ids": [
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "The FineWeb-Edu 100B dataset.",
+      "evidence": [
+        {
+          "evidence_id": "TXT-016-E01",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 8,
+          "modality": "text",
+          "section": null,
+          "reference_text": "we pretrain our models using the fineweb-edu 100b dataset",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "TXT-016-C01",
+          "statement": "The FineWeb-Edu 100B dataset.",
+          "evidence_ids": [
+            "TXT-016-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "text_retrieval",
+        "training"
+      ]
+    },
+    {
+      "case_id": "TXT-017",
+      "task": "text",
+      "difficulty": "easy",
+      "question": "What is the parameter count of the medium-sized experimental model?",
+      "document_ids": [
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "Approximately 353 million parameters.",
+      "evidence": [
+        {
+          "evidence_id": "TXT-017-E01",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 9,
+          "modality": "text",
+          "section": null,
+          "reference_text": "for the medium-size (353m) models",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "TXT-017-C01",
+          "statement": "Approximately 353 million parameters.",
+          "evidence_ids": [
+            "TXT-017-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "text_retrieval",
+        "experimental_setup"
+      ]
+    },
+    {
+      "case_id": "TXT-018",
+      "task": "text",
+      "difficulty": "easy",
+      "question": "What is the parameter count of the XL experimental model?",
+      "document_ids": [
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "Approximately 1.5 billion parameters.",
+      "evidence": [
+        {
+          "evidence_id": "TXT-018-E01",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 9,
+          "modality": "text",
+          "section": null,
+          "reference_text": "xl-size (1.5b) models",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "TXT-018-C01",
+          "statement": "Approximately 1.5 billion parameters.",
+          "evidence_ids": [
+            "TXT-018-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "text_retrieval",
+        "experimental_setup"
+      ]
+    },
+    {
+      "case_id": "TXT-019",
+      "task": "text",
+      "difficulty": "medium",
+      "question": "What do RQ, RK and RV denote in the attention comparison?",
+      "document_ids": [
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "The ranks for queries, keys and values, respectively.",
+      "evidence": [
+        {
+          "evidence_id": "TXT-019-E01",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 6,
+          "modality": "text",
+          "section": null,
+          "reference_text": "denote the ranks for queries, keys, and values",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "TXT-019-C01",
+          "statement": "The ranks for queries, keys and values, respectively.",
+          "evidence_ids": [
+            "TXT-019-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "text_retrieval",
+        "factorization"
+      ]
+    },
+    {
+      "case_id": "TXT-020",
+      "task": "text",
+      "difficulty": "medium",
+      "question": "What are the two factors to which RoPE is applied in Figure 1?",
+      "document_ids": [
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "The BQ and BK factors.",
+      "evidence": [
+        {
+          "evidence_id": "TXT-020-E01",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 2,
+          "modality": "text",
+          "section": null,
+          "reference_text": "rotary position embedding (rope) is applied to the bq(xt) and bk(xt) factors",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "TXT-020-C01",
+          "statement": "The BQ and BK factors.",
+          "evidence_ids": [
+            "TXT-020-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "text_retrieval",
+        "positional_encoding"
+      ]
+    },
+    {
+      "case_id": "VIS-001",
+      "task": "multimodal",
+      "difficulty": "easy",
+      "question": "What architecture is illustrated in Figure 1?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "Figure 1 illustrates the Transformer model architecture.",
+      "evidence": [
+        {
+          "evidence_id": "VIS-001-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 3,
+          "modality": "figure",
+          "section": null,
+          "reference_text": "The Transformer - model architecture.",
+          "visual_label": "Figure 1",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "VIS-001-C01",
+          "statement": "Figure 1 illustrates the Transformer model architecture.",
+          "evidence_ids": [
+            "VIS-001-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "visual_retrieval",
+        "explicit_reference",
+        "caption_grounded"
+      ]
+    },
+    {
+      "case_id": "VIS-002",
+      "task": "multimodal",
+      "difficulty": "medium",
+      "question": "How does Figure 2 describe multi-head attention?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "Multi-head attention consists of several attention layers operating in parallel.",
+      "evidence": [
+        {
+          "evidence_id": "VIS-002-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 4,
+          "modality": "figure",
+          "section": null,
+          "reference_text": "Multi-Head Attention consists of several attention layers running in parallel.",
+          "visual_label": "Figure 2",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "VIS-002-C01",
+          "statement": "Multi-head attention consists of several attention layers operating in parallel.",
+          "evidence_ids": [
+            "VIS-002-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "visual_retrieval",
+        "explicit_reference",
+        "caption_grounded"
+      ]
+    },
+    {
+      "case_id": "VIS-003",
+      "task": "multimodal",
+      "difficulty": "medium",
+      "question": "Which three computational properties are compared in Table 1?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "Maximum path length, per-layer complexity and minimum sequential operations.",
+      "evidence": [
+        {
+          "evidence_id": "VIS-003-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 6,
+          "modality": "table",
+          "section": null,
+          "reference_text": "Maximum path lengths, per-layer complexity and minimum number of sequential operations",
+          "visual_label": "Table 1",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "VIS-003-C01",
+          "statement": "Maximum path length, per-layer complexity and minimum sequential operations.",
+          "evidence_ids": [
+            "VIS-003-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "visual_retrieval",
+        "explicit_reference",
+        "caption_grounded"
+      ]
+    },
+    {
+      "case_id": "VIS-004",
+      "task": "multimodal",
+      "difficulty": "easy",
+      "question": "Which translation benchmarks are reported in Table 2?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "English-to-German and English-to-French newstest2014.",
+      "evidence": [
+        {
+          "evidence_id": "VIS-004-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 8,
+          "modality": "table",
+          "section": null,
+          "reference_text": "English-to-German and English-to-French newstest2014 tests",
+          "visual_label": "Table 2",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "VIS-004-C01",
+          "statement": "English-to-German and English-to-French newstest2014.",
+          "evidence_ids": [
+            "VIS-004-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "visual_retrieval",
+        "explicit_reference",
+        "caption_grounded"
+      ]
+    },
+    {
+      "case_id": "VIS-005",
+      "task": "multimodal",
+      "difficulty": "medium",
+      "question": "What attention behavior is illustrated in Figure 3?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "Long-distance dependencies in encoder self-attention in layer five of six.",
+      "evidence": [
+        {
+          "evidence_id": "VIS-005-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 13,
+          "modality": "figure",
+          "section": null,
+          "reference_text": "following long-distance dependencies in the encoder self-attention in layer 5 of 6",
+          "visual_label": "Figure 3",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "VIS-005-C01",
+          "statement": "Long-distance dependencies in encoder self-attention in layer five of six.",
+          "evidence_ids": [
+            "VIS-005-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "visual_retrieval",
+        "explicit_reference",
+        "caption_grounded"
+      ]
+    },
+    {
+      "case_id": "VIS-006",
+      "task": "multimodal",
+      "difficulty": "medium",
+      "question": "What linguistic behavior do the attention heads in Figure 4 appear to exhibit?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "The attention heads appear to participate in anaphora resolution.",
+      "evidence": [
+        {
+          "evidence_id": "VIS-006-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 14,
+          "modality": "figure",
+          "section": null,
+          "reference_text": "apparently involved in anaphora resolution",
+          "visual_label": "Figure 4",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "VIS-006-C01",
+          "statement": "The attention heads appear to participate in anaphora resolution.",
+          "evidence_ids": [
+            "VIS-006-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "visual_retrieval",
+        "explicit_reference",
+        "caption_grounded"
+      ]
+    },
+    {
+      "case_id": "VIS-007",
+      "task": "multimodal",
+      "difficulty": "easy",
+      "question": "What positional embedding technique is illustrated in Figure 1?",
+      "document_ids": [
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "Rotary Position Embedding, or RoPE.",
+      "evidence": [
+        {
+          "evidence_id": "VIS-007-E01",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 2,
+          "modality": "figure",
+          "section": null,
+          "reference_text": "Rotary Position Embedding (RoPE) is applied",
+          "visual_label": "Figure 1",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "VIS-007-C01",
+          "statement": "Rotary Position Embedding, or RoPE.",
+          "evidence_ids": [
+            "VIS-007-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "visual_retrieval",
+        "explicit_reference",
+        "caption_grounded"
+      ]
+    },
+    {
+      "case_id": "VIS-008",
+      "task": "multimodal",
+      "difficulty": "easy",
+      "question": "What computation does Figure 2 illustrate?",
+      "document_ids": [
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "The data flow for FlashTPA decoding.",
+      "evidence": [
+        {
+          "evidence_id": "VIS-008-E01",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 8,
+          "modality": "figure",
+          "section": null,
+          "reference_text": "Data flow diagram for FlashTPA Decoding.",
+          "visual_label": "Figure 2",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "VIS-008-C01",
+          "statement": "The data flow for FlashTPA decoding.",
+          "evidence_ids": [
+            "VIS-008-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "visual_retrieval",
+        "explicit_reference",
+        "caption_grounded"
+      ]
+    },
+    {
+      "case_id": "VIS-009",
+      "task": "multimodal",
+      "difficulty": "medium",
+      "question": "Which model sizes are included in the training loss comparison in Figure 3?",
+      "document_ids": [
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "Medium 353M, large 773M and XL 1.5B models.",
+      "evidence": [
+        {
+          "evidence_id": "VIS-009-E01",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 9,
+          "modality": "figure",
+          "section": null,
+          "reference_text": "The training loss of medium-size (353M), large-size (773M) as well as XL-size (1.5B) models",
+          "visual_label": "Figure 3",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "VIS-009-C01",
+          "statement": "Medium 353M, large 773M and XL 1.5B models.",
+          "evidence_ids": [
+            "VIS-009-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "visual_retrieval",
+        "explicit_reference",
+        "caption_grounded"
+      ]
+    },
+    {
+      "case_id": "VIS-010",
+      "task": "multimodal",
+      "difficulty": "medium",
+      "question": "What distinguishes the subfigures in the decoding time comparison in Figure 5?",
+      "document_ids": [
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "Each subfigure represents a different batch size.",
+      "evidence": [
+        {
+          "evidence_id": "VIS-010-E01",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 10,
+          "modality": "figure",
+          "section": null,
+          "reference_text": "Each subfigure corresponds to a different batch size.",
+          "visual_label": "Figure 5",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "VIS-010-C01",
+          "statement": "Each subfigure represents a different batch size.",
+          "evidence_ids": [
+            "VIS-010-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "visual_retrieval",
+        "explicit_reference",
+        "caption_grounded"
+      ]
+    },
+    {
+      "case_id": "VIS-011",
+      "task": "multimodal",
+      "difficulty": "easy",
+      "question": "What information is presented in Table 10?",
+      "document_ids": [
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "Architecture hyperparameters for different models.",
+      "evidence": [
+        {
+          "evidence_id": "VIS-011-E01",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 37,
+          "modality": "table",
+          "section": null,
+          "reference_text": "The architecture hyper-parameters for different models.",
+          "visual_label": "Table 10",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "VIS-011-C01",
+          "statement": "Architecture hyperparameters for different models.",
+          "evidence_ids": [
+            "VIS-011-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "visual_retrieval",
+        "explicit_reference",
+        "caption_grounded"
+      ]
+    },
+    {
+      "case_id": "VIS-012",
+      "task": "multimodal",
+      "difficulty": "medium",
+      "question": "Which three evaluation curves are presented in Figure 10?",
+      "document_ids": [
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "Training loss, validation loss and validation perplexity.",
+      "evidence": [
+        {
+          "evidence_id": "VIS-012-E01",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 37,
+          "modality": "figure",
+          "section": null,
+          "reference_text": "The training loss, validation loss and validation perplexity curves",
+          "visual_label": "Figure 10",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "VIS-012-C01",
+          "statement": "Training loss, validation loss and validation perplexity.",
+          "evidence_ids": [
+            "VIS-012-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "visual_retrieval",
+        "explicit_reference",
+        "caption_grounded"
+      ]
+    },
+    {
+      "case_id": "AGT-001",
+      "task": "agentic",
+      "difficulty": "medium",
+      "question": "Explain how positional encodings are constructed.",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "Positional encodings use sine and cosine functions of different frequencies.",
+      "evidence": [
+        {
+          "evidence_id": "AGT-001-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 6,
+          "modality": "text",
+          "section": null,
+          "reference_text": "sine and cosine functions of different frequencies",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "AGT-001-C01",
+          "statement": "Positional encodings use sine and cosine functions of different frequencies.",
+          "evidence_ids": [
+            "AGT-001-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": "text_rag",
+      "comparison_dimensions": [],
+      "tags": [
+        "agentic_routing",
+        "text_rag"
+      ]
+    },
+    {
+      "case_id": "AGT-002",
+      "task": "agentic",
+      "difficulty": "medium",
+      "question": "Which optimizer was used during model training?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "The Adam optimizer was used.",
+      "evidence": [
+        {
+          "evidence_id": "AGT-002-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 7,
+          "modality": "text",
+          "section": null,
+          "reference_text": "we used the adam optimizer",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "AGT-002-C01",
+          "statement": "The Adam optimizer was used.",
+          "evidence_ids": [
+            "AGT-002-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": "text_rag",
+      "comparison_dimensions": [],
+      "tags": [
+        "agentic_routing",
+        "text_rag"
+      ]
+    },
+    {
+      "case_id": "AGT-003",
+      "task": "agentic",
+      "difficulty": "medium",
+      "question": "Which dataset was used to pretrain the language models?",
+      "document_ids": [
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "The FineWeb-Edu 100B dataset.",
+      "evidence": [
+        {
+          "evidence_id": "AGT-003-E01",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 8,
+          "modality": "text",
+          "section": null,
+          "reference_text": "we pretrain our models using the fineweb-edu 100b dataset",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "AGT-003-C01",
+          "statement": "The FineWeb-Edu 100B dataset.",
+          "evidence_ids": [
+            "AGT-003-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": "text_rag",
+      "comparison_dimensions": [],
+      "tags": [
+        "agentic_routing",
+        "text_rag"
+      ]
+    },
+    {
+      "case_id": "AGT-004",
+      "task": "agentic",
+      "difficulty": "medium",
+      "question": "Describe the architecture shown in Figure 1.",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "Figure 1 illustrates the Transformer architecture.",
+      "evidence": [
+        {
+          "evidence_id": "AGT-004-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 3,
+          "modality": "figure",
+          "section": null,
+          "reference_text": "The Transformer - model architecture.",
+          "visual_label": "Figure 1",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "AGT-004-C01",
+          "statement": "Figure 1 illustrates the Transformer architecture.",
+          "evidence_ids": [
+            "AGT-004-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": "multimodal_rag",
+      "comparison_dimensions": [],
+      "tags": [
+        "agentic_routing",
+        "multimodal_rag"
+      ]
+    },
+    {
+      "case_id": "AGT-005",
+      "task": "agentic",
+      "difficulty": "medium",
+      "question": "Which translation benchmarks are shown in Table 2?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "English-to-German and English-to-French newstest2014.",
+      "evidence": [
+        {
+          "evidence_id": "AGT-005-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 8,
+          "modality": "table",
+          "section": null,
+          "reference_text": "English-to-German and English-to-French newstest2014 tests",
+          "visual_label": "Table 2",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "AGT-005-C01",
+          "statement": "English-to-German and English-to-French newstest2014.",
+          "evidence_ids": [
+            "AGT-005-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": "multimodal_rag",
+      "comparison_dimensions": [],
+      "tags": [
+        "agentic_routing",
+        "multimodal_rag"
+      ]
+    },
+    {
+      "case_id": "AGT-006",
+      "task": "agentic",
+      "difficulty": "medium",
+      "question": "What decoding process is illustrated in Figure 2?",
+      "document_ids": [
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "FlashTPA decoding data flow.",
+      "evidence": [
+        {
+          "evidence_id": "AGT-006-E01",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 8,
+          "modality": "figure",
+          "section": null,
+          "reference_text": "Data flow diagram for FlashTPA Decoding.",
+          "visual_label": "Figure 2",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "AGT-006-C01",
+          "statement": "FlashTPA decoding data flow.",
+          "evidence_ids": [
+            "AGT-006-E01"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": "multimodal_rag",
+      "comparison_dimensions": [],
+      "tags": [
+        "agentic_routing",
+        "multimodal_rag"
+      ]
+    },
+    {
+      "case_id": "CMP-001",
+      "task": "comparison",
+      "difficulty": "hard",
+      "question": "How do the primary attention mechanisms proposed by the two papers differ?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "The Transformer is based on attention mechanisms. TPA represents queries, keys and values using tensor decompositions.",
+      "evidence": [
+        {
+          "evidence_id": "CMP-001-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 1,
+          "modality": "text",
+          "section": null,
+          "reference_text": "based solely on attention mechanisms",
+          "visual_label": null,
+          "relevance_grade": 3
+        },
+        {
+          "evidence_id": "CMP-001-E02",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 1,
+          "modality": "text",
+          "section": null,
+          "reference_text": "uses tensor decompositions to represent queries, keys, and values compactly",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "CMP-001-C01",
+          "statement": "The Transformer is based on attention mechanisms.",
+          "evidence_ids": [
+            "CMP-001-E01"
+          ],
+          "required": true
+        },
+        {
+          "claim_id": "CMP-001-C02",
+          "statement": "TPA represents queries, keys and values using tensor decompositions.",
+          "evidence_ids": [
+            "CMP-001-E02"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [
+        "architecture"
+      ],
+      "tags": [
+        "multi_paper",
+        "document_isolation",
+        "architecture"
+      ]
+    },
+    {
+      "case_id": "CMP-002",
+      "task": "comparison",
+      "difficulty": "hard",
+      "question": "How do the two papers incorporate positional information?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "The Transformer uses sinusoidal positional encodings. TPA supports rotary positional embeddings applied to query and key factors.",
+      "evidence": [
+        {
+          "evidence_id": "CMP-002-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 6,
+          "modality": "text",
+          "section": null,
+          "reference_text": "sine and cosine functions of different frequencies",
+          "visual_label": null,
+          "relevance_grade": 3
+        },
+        {
+          "evidence_id": "CMP-002-E02",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 2,
+          "modality": "text",
+          "section": null,
+          "reference_text": "rotary position embedding (rope) is applied to the bq(xt) and bk(xt) factors",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "CMP-002-C01",
+          "statement": "The Transformer uses sinusoidal positional encodings.",
+          "evidence_ids": [
+            "CMP-002-E01"
+          ],
+          "required": true
+        },
+        {
+          "claim_id": "CMP-002-C02",
+          "statement": "TPA supports rotary positional embeddings applied to query and key factors.",
+          "evidence_ids": [
+            "CMP-002-E02"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [
+        "methodology"
+      ],
+      "tags": [
+        "multi_paper",
+        "document_isolation",
+        "methodology"
+      ]
+    },
+    {
+      "case_id": "CMP-003",
+      "task": "comparison",
+      "difficulty": "hard",
+      "question": "What new model architectures are introduced by the two papers?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "The first paper introduces the Transformer architecture. The second paper introduces the T6 architecture.",
+      "evidence": [
+        {
+          "evidence_id": "CMP-003-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 1,
+          "modality": "text",
+          "section": null,
+          "reference_text": "the transformer, based solely on attention mechanisms",
+          "visual_label": null,
+          "relevance_grade": 3
+        },
+        {
+          "evidence_id": "CMP-003-E02",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 1,
+          "modality": "text",
+          "section": null,
+          "reference_text": "we introduce the tensor product attention transformer (t6)",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "CMP-003-C01",
+          "statement": "The first paper introduces the Transformer architecture.",
+          "evidence_ids": [
+            "CMP-003-E01"
+          ],
+          "required": true
+        },
+        {
+          "claim_id": "CMP-003-C02",
+          "statement": "The second paper introduces the T6 architecture.",
+          "evidence_ids": [
+            "CMP-003-E02"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [
+        "contributions"
+      ],
+      "tags": [
+        "multi_paper",
+        "document_isolation",
+        "contributions"
+      ]
+    },
+    {
+      "case_id": "CMP-004",
+      "task": "comparison",
+      "difficulty": "hard",
+      "question": "How do the two papers represent attention heads and their inputs?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "The original Transformer uses eight parallel attention heads. TPA forms query, key and value tensors from factor matrices.",
+      "evidence": [
+        {
+          "evidence_id": "CMP-004-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 5,
+          "modality": "text",
+          "section": null,
+          "reference_text": "h = 8 parallel attention layers",
+          "visual_label": null,
+          "relevance_grade": 3
+        },
+        {
+          "evidence_id": "CMP-004-E02",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 2,
+          "modality": "text",
+          "section": null,
+          "reference_text": "the query, key, and value tensors for each attention head",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "CMP-004-C01",
+          "statement": "The original Transformer uses eight parallel attention heads.",
+          "evidence_ids": [
+            "CMP-004-E01"
+          ],
+          "required": true
+        },
+        {
+          "claim_id": "CMP-004-C02",
+          "statement": "TPA forms query, key and value tensors from factor matrices.",
+          "evidence_ids": [
+            "CMP-004-E02"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [
+        "architecture"
+      ],
+      "tags": [
+        "multi_paper",
+        "document_isolation",
+        "architecture"
+      ]
+    },
+    {
+      "case_id": "CMP-005",
+      "task": "comparison",
+      "difficulty": "hard",
+      "question": "How do the reported experimental tasks differ between the two papers?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "The Transformer reports machine translation results. TPA reports language modeling experiments using FineWeb-Edu 100B.",
+      "evidence": [
+        {
+          "evidence_id": "CMP-005-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 1,
+          "modality": "text",
+          "section": null,
+          "reference_text": "28.4 bleu on the wmt 2014 english- to-german translation task",
+          "visual_label": null,
+          "relevance_grade": 3
+        },
+        {
+          "evidence_id": "CMP-005-E02",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 8,
+          "modality": "text",
+          "section": null,
+          "reference_text": "we pretrain our models using the fineweb-edu 100b dataset",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "CMP-005-C01",
+          "statement": "The Transformer reports machine translation results.",
+          "evidence_ids": [
+            "CMP-005-E01"
+          ],
+          "required": true
+        },
+        {
+          "claim_id": "CMP-005-C02",
+          "statement": "TPA reports language modeling experiments using FineWeb-Edu 100B.",
+          "evidence_ids": [
+            "CMP-005-E02"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [
+        "experimental_results"
+      ],
+      "tags": [
+        "multi_paper",
+        "document_isolation",
+        "experimental_results"
+      ]
+    },
+    {
+      "case_id": "CMP-006",
+      "task": "comparison",
+      "difficulty": "hard",
+      "question": "How do the papers describe their respective approaches to sequence modeling?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "answer",
+      "reference_answer": "The Transformer removes recurrence and convolutions. TPA factorizes attention representations into contextual low-rank components.",
+      "evidence": [
+        {
+          "evidence_id": "CMP-006-E01",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 1,
+          "modality": "text",
+          "section": null,
+          "reference_text": "dispensing with recurrence and convolutions entirely",
+          "visual_label": null,
+          "relevance_grade": 3
+        },
+        {
+          "evidence_id": "CMP-006-E02",
+          "document_id": "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2",
+          "page_number": 1,
+          "modality": "text",
+          "section": null,
+          "reference_text": "factorizing these representations into contextual low-rank components",
+          "visual_label": null,
+          "relevance_grade": 3
+        }
+      ],
+      "expected_claims": [
+        {
+          "claim_id": "CMP-006-C01",
+          "statement": "The Transformer removes recurrence and convolutions.",
+          "evidence_ids": [
+            "CMP-006-E01"
+          ],
+          "required": true
+        },
+        {
+          "claim_id": "CMP-006-C02",
+          "statement": "TPA factorizes attention representations into contextual low-rank components.",
+          "evidence_ids": [
+            "CMP-006-E02"
+          ],
+          "required": true
+        }
+      ],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [
+        "methodology"
+      ],
+      "tags": [
+        "multi_paper",
+        "document_isolation",
+        "methodology"
+      ]
+    },
+    {
+      "case_id": "ABS-001",
+      "task": "abstention",
+      "difficulty": "easy",
+      "question": "Who won the 2011 Cricket World Cup?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+      ],
+      "expected_outcome": "abstain",
+      "reference_answer": null,
+      "evidence": [],
+      "expected_claims": [],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "abstention",
+        "out_of_domain"
+      ]
+    },
+    {
+      "case_id": "ABS-002",
+      "task": "abstention",
+      "difficulty": "easy",
+      "question": "What is the recommended treatment dosage for malaria?",
+      "document_ids": [
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "abstain",
+      "reference_answer": null,
+      "evidence": [],
+      "expected_claims": [],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "abstention",
+        "out_of_domain"
+      ]
+    },
+    {
+      "case_id": "ABS-003",
+      "task": "abstention",
+      "difficulty": "medium",
+      "question": "What ImageNet top-1 classification accuracy did the original Transformer report?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+      ],
+      "expected_outcome": "abstain",
+      "reference_answer": null,
+      "evidence": [],
+      "expected_claims": [],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "abstention",
+        "unsupported_metric"
+      ]
+    },
+    {
+      "case_id": "ABS-004",
+      "task": "abstention",
+      "difficulty": "medium",
+      "question": "What is the exact monthly electricity bill in dollars for training the original Transformer?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+      ],
+      "expected_outcome": "abstain",
+      "reference_answer": null,
+      "evidence": [],
+      "expected_claims": [],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "abstention",
+        "missing_information"
+      ]
+    },
+    {
+      "case_id": "ABS-005",
+      "task": "abstention",
+      "difficulty": "medium",
+      "question": "What was the exact annual revenue generated by Tensor Product Attention?",
+      "document_ids": [
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "abstain",
+      "reference_answer": null,
+      "evidence": [],
+      "expected_claims": [],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "abstention",
+        "missing_information"
+      ]
+    },
+    {
+      "case_id": "ABS-006",
+      "task": "abstention",
+      "difficulty": "hard",
+      "question": "What clinical trial results establish the effectiveness of both attention architectures in treating diabetes?",
+      "document_ids": [
+        "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+        "f411822f67707b62a14694477f4da5210b982da33810d1f3aea9537741b354f2"
+      ],
+      "expected_outcome": "abstain",
+      "reference_answer": null,
+      "evidence": [],
+      "expected_claims": [],
+      "forbidden_claims": [],
+      "expected_tool": null,
+      "comparison_dimensions": [],
+      "tags": [
+        "abstention",
+        "false_premise"
+      ]
+    }
+  ]
+}
