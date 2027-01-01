@@ -52,5 +52,7 @@ export function ask(
   });
 }
 
-export const compare = (input: ResearchInput, signal?: AbortSignal) =>
-  request("/research/compare", comparison, signal, input);
+export const compare = (
+  input: ResearchInput & { dimensions: string[] },
+  signal?: AbortSignal,
+) => request("/research/compare", comparison, signal, input);

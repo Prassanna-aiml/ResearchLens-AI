@@ -8,6 +8,9 @@ import { Empty, Pending } from "./components/shared/States";
 import Overview from "./features/dashboard/Overview";
 import { useWorkspace } from "./stores/workspace";
 const Inspector = lazy(() => import("./features/citations/Inspector"));
+const Compare = lazy(() => import("./features/comparison/Compare"));
+const Evaluation = lazy(() => import("./features/evaluation/Evaluation"));
+
 const Research = lazy(() => import("./features/research/Research"));
 const Reader = lazy(() => import("./features/pdf-reader/Reader"));
 const Library = lazy(() => import("./features/library/Library"));
@@ -41,6 +44,9 @@ export default function App() {
               <Route path="discover" element={<Discover />} />
               <Route path="research" element={<Research />} />
               <Route path="reader/:id?" element={<Reader />} />
+              <Route path="compare" element={<Compare />} />
+              <Route path="evaluation" element={<Evaluation />} />
+
               <Route path="settings" element={<Settings />} />
               <Route path="*" element={<Empty title="Page unavailable" />} />
             </Route>
