@@ -8,3 +8,5 @@
 - Outstanding phases 2–6.
 - Phase 2 verified with TypeScript, Oxlint, three tests and production build. Added the responsive split workspace, theme preferences, health-backed overview, and original identity. Feature routes will be connected in phases 3–5.
 - Phase 1 commit `2ba4de2`. Outstanding phases 3–6.
+- Phase 3 verified with TypeScript, Oxlint, five tests and production build. Library handles confirmed uploads, signature checks, duplicate IDs, metadata, filters and context selection. Discovery uses cancellable arXiv search and confirmed imports. Browser workflows are scheduled for phase 6.
+- Phase 2 commit `9300301`. Outstanding phases 4–6.

@@ -6,6 +6,8 @@ import { queryClient } from "./app/query";
 import Shell from "./components/layout/Shell";
 import { Empty, Pending } from "./components/shared/States";
 import Overview from "./features/dashboard/Overview";
+const Library = lazy(() => import("./features/library/Library"));
+const Discover = lazy(() => import("./features/discovery/Discover"));
 const Settings = lazy(() => import("./features/settings/Settings"));
 
 export default function App() {
@@ -16,6 +18,8 @@ export default function App() {
           <Routes>
             <Route element={<Shell />}>
               <Route index element={<Overview />} />
+              <Route path="library" element={<Library />} />
+              <Route path="discover" element={<Discover />} />
               <Route path="settings" element={<Settings />} />
               <Route path="*" element={<Empty title="Page unavailable" />} />
             </Route>
