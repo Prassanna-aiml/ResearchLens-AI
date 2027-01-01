@@ -1,0 +1,8 @@
+# Day 3 progress
+
+- Phase 0 verified on main at `8b33263a1f4cde3a993562eb11e3758dfdd50873`. The pre-existing untracked Vite scaffold built. Node 22.24.0, npm 10.9.9 and Python 3.11.18 match the required runtime families. Local environment files are ignored.
+- Exported FastAPI OpenAPI locally. Upload and arXiv import return indexed document metadata. The existing API has no catalog, PDF delivery or deletion. The workspace will keep a browser-local library of confirmed ingestions and add local PDF delivery.
+- Day 2 baseline verified with 3,547 backend tests passed and eight warnings. Evaluation contains a 50-question benchmark, 11 result files and 10 figures.
+- Phase 1 verified with TypeScript, Oxlint, production build and three API contract tests. Installed dependencies and lockfile were reused.
+- Latest prior commit is `8b33263`. Current milestone commit contains this update.
+- Outstanding phases 2–6.
