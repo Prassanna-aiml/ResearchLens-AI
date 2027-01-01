@@ -1,0 +1,105 @@
+import type { Root, Nodes } from "mdast";
+import Markdown, { defaultUrlTransform } from "react-markdown";
+import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
+import "katex/dist/katex.min.css";
+import type { Source } from "../../lib/api/contracts";
+import { useWorkspace } from "../../stores/workspace";
+
+export function CitationButtons({ sources }: { sources: Source[] }) {
+  const inspect = useWorkspace((state) => state.inspect);
+  return (
+    <div className="actions">
+      {sources.map((source) => (
+        <button
+          className="citation"
+          key={source.source_id}
+          onClick={() => inspect(source)}
+        >
+          Source {source.source_id}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export default function AnswerMarkdown({
+  text,
+  sources,
+}: {
+  text: string;
+  sources: Source[];
+}) {
+  const inspect = useWorkspace((state) => state.inspect);
+  const byId = new Map(
+    sources.map((source) => [String(source.source_id), source]),
+  );
+  function citations() {
+    return (root: Root) => {
+      function visit(node: Nodes) {
+        if (
+          node.type === "link" ||
+          node.type === "linkReference" ||
+          !("children" in node)
+        )
+          return;
+        const children = node.children as Nodes[];
+        const replace = children.flatMap<Nodes>((child) => {
+          if (child.type !== "text") {
+            visit(child);
+            return [child];
+          }
+          return child.value
+            .split(/(\[[1-9][0-9]*\])/g)
+            .filter(Boolean)
+            .map((value): Nodes => {
+              const id = value.slice(1, -1);
+              return value.startsWith("[") && byId.has(id)
+                ? {
+                    type: "link",
+                    url: "#research-source-" + id,
+                    children: [{ type: "text", value }],
+                  }
+                : { type: "text", value };
+            });
+        });
+        children.splice(0, children.length, ...replace);
+      }
+      visit(root);
+    };
+  }
+  return (
+    <div className="markdown">
+      <Markdown
+        skipHtml
+        remarkPlugins={[remarkGfm, remarkMath, citations]}
+        rehypePlugins={[rehypeKatex]}
+        urlTransform={defaultUrlTransform}
+        components={{
+          img: ({ alt }) => <span>{alt}</span>,
+          a: ({ href, children }) => {
+            const source =
+              href?.startsWith("#research-source-") &&
+              byId.get(href.slice("#research-source-".length));
+            return source ? (
+              <button
+                className="citation"
+                aria-label={`Inspect source ${source.source_id}`}
+                onClick={() => inspect(source)}
+              >
+                {children}
+              </button>
+            ) : (
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                {children}
+              </a>
+            );
+          },
+        }}
+      >
+        {text}
+      </Markdown>
+    </div>
+  );
+}

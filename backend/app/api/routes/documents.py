@@ -1,6 +1,7 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, Path, UploadFile
+from fastapi.responses import FileResponse
 from starlette.concurrency import run_in_threadpool
 
 from app.core.config import settings
@@ -76,3 +77,27 @@ async def upload_document(
 
     finally:
         await file.close()
+
+
+@router.get(
+    "/{document_id}/pdf",
+    response_class=FileResponse,
+    responses={200: {"content": {"application/pdf": {}}}},
+)
+def get_document_pdf(
+    document_id: Annotated[str, Path(pattern=r"^[0-9a-f]{64}$")],
+) -> FileResponse:
+    """Serve the original PDF for a local workspace document."""
+    directory = settings.UPLOAD_DIR.resolve()
+    pdf = directory / f"{document_id}.pdf"
+    if pdf.is_symlink() or not pdf.is_file():
+        raise HTTPException(status_code=404, detail="Stored PDF is unavailable.")
+
+    return FileResponse(
+        pdf,
+        media_type="application/pdf",
+        headers={
+            "Cache-Control": "private, no-store",
+            "X-Content-Type-Options": "nosniff",
+        },
+    )

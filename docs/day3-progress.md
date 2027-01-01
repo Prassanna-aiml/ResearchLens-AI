@@ -10,3 +10,5 @@
 - Phase 1 commit `2ba4de2`. Outstanding phases 3–6.
 - Phase 3 verified with TypeScript, Oxlint, five tests and production build. Library handles confirmed uploads, signature checks, duplicate IDs, metadata, filters and context selection. Discovery uses cancellable arXiv search and confirmed imports. Browser workflows are scheduled for phase 6.
 - Phase 2 commit `9300301`. Outstanding phases 4–6.
+- Phase 4 verified with TypeScript, Oxlint, six frontend tests, production build and 148 targeted backend tests (six warnings). Research supports the three backend modes, safe Markdown/math, evidence selection, stored visual previews, session history and completed agent traces. The reader bundles a local PDF.js worker. The new hash-addressed PDF route supports range requests with private, no-store responses.
+- Phase 3 commit `e057ec2`. Outstanding phases 5–6. Use the verified `backend/researchai` interpreter for backend work and run npm from `frontend/`.

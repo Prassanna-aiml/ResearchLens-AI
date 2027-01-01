@@ -427,3 +427,105 @@ summary {
   cursor: pointer;
   color: var(--teal);
 }
+.composer {
+  display: grid;
+  gap: 0.85rem;
+}
+.composer textarea {
+  width: 100%;
+  resize: vertical;
+}
+.composer .toolbar {
+  margin: 0;
+}
+.answer h3 {
+  margin-top: 1rem;
+}
+.citation {
+  color: var(--teal);
+  background: var(--selected);
+  padding: 0.04rem 0.4rem;
+  margin-inline: 0.1rem;
+  font: 650 0.8rem var(--mono);
+  min-height: 1.55rem;
+}
+.excerpt {
+  border-left: 3px solid var(--teal);
+  padding: 0.6rem 0.65rem;
+  background: var(--paper);
+  margin: 0.6rem 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 22rem;
+  overflow: auto;
+}
+.preview {
+  margin-top: 0.8rem;
+}
+.pdf-viewport {
+  background: var(--sidebar);
+  overflow: auto;
+  min-height: 4rem;
+}
+.pdf-viewport .react-pdf__Document {
+  width: max-content;
+  min-width: 100%;
+}
+.pdf-controls {
+  font-family: var(--mono);
+  font-size: 0.79rem;
+}
+.visual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.75rem;
+}
+.visual-evidence {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.visual-evidence img {
+  width: 100%;
+  max-height: 24rem;
+  object-fit: contain;
+  background: white;
+}
+.visual-evidence figcaption {
+  padding: 0.65rem;
+  overflow-wrap: anywhere;
+}
+.markdown {
+  line-height: 1.65;
+  overflow-x: auto;
+  overflow-wrap: anywhere;
+}
+.markdown :where(h1, h2, h3, h4) {
+  font-size: 1.15em;
+  margin-block: 0.85em 0.45em;
+}
+.markdown :where(ul, ol),
+.agent-report ol {
+  list-style: revert;
+  padding-inline-start: 1.6rem;
+  margin-block: 0.65rem;
+}
+.markdown pre {
+  background: var(--sidebar);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 0.8rem;
+  overflow: auto;
+}
+.markdown table {
+  border-collapse: collapse;
+}
+.markdown :where(td, th) {
+  padding: 0.45rem;
+  border: 1px solid var(--border);
+}
+.markdown .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
