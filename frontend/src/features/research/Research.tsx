@@ -85,6 +85,17 @@ export default function Research() {
           <button className="primary" disabled={!canAsk || mutation.isPending}>
             Ask question
           </button>
+          <button
+            type="button"
+            disabled={!selected.length || mutation.isPending}
+            onClick={() =>
+              setQuestion(
+                "Summarize the selected papers, including their methods, main findings, and limitations.",
+              )
+            }
+          >
+            Draft summary question
+          </button>
           {mutation.isPending && (
             <button
               type="button"
@@ -99,6 +110,7 @@ export default function Research() {
           {exchange && (
             <button
               type="button"
+              disabled={mutation.isPending}
               onClick={() => {
                 open(null);
                 setQuestion("");

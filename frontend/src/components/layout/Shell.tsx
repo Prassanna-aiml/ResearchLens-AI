@@ -12,11 +12,18 @@ import {
   Settings,
   Sun,
 } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { Group, Panel, Separator } from "react-resizable-panels";
-import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import {
+  Link,
+  NavLink,
+  Outlet,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
+import RouteBoundary from "../../app/RouteBoundary";
 import { paperTitle, useWorkspace } from "../../stores/workspace";
-import { Empty } from "../shared/States";
+import { Empty, Pending } from "../shared/States";
 
 const navigation = [
   ["/", "Overview", LayoutDashboard],
@@ -31,6 +38,7 @@ const navigation = [
 
 export default function Shell({ inspector }: { inspector?: ReactNode }) {
   const [mobileNav, setMobileNav] = useState(false);
+  const [desktopNav, setDesktopNav] = useState(true);
   const [desktop, setDesktop] = useState(
     () => matchMedia("(min-width: 1050px)").matches,
   );
@@ -45,6 +53,7 @@ export default function Shell({ inspector }: { inspector?: ReactNode }) {
     setTheme,
   } = useWorkspace();
   const navigate = useNavigate();
+  const location = useLocation();
   useEffect(() => {
     const media = matchMedia("(min-width: 1050px)");
     const update = () => setDesktop(media.matches);
@@ -55,8 +64,9 @@ export default function Shell({ inspector }: { inspector?: ReactNode }) {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
+  const navigationOpen = desktop ? desktopNav : mobileNav;
   const sidebar = (
-    <aside className="sidebar">
+    <aside className="sidebar" id="workspace-navigation">
       <nav aria-label="Workspace navigation">
         {navigation.map(([path, label, Icon]) => (
           <NavLink
@@ -70,6 +80,23 @@ export default function Shell({ inspector }: { inspector?: ReactNode }) {
           </NavLink>
         ))}
       </nav>
+      {library.length > 0 && (
+        <details className="sidebar-section">
+          <summary>Library papers</summary>
+          <ul className="plain-list sidebar-papers">
+            {library.map((paper) => (
+              <li key={paper.document_id}>
+                <Link
+                  to={`/reader/${paper.document_id}`}
+                  onClick={() => setMobileNav(false)}
+                >
+                  {paperTitle(paper)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       <div className="sidebar-section">
         <h2>Selected papers</h2>
         {selected.length ? (
@@ -131,16 +158,17 @@ export default function Shell({ inspector }: { inspector?: ReactNode }) {
         Skip to content
       </a>
       <header className="topbar">
-        {!desktop && (
-          <button
-            className="icon-button"
-            aria-label="Toggle navigation"
-            aria-expanded={mobileNav}
-            onClick={() => setMobileNav(!mobileNav)}
-          >
-            <Menu size={20} />
-          </button>
-        )}
+        <button
+          className="icon-button"
+          aria-label="Toggle navigation"
+          aria-controls="workspace-navigation"
+          aria-expanded={navigationOpen}
+          onClick={() =>
+            desktop ? setDesktopNav(!desktopNav) : setMobileNav(!mobileNav)
+          }
+        >
+          <Menu size={20} />
+        </button>
         <Link className="brand" to="/">
           <img src="/favicon.svg" alt="" width="34" height="34" /> ResearchLens{" "}
           <span>AI</span>
@@ -160,6 +188,7 @@ export default function Shell({ inspector }: { inspector?: ReactNode }) {
           <button
             className="icon-button"
             aria-label="Toggle evidence inspector"
+            aria-controls="evidence-inspector"
             aria-expanded={inspectorOpen}
             onClick={toggleInspector}
           >
@@ -171,7 +200,7 @@ export default function Shell({ inspector }: { inspector?: ReactNode }) {
         className="workspace"
         orientation={desktop ? "horizontal" : "vertical"}
       >
-        {(desktop || mobileNav) && (
+        {navigationOpen && (
           <Panel
             id="navigation"
             defaultSize={desktop ? 218 : "38%"}
@@ -181,21 +210,25 @@ export default function Shell({ inspector }: { inspector?: ReactNode }) {
             {sidebar}
           </Panel>
         )}
-        {(desktop || mobileNav) && (
+        {navigationOpen && (
           <Separator className="separator" aria-label="Resize navigation" />
         )}
         <Panel id="canvas" minSize={desktop ? 390 : "25%"}>
           <main className="canvas" id="main-content" tabIndex={-1}>
-            <Outlet />
+            <RouteBoundary key={location.pathname}>
+              <Suspense fallback={<Pending />}>
+                <Outlet />
+              </Suspense>
+            </RouteBoundary>
           </main>
         </Panel>
-        {inspectorOpen && (desktop || inspector) && (
+        {inspectorOpen && (
           <Separator
             className="separator"
             aria-label="Resize evidence inspector"
           />
         )}
-        {inspectorOpen && (desktop || inspector) && (
+        {inspectorOpen && (
           <Panel
             id="inspector"
             defaultSize={desktop ? 310 : "37%"}

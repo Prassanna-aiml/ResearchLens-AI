@@ -588,3 +588,7 @@ summary {
   padding: 0.5rem;
   border-bottom: 1px solid var(--border);
 }
+.sidebar-papers {
+  max-height: 12rem;
+  overflow: auto;
+}

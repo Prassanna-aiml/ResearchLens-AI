@@ -24,3 +24,18 @@ it("opens only known references and preserves citation-like text in code", () =>
   expect(screen.getByText("[1]", { selector: "code" })).toBeVisible();
   expect(document.querySelector("script")).toBeNull();
 });
+
+it("renders mathematics and tables without loading external images", () => {
+  const { container } = render(
+    <AnswerMarkdown
+      text={
+        "Precision $p=1/2$.\n\n| Score |\n| --- |\n| 0.50 |\n\n![Remote figure](https://example.org/image.png)"
+      }
+      sources={[]}
+    />,
+  );
+  expect(container.querySelector(".katex")).toBeInTheDocument();
+  expect(screen.getByRole("columnheader", { name: "Score" })).toBeVisible();
+  expect(screen.getByRole("cell", { name: "0.50" })).toBeVisible();
+  expect(screen.queryByRole("img")).toBeNull();
+});

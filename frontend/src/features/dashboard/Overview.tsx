@@ -40,33 +40,34 @@ export default function Overview() {
       )}
       <h2>Workspace tools</h2>
       <div className="tool-grid">
-        {[
+        {(
           [
-            "/library",
-            BookOpen,
-            "Build your library",
-            "Upload and organize PDFs.",
-          ],
-          [
-            "/research",
-            FlaskConical,
-            "Ask a research question",
-            "Read answers alongside cited evidence.",
-          ],
-          [
-            "/evaluation",
-            Layers3,
-            "Explore the benchmarks",
-            "Inspect measured development results.",
-          ],
-        ].map(([path, Icon, title, detail]) => {
-          const ToolIcon = Icon as typeof BookOpen;
+            [
+              "/library",
+              BookOpen,
+              "Build your library",
+              "Upload and organize PDFs.",
+            ],
+            [
+              "/research",
+              FlaskConical,
+              "Ask a research question",
+              "Read answers alongside cited evidence.",
+            ],
+            [
+              "/evaluation",
+              Layers3,
+              "Explore the benchmarks",
+              "Inspect measured development results.",
+            ],
+          ] as const
+        ).map(([path, Icon, title, detail]) => {
           return (
-            <Link className="tool-card" key={String(path)} to={String(path)}>
-              <ToolIcon size={21} />
+            <Link className="tool-card" key={path} to={path}>
+              <Icon size={21} />
               <ArrowUpRight className="tool-arrow" size={16} />
-              <h3>{String(title)}</h3>
-              <p>{String(detail)}</p>
+              <h3>{title}</h3>
+              <p>{detail}</p>
             </Link>
           );
         })}

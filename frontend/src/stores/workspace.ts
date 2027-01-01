@@ -46,7 +46,9 @@ export const useWorkspace = create<Workspace>()(
       exchanges: [],
       activeExchange: null,
       evidence: null,
-      inspectorOpen: true,
+      inspectorOpen:
+        typeof matchMedia !== "function" ||
+        matchMedia("(min-width: 1050px)").matches,
       theme: "light",
       addPaper: (paper) =>
         set(({ library }) => {
@@ -72,6 +74,7 @@ export const useWorkspace = create<Workspace>()(
         set(({ exchanges }) => ({
           exchanges: [exchange, ...exchanges],
           activeExchange: exchange.id,
+          evidence: null,
         })),
       openExchange: (id) => set({ activeExchange: id, evidence: null }),
       inspect: (evidence) => set({ evidence, inspectorOpen: true }),

@@ -13,7 +13,19 @@ export default defineConfig(({ mode }) => {
   const proxy = { "/api/v1": { target: BACKEND_PROXY_TARGET } };
   return {
     plugins: [react(), tailwindcss(), evaluation()],
-    server: { proxy },
+    server: {
+      proxy,
+      fs: {
+        deny: [
+          "**/.env",
+          "**/.env.*",
+          "**/*.{crt,pem}",
+          "**/.git/**",
+          "**/evaluation/{datasets,reports,results,runs}/**",
+          "**/backend/**",
+        ],
+      },
+    },
     preview: { proxy },
   };
 });

@@ -14,3 +14,6 @@
 - Phase 3 commit `e057ec2`. Outstanding phases 5–6. Use the verified `backend/researchai` interpreter for backend work and run npm from `frontend/`.
 - Phase 5 verified with TypeScript, Oxlint, six tests and production build. Comparison exposes the backend's criteria, findings, limitations and source registry. Evaluation projects allowlisted aggregates from all 11 benchmark files at build time and exposes sample sizes and measured limitations.
 - Phase 4 commit `677dccf`. Outstanding phase 6. The lazy PDF viewer exceeds Vite's default 500 kB chunk warning threshold.
+- Phase 6 verification passed with seven Vitest tests across three files, three Chromium browser tests, dependency tree and lockfile checks, TypeScript, Oxlint, Prettier, and production build. Full backend regression passed 3,549 tests with eight warnings. Ruff passed on the changed backend files.
+- Live isolated smoke passed for browser startup, upload, duplicate detection, PDF range requests, PDF.js rendering, semantic retrieval, arXiv search and import, and stored visual delivery. No Gemini calls were made.
+- Phase 5 commit `88ce4bb`. Phase 6 documentation and screenshots are the final closure step.

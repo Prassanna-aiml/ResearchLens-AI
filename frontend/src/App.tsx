@@ -36,22 +36,20 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <Suspense fallback={<Pending />}>
-          <Routes>
-            <Route element={<WorkspaceShell />}>
-              <Route index element={<Overview />} />
-              <Route path="library" element={<Library />} />
-              <Route path="discover" element={<Discover />} />
-              <Route path="research" element={<Research />} />
-              <Route path="reader/:id?" element={<Reader />} />
-              <Route path="compare" element={<Compare />} />
-              <Route path="evaluation" element={<Evaluation />} />
+        <Routes>
+          <Route element={<WorkspaceShell />}>
+            <Route index element={<Overview />} />
+            <Route path="library" element={<Library />} />
+            <Route path="discover" element={<Discover />} />
+            <Route path="research" element={<Research />} />
+            <Route path="reader/:id?" element={<Reader />} />
+            <Route path="compare" element={<Compare />} />
+            <Route path="evaluation" element={<Evaluation />} />
 
-              <Route path="settings" element={<Settings />} />
-              <Route path="*" element={<Empty title="Page unavailable" />} />
-            </Route>
-          </Routes>
-        </Suspense>
+            <Route path="settings" element={<Settings />} />
+            <Route path="*" element={<Empty title="Page unavailable" />} />
+          </Route>
+        </Routes>
         <Toaster richColors />
       </BrowserRouter>
     </QueryClientProvider>
