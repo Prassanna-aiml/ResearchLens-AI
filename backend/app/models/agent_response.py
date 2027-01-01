@@ -21,6 +21,7 @@ AgentSource = Annotated[
 
 
 class AgentResponse(BaseModel):
+    exchange_id: str | None = None
     """Public response contract for agentic research."""
 
     question: str = Field(min_length=1, max_length=2000)

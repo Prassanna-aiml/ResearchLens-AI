@@ -3,7 +3,6 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
-from fastapi.testclient import TestClient
 from google.genai import types
 from qdrant_client import QdrantClient, models
 
@@ -16,6 +15,9 @@ from app.retrieval.semantic_search import SemanticSearchService
 from app.retrieval.vector_store import VectorStore
 from app.services.comparison_provider import get_comparison_service
 from app.services.comparison_service import ComparisonService
+from tests.workspace_client import WorkspaceClient
+
+pytestmark = pytest.mark.usefixtures("signed_in_fixture")
 
 PAPER_A = "a" * 64
 PAPER_B = "b" * 64
@@ -186,7 +188,7 @@ def client(comparison_service):
     app.dependency_overrides[get_comparison_service] = lambda: comparison_service
 
     try:
-        with TestClient(app) as test_client:
+        with WorkspaceClient(app) as test_client:
             yield test_client
     finally:
         app.dependency_overrides.clear()

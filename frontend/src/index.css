@@ -1147,3 +1147,16 @@ summary {
     min-height: 2.35rem;
   }
 }
+
+.session-page {
+  display: grid;
+  min-height: 100dvh;
+  padding: 1.25rem;
+  place-items: center;
+}
+
+.session-form {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 27rem);
+}

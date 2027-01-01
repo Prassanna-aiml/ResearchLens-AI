@@ -3,7 +3,7 @@ from app.models.document import DocumentUploadResponse
 from app.models.visual_ingestion import VisualIngestionResult
 from app.retrieval.embeddings import EmbeddingService
 from app.retrieval.vector_store import VectorStore
-from app.services.document_service import DocumentService
+from app.services.document_service import DocumentService, DocumentValidationError
 from app.services.visual_indexing_provider import (
     get_visual_indexing_service,
 )
@@ -55,6 +55,9 @@ class DocumentIngestionService:
         chunker = self._chunker if self._chunker is not None else DocumentChunker()
 
         chunking_result = chunker.chunk_document(parsed_document)
+
+        if chunking_result.total_chunks > 1500:
+            raise DocumentValidationError("The PDF exceeds the supported text volume.")
 
         embedding_service = (
             self._embedding_service

@@ -1,6 +1,8 @@
 import hashlib
 from threading import Lock
 
+from fastapi import HTTPException
+
 from app.models.document import DocumentUploadResponse
 from app.services.ingestion_service import DocumentIngestionService
 from app.services.visual_indexing_service import VisualIndexingService
@@ -25,6 +27,7 @@ def ingest_owned(
     digest = hashlib.sha256(file_bytes).hexdigest()
     # Browser filenames are presentation data only.
     filename = filename.replace("\\", "/").rsplit("/", 1)[-1][:255]
+    service.document_service.validate_document(filename, file_bytes)
     with _ingestion_lock:
         document_id, saved = store.reserve(owner, digest)
         if saved is not None:
@@ -36,6 +39,10 @@ def ingest_owned(
                 if arxiv_id:
                     store.finish(document_id, saved, arxiv_id)
                 return response.model_copy(update={"duplicate": True})
+        if saved is None and len(store.document_ids(owner)) >= 20:
+            raise HTTPException(409, "The workspace holds up to 20 research documents.")
+        if saved is not None:
+            filename = saved["filename"]
         try:
             response = service.ingest(
                 filename=filename,

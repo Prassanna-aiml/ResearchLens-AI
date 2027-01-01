@@ -16,6 +16,8 @@ from app.services.multimodal_rag_provider import (
     get_multimodal_rag_service,
 )
 from app.services.multimodal_rag_service import MultimodalRAGService
+from app.workspace.auth import CurrentUser, scope_request
+from app.workspace.history import save_answer
 
 router = APIRouter(
     prefix="/rag/multimodal",
@@ -29,24 +31,23 @@ router = APIRouter(
 )
 async def ask_multimodal_question(
     request: MultimodalRAGRequest,
+    user: CurrentUser,
     service: Annotated[
         MultimodalRAGService,
         Depends(get_multimodal_rag_service),
     ],
 ):
+    request = await run_in_threadpool(scope_request, user, request)
     try:
-        return await run_in_threadpool(
-            service.ask,
-            request,
-        )
+        answer = await run_in_threadpool(service.ask, request)
+        return await run_in_threadpool(save_answer, user, request, "multimodal", answer)
 
     except errors.APIError as exc:
         if exc.code == 429:
             raise HTTPException(
                 status_code=429,
                 detail=(
-                    "Gemini API quota or rate limit exceeded. "
-                    "Please try again later."
+                    "Gemini API quota or rate limit exceeded. Please try again later."
                 ),
             ) from exc
 

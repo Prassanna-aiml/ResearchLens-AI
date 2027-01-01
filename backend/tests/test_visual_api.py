@@ -2,7 +2,6 @@ from hashlib import sha256
 
 import pymupdf
 import pytest
-from fastapi.testclient import TestClient
 
 from app.api.routes.visuals import get_visual_asset_store
 from app.main import app
@@ -17,7 +16,9 @@ from app.multimodal.asset_store import (
     VisualAssetStore,
     VisualStorageItem,
 )
+from tests.workspace_client import WorkspaceClient
 
+pytestmark = pytest.mark.usefixtures("signed_in_fixture")
 DOCUMENT_ID = "a" * 64
 ASSET_ID = "b" * 64
 UNKNOWN_ID = "c" * 64
@@ -72,19 +73,13 @@ def visual_environment(tmp_path):
             x1=200,
             y1=120,
         ),
-        extraction_method=(
-            VisualExtractionMethod.VECTOR_REGION
-        ),
-        relative_path=(
-            f"{DOCUMENT_ID}/{ASSET_ID}.png"
-        ),
+        extraction_method=(VisualExtractionMethod.VECTOR_REGION),
+        relative_path=(f"{DOCUMENT_ID}/{ASSET_ID}.png"),
         mime_type="image/png",
         width_pixels=width,
         height_pixels=height,
         size_bytes=len(image_bytes),
-        content_sha256=sha256(
-            image_bytes
-        ).hexdigest(),
+        content_sha256=sha256(image_bytes).hexdigest(),
     )
 
     item = VisualStorageItem(
@@ -98,12 +93,10 @@ def visual_environment(tmp_path):
         [item],
     )
 
-    app.dependency_overrides[
-        get_visual_asset_store
-    ] = lambda: store
+    app.dependency_overrides[get_visual_asset_store] = lambda: store
 
     try:
-        with TestClient(app) as client:
+        with WorkspaceClient(app) as client:
             yield {
                 "client": client,
                 "store": store,
@@ -127,10 +120,7 @@ def image_url(
     document_id=DOCUMENT_ID,
     asset_id=ASSET_ID,
 ):
-    return (
-        f"{BASE_URL}/{document_id}/visuals/"
-        f"{asset_id}"
-    )
+    return f"{BASE_URL}/{document_id}/visuals/{asset_id}"
 
 
 def test_manifest_endpoint(visual_environment):
@@ -160,10 +150,7 @@ def test_original_png_served(visual_environment):
     assert response.status_code == 200
     assert response.headers["content-type"] == "image/png"
 
-    assert (
-        response.content
-        == visual_environment["image_bytes"]
-    )
+    assert response.content == visual_environment["image_bytes"]
 
 
 def test_image_checksum_preserved(
@@ -174,10 +161,7 @@ def test_image_checksum_preserved(
 
     response = client.get(image_url())
 
-    assert (
-        sha256(response.content).hexdigest()
-        == asset.content_sha256
-    )
+    assert sha256(response.content).hexdigest() == asset.content_sha256
 
 
 def test_image_security_headers(
@@ -187,10 +171,7 @@ def test_image_security_headers(
 
     response = client.get(image_url())
 
-    assert (
-        response.headers["x-content-type-options"]
-        == "nosniff"
-    )
+    assert response.headers["x-content-type-options"] == "nosniff"
 
     assert "private" in response.headers["cache-control"]
 
@@ -198,9 +179,7 @@ def test_image_security_headers(
 def test_unknown_document(visual_environment):
     client = visual_environment["client"]
 
-    response = client.get(
-        manifest_url(UNKNOWN_ID)
-    )
+    response = client.get(manifest_url(UNKNOWN_ID))
 
     assert response.status_code == 404
 
@@ -208,9 +187,7 @@ def test_unknown_document(visual_environment):
 def test_unknown_asset(visual_environment):
     client = visual_environment["client"]
 
-    response = client.get(
-        image_url(asset_id=UNKNOWN_ID)
-    )
+    response = client.get(image_url(asset_id=UNKNOWN_ID))
 
     assert response.status_code == 404
 
@@ -246,9 +223,7 @@ def test_invalid_document_identifier(
 ):
     client = visual_environment["client"]
 
-    response = client.get(
-        manifest_url(identifier)
-    )
+    response = client.get(manifest_url(identifier))
 
     assert response.status_code == 422
 
@@ -268,9 +243,7 @@ def test_invalid_asset_identifier(
 ):
     client = visual_environment["client"]
 
-    response = client.get(
-        image_url(asset_id=identifier)
-    )
+    response = client.get(image_url(asset_id=identifier))
 
     assert response.status_code == 422
 
@@ -282,14 +255,12 @@ def test_empty_visual_manifest(
     store = visual_environment["store"]
 
     store.save_document(
-        UNKNOWN_ID,
+        "b" * 64,
         "empty-visuals.pdf",
         [],
     )
 
-    response = client.get(
-        manifest_url(UNKNOWN_ID)
-    )
+    response = client.get(manifest_url("b" * 64))
 
     assert response.status_code == 200
     assert response.json()["total_assets"] == 0
@@ -372,13 +343,9 @@ def test_manifest_excludes_image_bytes(
 
     assert_no_image_payload(data)
 
-    assert data["total_image_bytes"] == len(
-        visual_environment["image_bytes"]
-    )
+    assert data["total_image_bytes"] == len(visual_environment["image_bytes"])
 
-    assert data == visual_environment[
-        "manifest"
-    ].model_dump(mode="json")
+    assert data == visual_environment["manifest"].model_dump(mode="json")
 
 
 def test_visual_openapi_registration(
@@ -386,25 +353,15 @@ def test_visual_openapi_registration(
 ):
     client = visual_environment["client"]
 
-    paths = client.get(
-        "/openapi.json"
-    ).json()["paths"]
+    paths = client.get("/openapi.json").json()["paths"]
 
-    manifest_path = (
-        "/api/v1/documents/"
-        "{document_id}/visuals"
-    )
+    manifest_path = "/api/v1/documents/{document_id}/visuals"
 
-    image_path = (
-        "/api/v1/documents/"
-        "{document_id}/visuals/{asset_id}"
-    )
+    image_path = "/api/v1/documents/{document_id}/visuals/{asset_id}"
 
     assert manifest_path in paths
     assert image_path in paths
 
-    content = paths[image_path]["get"][
-        "responses"
-    ]["200"]["content"]
+    content = paths[image_path]["get"]["responses"]["200"]["content"]
 
     assert "image/png" in content

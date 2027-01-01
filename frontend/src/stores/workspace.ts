@@ -28,6 +28,8 @@ type Workspace = {
   theme: "light" | "dark";
   addPaper: (paper: LibraryPaper) => void;
   togglePaper: (id: string) => void;
+  loadWorkspace: (library: LibraryPaper[], exchanges: Exchange[]) => void;
+  clearWorkspace: () => void;
   saveExchange: (exchange: Exchange) => void;
   openExchange: (id: string | null) => void;
   inspect: (source: Source) => void;
@@ -64,6 +66,22 @@ export const useWorkspace = create<Workspace>()(
             ],
           };
         }),
+      loadWorkspace: (library, exchanges) =>
+        set(({ selected }) => ({
+          library,
+          exchanges,
+          selected: selected.filter((id) =>
+            library.some((paper) => paper.document_id === id),
+          ),
+        })),
+      clearWorkspace: () =>
+        set({
+          library: [],
+          exchanges: [],
+          selected: [],
+          activeExchange: null,
+          evidence: null,
+        }),
       togglePaper: (id) =>
         set(({ selected }) => ({
           selected: selected.includes(id)
@@ -83,12 +101,8 @@ export const useWorkspace = create<Workspace>()(
       setTheme: (theme) => set({ theme }),
     }),
     {
-      name: "researchlens-workspace-v1",
-      partialize: ({ library, selected, theme }) => ({
-        library,
-        selected,
-        theme,
-      }),
+      name: "researchlens-preferences",
+      partialize: ({ theme }) => ({ theme }),
     },
   ),
 );

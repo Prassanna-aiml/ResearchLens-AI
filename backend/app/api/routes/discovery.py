@@ -43,6 +43,7 @@ from app.services.discovery_provider import (
 from app.services.discovery_service import ResearchDiscoveryService
 from app.services.document_service import DocumentValidationError
 from app.services.ingestion_service import NoIndexableTextError
+from app.workspace.auth import CurrentUser
 
 router = APIRouter(
     prefix="/research",
@@ -125,6 +126,7 @@ async def search_research_papers(
 )
 async def import_research_paper(
     request: ArxivImportRequest,
+    user: CurrentUser,
     service: Annotated[
         ArxivImportService,
         Depends(get_arxiv_import_service),
@@ -135,6 +137,7 @@ async def import_research_paper(
             service.import_paper,
             identifier=request.identifier,
             include_visuals=request.include_visuals,
+            owner=user.id,
         )
 
     except ArxivIdentifierError as exc:

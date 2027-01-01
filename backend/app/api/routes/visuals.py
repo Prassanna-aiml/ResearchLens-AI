@@ -8,6 +8,7 @@ from app.multimodal.asset_store import (
     VisualAssetStore,
     VisualStorageError,
 )
+from app.workspace.auth import CurrentUser, require_document
 
 router = APIRouter(
     prefix="/documents",
@@ -64,7 +65,9 @@ async def list_document_visuals(
         VisualAssetStore,
         Depends(get_visual_asset_store),
     ],
+    user: CurrentUser,
 ):
+    await run_in_threadpool(require_document, user, document_id)
     return await run_in_threadpool(
         load_available_manifest,
         store,
@@ -82,10 +85,7 @@ def load_available_image(
         document_id,
     )
 
-    if not any(
-        item.asset.asset_id == asset_id
-        for item in manifest.visuals
-    ):
+    if not any(item.asset.asset_id == asset_id for item in manifest.visuals):
         raise HTTPException(
             status_code=404,
             detail="Scientific visual not found.",
@@ -123,7 +123,9 @@ async def get_document_visual(
         VisualAssetStore,
         Depends(get_visual_asset_store),
     ],
+    user: CurrentUser,
 ):
+    await run_in_threadpool(require_document, user, document_id)
     image_bytes = await run_in_threadpool(
         load_available_image,
         store,
@@ -135,7 +137,7 @@ async def get_document_visual(
         content=image_bytes,
         media_type="image/png",
         headers={
-            "Cache-Control": "private, no-cache",
+            "Cache-Control": "private, no-store",
             "X-Content-Type-Options": "nosniff",
         },
     )

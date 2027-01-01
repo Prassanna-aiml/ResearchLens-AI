@@ -17,6 +17,8 @@ from app.services.agent_service import (
     ResearchAgentService,
 )
 from app.services.llm_service import LLMGenerationError
+from app.workspace.auth import CurrentUser, scope_request
+from app.workspace.history import save_answer
 
 router = APIRouter(
     prefix="/agent",
@@ -30,24 +32,23 @@ router = APIRouter(
 )
 async def ask_research_agent(
     request: AgentRequest,
+    user: CurrentUser,
     service: Annotated[
         ResearchAgentService,
         Depends(get_research_agent_service),
     ],
 ):
+    request = await run_in_threadpool(scope_request, user, request)
     try:
-        return await run_in_threadpool(
-            service.ask,
-            request,
-        )
+        answer = await run_in_threadpool(service.ask, request)
+        return await run_in_threadpool(save_answer, user, request, "agent", answer)
 
     except errors.APIError as exc:
         if exc.code == 429:
             raise HTTPException(
                 status_code=429,
                 detail=(
-                    "Gemini API quota or rate limit exceeded. "
-                    "Please try again later."
+                    "Gemini API quota or rate limit exceeded. Please try again later."
                 ),
             ) from exc
 

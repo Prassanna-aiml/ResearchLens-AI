@@ -1,7 +1,10 @@
-from fastapi.testclient import TestClient
+import pytest
 
 from app.core.config import settings
 from app.main import app
+from tests.workspace_client import WorkspaceClient
+
+pytestmark = pytest.mark.usefixtures("signed_in_fixture")
 
 
 def test_pdf_reader_supports_full_file_and_byte_ranges(tmp_path, monkeypatch):
@@ -9,7 +12,7 @@ def test_pdf_reader_supports_full_file_and_byte_ranges(tmp_path, monkeypatch):
     document_id = "a" * 64
     content = b"%PDF-1.7\nReader fixture"
     (tmp_path / f"{document_id}.pdf").write_bytes(content)
-    client = TestClient(app)
+    client = WorkspaceClient(app)
     path = f"/api/v1/documents/{document_id}/pdf"
 
     response = client.get(path)
@@ -26,7 +29,7 @@ def test_pdf_reader_supports_full_file_and_byte_ranges(tmp_path, monkeypatch):
 def test_pdf_reader_rejects_invalid_ids_missing_files_and_links(tmp_path, monkeypatch):
     monkeypatch.setattr(settings, "UPLOAD_DIR", tmp_path)
     document_id = "b" * 64
-    client = TestClient(app)
+    client = WorkspaceClient(app)
     path = f"/api/v1/documents/{document_id}/pdf"
 
     assert client.get("/api/v1/documents/invalid/pdf").status_code == 422

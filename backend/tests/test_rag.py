@@ -1,7 +1,6 @@
 from unittest.mock import Mock
 
 import pytest
-from fastapi.testclient import TestClient
 
 from app.api.routes import rag
 from app.main import app
@@ -9,6 +8,9 @@ from app.models.rag import LLMResult, RAGRequest, TokenUsage
 from app.models.retrieval import RetrievedChunk, SearchResponse
 from app.retrieval.context_builder import ContextBuilder
 from app.services.rag_service import RAGService
+from tests.workspace_client import WorkspaceClient
+
+pytestmark = pytest.mark.usefixtures("signed_in_fixture")
 
 
 @pytest.fixture
@@ -176,7 +178,7 @@ def test_rag_endpoint(rag_service):
     )
 
     try:
-        client = TestClient(app)
+        client = WorkspaceClient(app)
 
         response = client.post(
             "/api/v1/rag/ask",
@@ -194,7 +196,7 @@ def test_rag_endpoint(rag_service):
 
 
 def test_invalid_rag_request():
-    client = TestClient(app)
+    client = WorkspaceClient(app)
 
     response = client.post(
         "/api/v1/rag/ask",

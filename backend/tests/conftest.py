@@ -120,3 +120,36 @@ def visual_parent_factory(visual_child_factory):
         )
 
     return create
+
+
+@pytest.fixture
+def signed_in_fixture(tmp_path, monkeypatch):
+    """Give pre-auth API contract tests a catalog of their named fixtures."""
+    from app.core.config import settings
+    from app.main import app
+    from app.workspace.auth import User, authenticated_user
+    from app.workspace.store import WorkspaceStore
+
+    db_path = tmp_path / "api-workspace.sqlite3"
+    monkeypatch.setattr(settings, "WORKSPACE_DB", db_path)
+    monkeypatch.setattr(app, "middleware_stack", None)
+    store = WorkspaceStore(db_path)
+    store.migrate()
+    user = User("api-fixture-user", "api-fixture")
+    with store.connect() as db:
+        db.execute("INSERT INTO users VALUES (?, ?, ?)", (user.id, user.username, "test"))
+        db.executemany(
+            "INSERT INTO documents(id, owner_id, content_digest, status) VALUES (?, ?, ?, 'ready')",
+            [
+                (identifier, user.id, identifier)
+                for identifier in [
+                    "a" * 64,
+                    "b" * 64,
+                    "doc-1",
+                    "document-a",
+                    "document-b",
+                    "test-document",
+                ]
+            ],
+        )
+    monkeypatch.setitem(app.dependency_overrides, authenticated_user, lambda: user)

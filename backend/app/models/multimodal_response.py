@@ -11,6 +11,7 @@ from app.models.rag import RetrievalStrategy, TokenUsage
 
 
 class MultimodalRAGResponse(BaseModel):
+    exchange_id: str | None = None
     question: str = Field(min_length=1)
 
     answer: str = Field(min_length=1)

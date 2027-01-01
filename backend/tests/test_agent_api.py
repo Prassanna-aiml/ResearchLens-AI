@@ -1,7 +1,6 @@
 from unittest.mock import Mock
 
 import pytest
-from fastapi.testclient import TestClient
 from google.genai import errors
 from qdrant_client.http.exceptions import ResponseHandlingException
 
@@ -18,6 +17,9 @@ from app.services.agent_service import (
     ResearchAgentService,
 )
 from app.services.llm_service import LLMGenerationError
+from tests.workspace_client import WorkspaceClient
+
+pytestmark = pytest.mark.usefixtures("signed_in_fixture")
 
 ENDPOINT = "/api/v1/agent/ask"
 QUESTION = "Explain attention."
@@ -35,7 +37,7 @@ def client(service):
     )
 
     try:
-        with TestClient(app) as test_client:
+        with WorkspaceClient(app) as test_client:
             yield test_client
     finally:
         app.dependency_overrides.pop(

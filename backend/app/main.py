@@ -1,12 +1,15 @@
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
 from app.api.router import api_router
 from app.core.config import settings
+from app.core.http_security import ResearchAPIGuard
 from app.core.qdrant import get_qdrant_client
+from app.workspace.store import workspace_store
 
 
 @asynccontextmanager
@@ -15,6 +18,7 @@ async def lifespan(app: FastAPI):
         issues = settings.configuration_errors()
         if issues:
             raise RuntimeError(" ".join(issues))
+    workspace_store().migrate()
     # Provider HTTP debug logs can contain request metadata and URLs.
     for name in ("httpx", "httpcore", "google.genai"):
         logging.getLogger(name).setLevel(logging.WARNING)
@@ -32,22 +36,27 @@ app = FastAPI(
     description=("Multimodal and Agentic RAG-powered Research Intelligence Platform"),
     version=settings.APP_VERSION,
     debug=settings.DEBUG and settings.APP_ENV != "production",
-    docs_url="/docs",
-    redoc_url="/redoc",
+    docs_url=None if settings.APP_ENV == "production" else "/docs",
+    redoc_url=None if settings.APP_ENV == "production" else "/redoc",
+    openapi_url=None if settings.APP_ENV == "production" else "/openapi.json",
 )
 
 
-# Cross-Origin Resource Sharing
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ],
-    allow_credentials=False,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# The web client reaches the API through the same HTTPS origin.
+app.add_middleware(ResearchAPIGuard)
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(request: Request, exc: RequestValidationError):
+    return JSONResponse(
+        status_code=422,
+        content={
+            "detail": [
+                {"loc": entry["loc"], "msg": entry["msg"], "type": entry["type"]}
+                for entry in exc.errors()
+            ]
+        },
+    )
 
 
 # Register versioned API routes

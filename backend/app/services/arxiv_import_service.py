@@ -9,6 +9,7 @@ from app.services.ingestion_provider import (
 from app.services.ingestion_service import (
     DocumentIngestionService,
 )
+from app.workspace.ingestion import ingest_owned
 
 
 class ArxivImportService:
@@ -29,6 +30,8 @@ class ArxivImportService:
         self,
         identifier: str,
         include_visuals: bool = True,
+        *,
+        owner: str | None = None,
     ) -> ArxivImportResponse:
         started_at = perf_counter()
 
@@ -43,15 +46,21 @@ class ArxivImportService:
 
         ingestion_started_at = perf_counter()
 
-        document = ingestion_service.ingest(
-            filename=downloaded.filename,
-            file_bytes=downloaded.content,
-            include_visuals=include_visuals,
-        )
+        arguments = {
+            "filename": downloaded.filename,
+            "file_bytes": downloaded.content,
+            "include_visuals": include_visuals,
+        }
+        if owner is None:
+            document = ingestion_service.ingest(**arguments)
+        else:
+            document = ingest_owned(
+                owner, ingestion_service, arxiv_id=downloaded.arxiv_id, **arguments
+            )
 
         ingestion_time_ms = (perf_counter() - ingestion_started_at) * 1000
 
-        if document.document_id != downloaded.content_sha256:
+        if owner is None and document.document_id != downloaded.content_sha256:
             raise RuntimeError("Imported document identity mismatch.")
 
         return ArxivImportResponse(

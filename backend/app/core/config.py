@@ -1,7 +1,9 @@
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 from urllib.parse import urlsplit
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BASE_DIR = Path(__file__).resolve().parents[2]
@@ -11,13 +13,13 @@ class Settings(BaseSettings):
     # Application settings
     APP_NAME: str = "ResearchLens AI"
     APP_VERSION: str = "0.1.0"
-    APP_ENV: str = "development"
+    APP_ENV: Literal["development", "production", "test"] = "development"
     DEBUG: bool = False
 
     # API settings
     API_V1_PREFIX: str = "/api/v1"
 
-    SESSION_TTL_SECONDS: int = 12 * 3600
+    SESSION_TTL_SECONDS: int = Field(default=12 * 3600, ge=60, le=7 * 86400)
     ALLOW_REGISTRATION: bool = True
 
     # Server settings

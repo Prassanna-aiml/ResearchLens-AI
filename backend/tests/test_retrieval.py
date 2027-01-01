@@ -1,7 +1,6 @@
 from unittest.mock import Mock
 
 import pytest
-from fastapi.testclient import TestClient
 from pydantic import ValidationError
 from qdrant_client import QdrantClient, models
 
@@ -12,6 +11,9 @@ from app.retrieval.semantic_search import (
     SemanticSearchService,
 )
 from app.retrieval.vector_store import VectorStore
+from tests.workspace_client import WorkspaceClient
+
+pytestmark = pytest.mark.usefixtures("signed_in_fixture")
 
 
 @pytest.fixture
@@ -169,7 +171,7 @@ def test_search_endpoint(search_service, monkeypatch):
         lambda: search_service,
     )
 
-    client = TestClient(app)
+    client = WorkspaceClient(app)
 
     response = client.post(
         "/api/v1/search/semantic",
@@ -184,7 +186,7 @@ def test_search_endpoint(search_service, monkeypatch):
 
 
 def test_invalid_search_endpoint():
-    client = TestClient(app)
+    client = WorkspaceClient(app)
 
     response = client.post(
         "/api/v1/search/semantic",

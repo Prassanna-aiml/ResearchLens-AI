@@ -5,6 +5,7 @@ import { Toaster } from "sonner";
 import { queryClient } from "./app/query";
 import Shell from "./components/layout/Shell";
 import { Empty, Pending } from "./components/shared/States";
+import Session from "./features/auth/Session";
 import Overview from "./features/dashboard/Overview";
 import { useWorkspace } from "./stores/workspace";
 const Inspector = lazy(() => import("./features/citations/Inspector"));
@@ -36,20 +37,22 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <Routes>
-          <Route element={<WorkspaceShell />}>
-            <Route index element={<Overview />} />
-            <Route path="library" element={<Library />} />
-            <Route path="discover" element={<Discover />} />
-            <Route path="research" element={<Research />} />
-            <Route path="reader/:id?" element={<Reader />} />
-            <Route path="compare" element={<Compare />} />
-            <Route path="evaluation" element={<Evaluation />} />
+        <Session>
+          <Routes>
+            <Route element={<WorkspaceShell />}>
+              <Route index element={<Overview />} />
+              <Route path="library" element={<Library />} />
+              <Route path="discover" element={<Discover />} />
+              <Route path="research" element={<Research />} />
+              <Route path="reader/:id?" element={<Reader />} />
+              <Route path="compare" element={<Compare />} />
+              <Route path="evaluation" element={<Evaluation />} />
 
-            <Route path="settings" element={<Settings />} />
-            <Route path="*" element={<Empty title="Page unavailable" />} />
-          </Route>
-        </Routes>
+              <Route path="settings" element={<Settings />} />
+              <Route path="*" element={<Empty title="Page unavailable" />} />
+            </Route>
+          </Routes>
+        </Session>
         <Toaster richColors />
       </BrowserRouter>
     </QueryClientProvider>

@@ -23,15 +23,22 @@ export async function request<T>(
   const form = body instanceof FormData;
   const response = await fetch(apiUrl(path), {
     signal,
+    credentials: "same-origin",
     method: body === undefined ? "GET" : "POST",
     headers:
-      body !== undefined && !form
-        ? { "Content-Type": "application/json" }
-        : undefined,
+      body === undefined
+        ? undefined
+        : {
+            "X-ResearchLens-Request": "workspace",
+            ...(!form && { "Content-Type": "application/json" }),
+          },
     body: body === undefined ? undefined : form ? body : JSON.stringify(body),
   });
   const data: unknown = await response.json().catch(() => null);
   if (!response.ok) {
+    if (response.status === 401 && !path.startsWith("/auth/")) {
+      window.dispatchEvent(new Event("researchlens-session-expired"));
+    }
     const detail =
       data && typeof data === "object" && "detail" in data ? data.detail : null;
     throw new ApiError(

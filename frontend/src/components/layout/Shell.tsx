@@ -148,7 +148,7 @@ export default function Shell({ inspector }: { inspector?: ReactNode }) {
             </button>
           ))
         ) : (
-          <p>Answers from this session appear here.</p>
+          <p>Your saved research answers appear here.</p>
         )}
       </div>
     </aside>

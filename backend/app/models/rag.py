@@ -47,6 +47,7 @@ class LLMResult(BaseModel):
 
 
 class RAGResponse(BaseModel):
+    exchange_id: str | None = None
     retrieval_strategy: RetrievalStrategy = "semantic"
 
     question: str

@@ -38,7 +38,12 @@ export default function Research() {
       return ask(mode, input, next.signal);
     },
     onSuccess: (answer, { input, mode }) =>
-      save({ id: crypto.randomUUID(), answer, input, mode }),
+      save({
+        id: answer.exchange_id ?? crypto.randomUUID(),
+        answer,
+        input,
+        mode,
+      }),
   });
   const answer = exchange?.answer;
   const canAsk =

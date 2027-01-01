@@ -2,6 +2,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, File, HTTPException, Path, UploadFile
 from fastapi.responses import FileResponse
+from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedResponse
 from starlette.concurrency import run_in_threadpool
 
 from app.core.config import settings
@@ -21,6 +22,8 @@ from app.services.visual_indexing_provider import (
 from app.services.visual_indexing_service import (
     VisualIndexingService,
 )
+from app.workspace.auth import CurrentUser, require_document
+from app.workspace.ingestion import ingest_owned
 
 router = APIRouter(
     prefix="/documents",
@@ -42,6 +45,7 @@ async def upload_document(
         DocumentIngestionService,
         Depends(get_document_ingestion_service),
     ],
+    user: CurrentUser,
     include_visuals: bool = True,
 ):
     try:
@@ -56,7 +60,9 @@ async def upload_document(
             )
 
         return await run_in_threadpool(
-            ingestion_service.ingest,
+            ingest_owned,
+            user.id,
+            ingestion_service,
             filename=file.filename or "document.pdf",
             file_bytes=file_bytes,
             include_visuals=include_visuals,
@@ -66,14 +72,17 @@ async def upload_document(
     except NoIndexableTextError as exc:
         raise HTTPException(
             status_code=422,
-            detail=str(exc),
+            detail="The uploaded PDF could not be processed.",
         ) from exc
 
     except (DocumentValidationError, PDFParserError) as exc:
         raise HTTPException(
             status_code=400,
-            detail=str(exc),
+            detail="The uploaded PDF could not be processed.",
         ) from exc
+
+    except (ResponseHandlingException, UnexpectedResponse) as exc:
+        raise HTTPException(503, "Vector storage is temporarily unavailable.") from exc
 
     finally:
         await file.close()
@@ -86,8 +95,10 @@ async def upload_document(
 )
 def get_document_pdf(
     document_id: Annotated[str, Path(pattern=r"^[0-9a-f]{64}$")],
+    user: CurrentUser,
 ) -> FileResponse:
     """Serve the original PDF for a local workspace document."""
+    require_document(user, document_id)
     directory = settings.UPLOAD_DIR.resolve()
     pdf = directory / f"{document_id}.pdf"
     if pdf.is_symlink() or not pdf.is_file():
@@ -96,6 +107,7 @@ def get_document_pdf(
     return FileResponse(
         pdf,
         media_type="application/pdf",
+        filename=f"{document_id}.pdf",
         headers={
             "Cache-Control": "private, no-store",
             "X-Content-Type-Options": "nosniff",

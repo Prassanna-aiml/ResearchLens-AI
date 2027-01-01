@@ -2,7 +2,6 @@ from unittest.mock import Mock
 
 import pymupdf
 import pytest
-from fastapi.testclient import TestClient
 from qdrant_client import QdrantClient
 
 from app.main import app
@@ -12,8 +11,11 @@ from app.services.document_service import DocumentService
 from app.services.ingestion_provider import get_document_ingestion_service
 from app.services.ingestion_service import DocumentIngestionService
 from app.services.visual_indexing_provider import get_visual_indexing_service
+from tests.workspace_client import WorkspaceClient
 
-client = TestClient(app)
+pytestmark = pytest.mark.usefixtures("signed_in_fixture")
+
+client = WorkspaceClient(app)
 
 
 @pytest.fixture
@@ -430,7 +432,7 @@ def test_text_indexing_failure_prevents_visual_ingestion(
         lambda: failing_service,
     )
 
-    with TestClient(
+    with WorkspaceClient(
         app,
         raise_server_exceptions=False,
     ) as error_client:

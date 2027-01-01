@@ -12,6 +12,8 @@ from app.models.rag import RAGRequest, RAGResponse
 from app.services.llm_service import LLMGenerationError
 from app.services.rag_provider import get_rag_service
 from app.services.rag_service import RAGService
+from app.workspace.auth import CurrentUser, scope_request
+from app.workspace.history import save_answer
 
 router = APIRouter(
     prefix="/rag",
@@ -25,10 +27,13 @@ router = APIRouter(
 )
 async def ask_question(
     request: RAGRequest,
+    user: CurrentUser,
     service: Annotated[RAGService, Depends(get_rag_service)],
 ):
+    request = await run_in_threadpool(scope_request, user, request)
     try:
-        return await run_in_threadpool(service.ask, request)
+        answer = await run_in_threadpool(service.ask, request)
+        return await run_in_threadpool(save_answer, user, request, "text", answer)
 
     except errors.APIError as exc:
         if exc.code == 429:

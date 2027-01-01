@@ -2,7 +2,6 @@ import runpy
 from unittest.mock import Mock
 
 import pytest
-from fastapi.testclient import TestClient
 
 from app.comparison.context_builder import ComparisonContextError
 from app.comparison.document_resolver import (
@@ -18,6 +17,9 @@ from app.comparison.paper_retrieval import ComparisonRetrievalError
 from app.main import app
 from app.models.comparison import ComparisonRequest
 from app.services.comparison_provider import get_comparison_service
+from tests.workspace_client import WorkspaceClient
+
+pytestmark = pytest.mark.usefixtures("signed_in_fixture")
 
 helpers = runpy.run_path("tests/test_comparison_service.py")
 
@@ -50,7 +52,7 @@ def client(service):
     app.dependency_overrides[get_comparison_service] = lambda: service
 
     try:
-        with TestClient(app) as test_client:
+        with WorkspaceClient(app) as test_client:
             yield test_client
     finally:
         app.dependency_overrides.clear()

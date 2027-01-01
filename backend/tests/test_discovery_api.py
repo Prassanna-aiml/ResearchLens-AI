@@ -1,7 +1,6 @@
 from unittest.mock import Mock
 
 import pytest
-from fastapi.testclient import TestClient
 from qdrant_client.http.exceptions import ResponseHandlingException
 
 from app.discovery.arxiv_client import (
@@ -38,6 +37,9 @@ from app.services.discovery_provider import (
 )
 from app.services.document_service import DocumentValidationError
 from app.services.ingestion_service import NoIndexableTextError
+from tests.workspace_client import WorkspaceClient
+
+pytestmark = pytest.mark.usefixtures("signed_in_fixture")
 
 SEARCH_URL = "/api/v1/research/search"
 IMPORT_URL = "/api/v1/research/import"
@@ -138,7 +140,7 @@ def client(services, monkeypatch):
     app.dependency_overrides[get_arxiv_import_service] = lambda: importer
 
     try:
-        with TestClient(
+        with WorkspaceClient(
             app,
             raise_server_exceptions=False,
         ) as test_client:
@@ -353,6 +355,7 @@ def test_successful_import(client, services):
     importer.import_paper.assert_called_once_with(
         identifier=PAPER_ID,
         include_visuals=True,
+        owner="api-fixture-user",
     )
 
     discovery.search.assert_not_called()
@@ -385,6 +388,7 @@ def test_import_identifier_normalization(
     importer.import_paper.assert_called_once_with(
         identifier=PAPER_ID,
         include_visuals=True,
+        owner="api-fixture-user",
     )
 
 
@@ -404,6 +408,7 @@ def test_text_only_import(client, services):
     importer.import_paper.assert_called_once_with(
         identifier=PAPER_ID,
         include_visuals=False,
+        owner="api-fixture-user",
     )
 
 

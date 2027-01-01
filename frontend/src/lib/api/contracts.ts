@@ -50,6 +50,7 @@ const visualSource = z.object({
 });
 const source = z.union([visualSource, textSource]);
 const answer = z.object({
+  exchange_id: z.string().nullish(),
   question: z.string(),
   answer: z.string(),
   status: z.string(),

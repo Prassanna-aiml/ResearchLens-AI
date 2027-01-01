@@ -26,6 +26,8 @@ from app.services.comparison_service import ComparisonService
 
 logger = logging.getLogger(__name__)
 
+from app.workspace.auth import CurrentUser, scope_request
+
 router = APIRouter(
     prefix="/research",
     tags=["Research Comparison"],
@@ -38,11 +40,13 @@ router = APIRouter(
 )
 async def compare_research_papers(
     request: ComparisonRequest,
+    user: CurrentUser,
     service: Annotated[
         ComparisonService,
         Depends(get_comparison_service),
     ],
 ):
+    request = await run_in_threadpool(scope_request, user, request)
     try:
         return await run_in_threadpool(
             service.compare,

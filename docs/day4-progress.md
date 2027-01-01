@@ -1,6 +1,6 @@
 # Day 4 production engineering
 
-**Current phase** — Phase 2 storage foundation verified. Phase 3 account isolation and UI integration are next.
+**Current phase** — Phase 3 authentication and isolation verified locally. Phase 4 feasibility is next.
 
 **Baseline** — Clean `main` and local `origin/main` matched Day 3 closure at `4f8902289fd614b886a58aa676db34c6a993937f`. Local Git evidence does not verify GitHub independently. Day 1 and Day 2 implementation history is recorded in Git and the architecture and feature guides. [Day 3 verification](day3-progress.md) · [Live results](day3-live-acceptance.md) · [Architecture](architecture.md)
 
@@ -55,3 +55,11 @@ Run `git status --short --branch` and `git log -5 --oneline`. The Phase 0 commit
 - Private ingestion reserves an owner-specific ID and publishes metadata only after indexing. Identical PDFs submitted by two owners receive independent IDs. Retrying a failed reservation reuses its ID and upserts its vector points. PDF writes use temporary files and atomic replacement. Existing PDFs and vectors remain untouched. Users can re-upload originals from the legacy storage directory into their account.
 - Targeted storage, upload and ingestion suite passed 39 tests and six warnings. The new storage test reopened the database, verified failed ingestion recovery and confirmed two independent catalogs and exchange histories. The authenticated API and browser wiring follow in Phase 3.
 - Safe hard deletion and orphan cleanup are pending. Failed rows stay hidden and are recoverable by re-uploading their inputs.
+
+## Phase 3 authentication, access control and browser persistence
+
+- Added application-managed passwords with salted scrypt, revocable opaque sessions stored as digests, expiry, same-origin mutation verification, HttpOnly cookie delivery and Secure cookies in production. React restores the session and fetches the user's catalog and latest 100 exchanges. Theme remains a browser preference. Active paper selection is temporary.
+- Catalog, metadata, PDF ranges and visual paths require owner access. API retrieval fills an omitted filter with the user's ready document IDs and rejects foreign IDs before running the pipeline. Text, multimodal and agent answers are saved server-side with citations. arXiv imports use owner-scoped ingestion.
+- Added body and upload limits, request upload deadline, two concurrent API mutations, IP throttling, sanitized validation and API failures, bounded text indexing and a 20-ready-document workspace limit. These are single-process controls intended for a small deployment.
+- Targeted backend suite passed 225 tests with six warnings. The local integration used two real independent accounts, SQLite, the cached embedding model, durable local Qdrant and private PDF byte ranges through a restart. Seven Vitest and four mocked Playwright tests passed. TypeScript, Oxlint and the frontend production build passed. The PDF viewer bundle still raises Vite's size warning.
+- Application access controls protect the stored workspace. Google may use unpaid Gemini API inputs and outputs for improvement and human review. Send only material appropriate for those terms. Qdrant Cloud receives text and visual metadata along with vectors. [Gemini API terms](https://aistudio.google.com/docs/terms#data-use-unpaid)

@@ -1,7 +1,6 @@
 from unittest.mock import Mock
 
 import pytest
-from fastapi.testclient import TestClient
 
 from app.api.routes.multimodal_rag import (
     get_multimodal_rag_service,
@@ -10,6 +9,9 @@ from app.main import app
 from app.models.multimodal_response import MultimodalRAGResponse
 from app.multimodal.asset_store import VisualStorageError
 from app.services.llm_service import LLMGenerationError
+from tests.workspace_client import WorkspaceClient
+
+pytestmark = pytest.mark.usefixtures("signed_in_fixture")
 
 ENDPOINT = "/api/v1/rag/multimodal/ask"
 
@@ -52,7 +54,7 @@ def api_dependencies():
     ] = lambda: service
 
     try:
-        with TestClient(app) as client:
+        with WorkspaceClient(app) as client:
             yield client, service
     finally:
         app.dependency_overrides.pop(

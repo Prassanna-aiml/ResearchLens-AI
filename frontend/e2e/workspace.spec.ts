@@ -11,6 +11,16 @@ import {
   second,
 } from "./fixtures.ts";
 
+const account = { id: "fixture", username: "researcher" };
+test.beforeEach(async ({ page }) => {
+  await page.route("**/api/v1/auth/session", (route) =>
+    route.fulfill({ json: account }),
+  );
+  await page.route("**/api/v1/workspace/*", (route) =>
+    route.fulfill({ json: [] }),
+  );
+});
+
 test("uploads, discovers, researches and compares via mocked APIs", async ({
   page,
 }) => {
@@ -22,6 +32,8 @@ test("uploads, discovers, researches and compares via mocked APIs", async ({
   let importCount = 0;
   await page.route("**/api/v1/**", async (route) => {
     const path = new URL(route.request().url()).pathname.replace("/api/v1", "");
+    if (path === "/auth/session" || path.startsWith("/workspace/"))
+      return route.fallback();
     if (path === "/health")
       return route.fulfill({
         json: { status: "healthy", service: "ResearchLens AI", version: "1" },
@@ -314,6 +326,9 @@ test("mobile navigation, keyboard access, theme persistence and layout", async (
     route.fulfill({ status: 503, json: {} }),
   );
   await page.goto("/");
+  await expect(
+    page.getByRole("link", { name: "Skip to content" }),
+  ).toBeAttached();
   await page.keyboard.press("Tab");
   await expect(
     page.getByRole("link", { name: "Skip to content" }),

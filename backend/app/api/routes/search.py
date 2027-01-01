@@ -12,6 +12,7 @@ from app.models.retrieval import (
 from app.retrieval.semantic_search import (
     SemanticSearchService,
 )
+from app.workspace.auth import CurrentUser, scope_request
 
 router = APIRouter(
     prefix="/search",
@@ -25,7 +26,9 @@ router = APIRouter(
 )
 async def semantic_search(
     request: SearchRequest,
+    user: CurrentUser,
 ):
+    request = await run_in_threadpool(scope_request, user, request)
     try:
         return await run_in_threadpool(lambda: SemanticSearchService().search(request))
 
