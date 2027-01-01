@@ -1,6 +1,6 @@
 # Day 4 production engineering
 
-**Current phase** — Phase 3 authentication and isolation verified locally. Phase 4 feasibility is next.
+**Current phase** — Phase 4 feasibility reviewed. Phase 5 public deployment is blocked. Phase 6 local acceptance is in progress.
 
 **Baseline** — Clean `main` and local `origin/main` matched Day 3 closure at `4f8902289fd614b886a58aa676db34c6a993937f`. Local Git evidence does not verify GitHub independently. Day 1 and Day 2 implementation history is recorded in Git and the architecture and feature guides. [Day 3 verification](day3-progress.md) · [Live results](day3-live-acceptance.md) · [Architecture](architecture.md)
 
@@ -63,3 +63,10 @@ Run `git status --short --branch` and `git log -5 --oneline`. The Phase 0 commit
 - Added body and upload limits, request upload deadline, two concurrent API mutations, IP throttling, sanitized validation and API failures, bounded text indexing and a 20-ready-document workspace limit. These are single-process controls intended for a small deployment.
 - Targeted backend suite passed 225 tests with six warnings. The local integration used two real independent accounts, SQLite, the cached embedding model, durable local Qdrant and private PDF byte ranges through a restart. Seven Vitest and four mocked Playwright tests passed. TypeScript, Oxlint and the frontend production build passed. The PDF viewer bundle still raises Vite's size warning.
 - Application access controls protect the stored workspace. Google may use unpaid Gemini API inputs and outputs for improvement and human review. Send only material appropriate for those terms. Qdrant Cloud receives text and visual metadata along with vectors. [Gemini API terms](https://aistudio.google.com/docs/terms#data-use-unpaid)
+
+## Phase 4 deployment feasibility
+
+- **Public gate BLOCKED.** Render's free instance is below measured RSS and uses ephemeral disk. New Hugging Face compute Spaces require a paid plan. Static hosting can serve the frontend but leaves the full backend and durable storage unresolved. Oracle A1 is technically plausible for an existing eligible tenancy, which was not established. No provider account, resource, trial or billing arrangement was created.
+- Added a CPU backend Dockerfile, a frontend build and Caddy image, a restricted Docker build context, a workspace volume, an interactive account provisioning command and same-origin loopback HTTPS routing. The production configuration closes public registration and leaves the backend port unpublished.
+- Verified Compose YAML parsed and checked the provisioning CLI and Ruff. A Docker or Podman runtime was not available. Linux image build, runtime startup, TLS and resource validation are pending. The frontend production bundle built locally.
+- Skipped Phase 5 public deployment under the mandatory gate. Continue Phase 6 with live loopback workflow acceptance, dependency checks and full regression. [Deployment decision and setup](deployment.md)

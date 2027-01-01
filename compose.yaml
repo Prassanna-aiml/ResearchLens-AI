@@ -1,0 +1,35 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file: backend/.env
+    environment:
+      APP_ENV: production
+      DEBUG: "false"
+      ALLOW_REGISTRATION: "false"
+      WORKSPACE_DB: /var/lib/researchlens/workspace.sqlite3
+      UPLOAD_DIR: /var/lib/researchlens/uploads
+      EMBEDDING_DEVICE: cpu
+      RERANKER_DEVICE: cpu
+    volumes:
+      - workspace:/var/lib/researchlens
+    init: true
+    stop_grace_period: 125s
+    restart: unless-stopped
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "127.0.0.1:8443:443"
+    depends_on:
+      backend:
+        condition: service_healthy
+    volumes:
+      - tls:/data
+    restart: unless-stopped
+
+volumes:
+  workspace:
+  tls:
