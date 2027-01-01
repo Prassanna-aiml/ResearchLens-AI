@@ -17,6 +17,9 @@ class Settings(BaseSettings):
     # API settings
     API_V1_PREFIX: str = "/api/v1"
 
+    SESSION_TTL_SECONDS: int = 12 * 3600
+    ALLOW_REGISTRATION: bool = True
+
     # Server settings
     HOST: str = "127.0.0.1"
     PORT: int = 8000
@@ -33,6 +36,7 @@ class Settings(BaseSettings):
     # Document ingestion settings
     MAX_UPLOAD_SIZE_MB: int = 25
     MAX_PDF_PAGES: int = 300
+    WORKSPACE_DB: Path = BASE_DIR / "storage" / "workspace.sqlite3"
     UPLOAD_DIR: Path = BASE_DIR / "storage" / "uploads"
 
     # Embedding and chunking settings

@@ -1,5 +1,6 @@
 import hashlib
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 from app.core.config import settings
 from app.ingestion.pdf_parser import PDFParser
@@ -13,7 +14,7 @@ class DocumentValidationError(Exception):
 class DocumentService:
     def __init__(self, upload_dir: Path | None = None):
         self.upload_dir = upload_dir or settings.UPLOAD_DIR
-        self.upload_dir.mkdir(parents=True, exist_ok=True)
+        self.upload_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.parser = PDFParser()
 
     def validate_document(
@@ -44,10 +45,16 @@ class DocumentService:
         self,
         filename: str,
         file_bytes: bytes,
+        *,
+        document_id: str | None = None,
     ) -> tuple[ParsedDocument, bool]:
         self.validate_document(filename, file_bytes)
 
-        document_id = self.generate_document_id(file_bytes)
+        document_id = document_id or self.generate_document_id(file_bytes)
+        if len(document_id) != 64 or any(
+            c not in "0123456789abcdef" for c in document_id
+        ):
+            raise DocumentValidationError("Invalid document identifier.")
 
         file_path = self.upload_dir / f"{document_id}.pdf"
 
@@ -60,6 +67,13 @@ class DocumentService:
         )
 
         if not duplicate:
-            file_path.write_bytes(file_bytes)
+            with NamedTemporaryFile(dir=self.upload_dir, delete=False) as output:
+                temporary_path = Path(output.name)
+                try:
+                    output.write(file_bytes)
+                    output.close()
+                    temporary_path.replace(file_path)
+                finally:
+                    temporary_path.unlink(missing_ok=True)
 
         return parsed_document, duplicate

@@ -1,6 +1,6 @@
 # Day 4 production engineering
 
-**Current phase** — Phase 1 verified. Phase 2 persistence is next.
+**Current phase** — Phase 2 storage foundation verified. Phase 3 account isolation and UI integration are next.
 
 **Baseline** — Clean `main` and local `origin/main` matched Day 3 closure at `4f8902289fd614b886a58aa676db34c6a993937f`. Local Git evidence does not verify GitHub independently. Day 1 and Day 2 implementation history is recorded in Git and the architecture and feature guides. [Day 3 verification](day3-progress.md) · [Live results](day3-live-acceptance.md) · [Architecture](architecture.md)
 
@@ -48,3 +48,10 @@ Run `git status --short --branch` and `git log -5 --oneline`. The Phase 0 commit
 - Offline CPU smoke run measured 2.02 s through embedding model initialization, 0.07 s for one embedding, 0.03 s for cross-encoder load, 0.07 s for two pairs and 640 MiB process peak RSS on macOS. Both models used their existing cache. This is a lower bound under a small workload and is not Linux container sizing.
 - Targeted backend suite passed 12 tests with five PyMuPDF warnings. Ruff passed on changed files. PyTorch aborts under the default macOS sandbox and ran successfully through approved local execution.
 - Phase 1 adds configuration validation, static readiness, managed-client cleanup, HTTPS validation for the cloud endpoint, a persistent local Qdrant option, and bounded transient Gemini retry. Existing quota responses remain immediate.
+
+## Phase 2 persistence foundation
+
+- Added versioned SQLite storage for users, session digests, document ownership and ingestion status, catalog metadata, and research exchanges. A durable local volume hosts SQLite, uploaded PDFs, visual manifests and optionally the local Qdrant index. A future multi-instance service needs shared PostgreSQL and private object storage.
+- Private ingestion reserves an owner-specific ID and publishes metadata only after indexing. Identical PDFs submitted by two owners receive independent IDs. Retrying a failed reservation reuses its ID and upserts its vector points. PDF writes use temporary files and atomic replacement. Existing PDFs and vectors remain untouched. Users can re-upload originals from the legacy storage directory into their account.
+- Targeted storage, upload and ingestion suite passed 39 tests and six warnings. The new storage test reopened the database, verified failed ingestion recovery and confirmed two independent catalogs and exchange histories. The authenticated API and browser wiring follow in Phase 3.
+- Safe hard deletion and orphan cleanup are pending. Failed rows stay hidden and are recoverable by re-uploading their inputs.

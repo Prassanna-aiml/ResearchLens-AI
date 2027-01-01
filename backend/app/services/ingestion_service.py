@@ -42,10 +42,14 @@ class DocumentIngestionService:
         file_bytes: bytes,
         include_visuals: bool = True,
         visual_service_override: VisualIndexingService | None = None,
+        *,
+        document_id: str | None = None,
     ) -> DocumentUploadResponse:
+        identity = {"document_id": document_id} if document_id else {}
         parsed_document, duplicate = self.document_service.ingest_document(
             filename,
             file_bytes,
+            **identity,
         )
 
         chunker = self._chunker if self._chunker is not None else DocumentChunker()
