@@ -1,6 +1,6 @@
 # Day 4 production engineering
 
-**Current phase** — Phases 0–4 and local Phase 6 verification complete. Phase 5 and deployed Phase 6 acceptance are blocked.
+**Current phase** — Final local-first verification complete. GitHub synchronization awaits owner approval. Public deployment is deferred.
 
 **Baseline** — Clean `main` and local `origin/main` matched Day 3 closure at `4f8902289fd614b886a58aa676db34c6a993937f`. Local Git evidence does not verify GitHub independently. Day 1 and Day 2 implementation history is recorded in Git and the architecture and feature guides. [Day 3 verification](day3-progress.md) · [Live results](day3-live-acceptance.md) · [Architecture](architecture.md)
 
@@ -130,8 +130,94 @@ PLAYWRIGHT_CHANNEL=chrome npm run test:e2e -- e2e/local-acceptance.spec.ts
 | 6 local acceptance and fixes | `7223167` |
 | Latest local commit | Documentation and screenshot commit containing this table |
 
-### Resume from closure
+### Previous Day 4 handoff
 
 - Run `git status --short --branch` and `git log --oneline 4f89022..HEAD`. The final documentation commit is the commit recording this closure. Day 4 commits are local and require explicit push approval.
 - Confirm the existing Gemini project is on unpaid quota in AI Studio without sharing secrets. Use only public or non-sensitive fixtures for the remaining live text, multimodal, agent and comparison requests. Capture the comparison's per-dimension evidence audit if it remains partial.
 - If the owner supplies an eligible host and approves publication, validate the production Linux build and private HTTPS configuration first. Verify providers, browser authentication, persistence and the live acceptance matrix on that host. Use the provider's secret manager. Do not enable billing or a paid trial.
+
+## Final local acceptance and closure
+
+Local-first delivery is the release objective. The owner confirmed the existing Gemini project is on the Free tier with billing disabled. Public deployment is deferred. The acceptance browser used the production frontend bundle, its same-origin proxy, a real signed-in backend and the existing Qdrant Cloud configuration. It imported only two public papers into an isolated fixture account.
+
+### Live generation evidence
+
+| Workflow | Local result with Gemini 3.5 Flash-Lite |
+|---|---|
+| Text RAG | Answered six encoder layers. Sources 1 and 3 opened page 3 of *Attention Is All You Need*. The browser rendered the cited PDF and exercised page and zoom controls. |
+| Multimodal RAG | Answered that decoder attention connects to the encoder output. Source 6 was the actual Figure 1 on page 3 and the image loaded from the private visual endpoint. |
+| Agent | A first attempt safely rejected invalid citations. After clarifying the source-marker instruction and narrowing the question to the Optimizer section, the agent identified Adam with source 2 on page 7. Its real trace reported classification, `text_rag` execution, successful evidence assessment, and finalization in one attempt. |
+| Comparison | The initial generation was rejected by citation validation. On the follow-up, both papers had supported findings for architecture and experimental results, with seven paper-owned citations. The backend returned `partial` because architecture was `partially_comparable` and the reported experiments were `not_comparable`. |
+| Persistence | A later run reopened the same SQLite database after a backend restart and used the browser's research history to restore all four successful responses and their source controls after reload. The replay used the real saved responses and made zero additional generation calls. |
+
+Six browser generation requests were submitted across the two live passes. Text and multimodal were each submitted once. Agent and comparison were each submitted a second time after the citation handling changes. No live quota error was observed. The browser regression separately exercised a quota response, explicit retry, and cancellation.
+
+The valid comparison retrieved 10 chunks from each paper. It retained eight Transformer chunks and six BERT chunks in context, with three and four cited respectively. Both papers had findings; the remaining restriction was scientific comparability. Translation and parsing results and BERT's language-understanding results use different tasks and evaluation setups. The exact cause of the earlier Day 3 partial remains unknown. The rejected first request in this session returned an aggregate citation-validation failure without a reason code. Complete reordered dimensions and findings are now canonicalized before validation, while incomplete coverage, unavailable sources and cross-paper citations remain rejection cases. Validation logs now record reason categories without raw responses.
+
+### Final requirements traceability
+
+| Capability | Status | Verification |
+|---|---|---|
+| Registration, login, logout, expiry and restoration | VERIFIED LOCAL | Day 4 two-account integration plus final signed-in browser runs and the application-backed reload. |
+| PDF upload, duplicate handling, metadata, and private byte ranges | VERIFIED LOCAL | Day 4 real PDF integration, final reader and library regressions, and the live cited PDF. |
+| Persistent owner-scoped library and research history | VERIFIED LOCAL | Real SQLite and Qdrant workspace plus four saved exchange types reopened after restart. |
+| arXiv search and import | VERIFIED LOCAL | Day 4 live search and import. The final acceptance imported the Transformer and BERT by exact ID, and the browser regression exercised category, sort, abstract, original link, paging and import controls. |
+| Text, sparse, hybrid, section-aware retrieval and reranking | VERIFIED LOCAL | Existing regression and evaluation evidence, live Qdrant retrieval and live reranked generation. |
+| Grounded answers, citation navigation, math and abstention | VERIFIED LOCAL | Live citations and PDF navigation, math-rendering unit test, and prior real no-evidence abstention. |
+| Figure and table handling and multimodal generation | VERIFIED LOCAL | Existing table extraction coverage and live page-3 Figure 1 image and multimodal answer. |
+| Agentic research and execution event reports | VERIFIED LOCAL | Live Adam answer, actual trace, and targeted agent regression. |
+| Paper comparison and limited evidence | VERIFIED LOCAL | Live partial comparison with validated findings for both papers and cited evidence after reload. |
+| Evaluation dashboard | VERIFIED LOCAL | Production build from committed artifacts, frontend benchmark checks and review of the sample context. |
+| Controls, responsive workspace and preferences | VERIFIED LOCAL | Control review across all routes and dialogs. The browser checks covered search, selection, pagination, upload, forms, retry, cancellation, citation preview, PDF controls, panels, themes and settings. Earlier Day 4 results cover additional layout widths. |
+| One-command startup and provider checks | VERIFIED LOCAL | Launcher smoke checks cover configuration, readiness, occupied ports, startup and stop, and workspace retention. |
+| Document deletion | UNAVAILABLE | Deliberately omitted from the UI. A safe implementation would need a recoverable workflow spanning SQLite, vector indexes and files. |
+| Public deployment and remote performance | DEFERRED | Outside the local release. No deployed acceptance was performed. |
+
+### Closure regression
+
+- Targeted backend pytest passed **459 tests**, with six existing PyMuPDF and local Qdrant warnings. Ruff passed across the backend. The final resumed review ran the complete suite again. See the results below.
+- The macOS launcher passed provider metadata readiness, a malformed-settings check with redacted output, occupied-port handling, startup from another directory, proxy readiness, Ctrl+C shutdown, and workspace retention across two launches. The port collision test left the independent listener reachable.
+- Frontend TypeScript, Oxlint, Prettier and the production build passed. Seven Vitest tests and five deterministic Playwright tests passed. The separate Playwright replay of actual saved Gemini responses passed after restart and reload. The existing PDF viewer chunk-size warning remains.
+- The final Git audit found no credential matches or unintended private files. Package manifests and lockfiles were unchanged during final local acceptance.
+
+See the [interview guide and startup procedure](interview-demo.md). For the next session, run `git status --short --branch` and `git log --oneline 8b9e5a0..HEAD`. Push only after the owner approves synchronization.
+
+## Resumed closure verification
+
+The working tree at resumption was based on `8b9e5a0`. It contained the uncommitted launcher, provider probe, comparison persistence and citation handling, PDF page retention, browser tests and documentation. The isolated acceptance database still contained the two public papers, the two rejected generations and all four successful results. The production frontend replay reopened all four saved responses and citations after backend restart. It issued no Gemini requests.
+
+| Check | Final result |
+|---|---|
+| Full backend pytest | 3,552 passed, eight warnings, zero failures and zero skips. Warnings were PyMuPDF SWIG deprecations and local Qdrant payload indexing. |
+| Backend lint and dependencies | Full Ruff and pip check passed. OSV returned zero known issues across 112 Python pins. |
+| Frontend build and unit checks | TypeScript, Oxlint, Prettier and the production build passed. Seven Vitest tests passed. The lazy PDF viewer still triggers the Vite bundle-size warning. |
+| npm advisory audit | Zero known vulnerabilities from the npm registry. |
+| Deterministic Playwright | Six passed. All eight routes opened at 320, 390, 768 and 1440 px without document-level horizontal overflow. |
+| Live arXiv availability | Earlier live search and import passed, and the two public imports remain in the saved fixture. A fresh search in the resumed session returned 429. It was not retried. |
+| Saved live AI verification | One opt-in Playwright test replayed text, Figure 1, the agent trace and the partial comparison against the real signed-in backend. |
+| Fresh private workspace verification | One opt-in Playwright test passed with arXiv explicitly omitted after the rate limit. It verified two accounts, duplicate upload, catalog reload, PDF rendering and byte ranges, cross-user denial and logout. |
+| Launcher verification | The provider preflight passed. A fresh launch from outside the repo printed a working URL. A separate listening process survived the collision test, and Ctrl+C stopped both launcher services while preserving SQLite. |
+| Git audit | Reviewed earlier Day 4 commit blobs and pending changes. Found no configured credentials, recognized token patterns or private data paths. |
+| Provider readiness | Gemini model metadata and Qdrant collection dimensions passed using the recovered launcher. |
+
+Use `RESEARCHLENS_SKIP_ARXIV=1` with the opt-in local browser test when the arXiv endpoint is rate-limited. The test still exercises accounts, upload and duplicate handling, PDF ranges, isolation and sign-out.
+
+### Screenshots
+
+The comparison and multimodal screenshots show saved actual results from public papers. The mobile evaluation screenshot shows the released dashboard and its recorded benchmark.
+
+- [Transformer and BERT with paper-specific evidence](images/final-comparison.png)
+- [Figure 1 in the evidence inspector](images/final-multimodal.png)
+- [Dark mobile evaluation dashboard](images/final-mobile-evaluation.png)
+
+### Deletion and deployment
+
+Deletion remains unavailable after review. The SQLite catalog, local files, Qdrant text and visual indexes, and saved answers have separate lifecycles. A safely recoverable operation needs an owner-checked tombstone, resumable external index cleanup, consistent treatment of excerpts already saved in research history, and restart tests at each failure point. No deletion controls are displayed.
+
+Vercel Hobby is the preferred static frontend if an eligible backend is later approved. Render and Koyeb free compute fall below the measured 640 MiB CPU model probe. New Hugging Face compute Spaces require a paid plan. Oracle A1 is plausible on an eligible existing tenancy, with capacity and runtime acceptance still unresolved. The tested release uses the Mac, a same-origin loopback proxy, SQLite and local files, and the existing Qdrant and Gemini configuration. [Verified provider constraints](deployment.md)
+
+### Closure commits
+
+- `4ae16c7` finishes comparison history, preserves PDF page state and adds final verification.
+- `9c47df0` adds the tested Mac launcher and provider preflight.
+- The documentation commit containing this section closes local acceptance and records the screenshots. Run `git log -3 --oneline` to resolve its SHA. GitHub synchronization still requires owner approval.

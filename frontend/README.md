@@ -6,28 +6,16 @@ The final UI pass organized the overview around the next research action and ref
 
 ## Start the workspace
 
-Use the existing Python 3.11 environment at `backend/researchai`. Leave the backend's existing environment settings in place. Start both commands from the repository root in separate terminals.
+From the repository root run `./scripts/start-local.sh`. The launcher builds the frontend and starts the existing Python 3.11 backend at `backend/researchai`. It verifies the proxied API and prints the browser URL. Use `./scripts/start-local.sh --check-providers` to check provider metadata without generation.
 
-```bash
-cd backend
-researchai/bin/python -c 'import sys; print(sys.executable, sys.version.split()[0]); assert sys.prefix != sys.base_prefix'
-researchai/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
-```
-
-```bash
-cd frontend
-npm ci
-npm run dev -- --host 127.0.0.1 --port 5173
-```
-
-Use Node.js 22.24.0 and npm 10.9.9. Open [the workspace](http://127.0.0.1:5173). Vite forwards `/api/v1` to `http://127.0.0.1:8000`. Set the server-side `BACKEND_PROXY_TARGET` if your backend listens elsewhere. The application uses `/api/v1` by default. `VITE_API_BASE_PATH` supports a same-origin deployment with a different API mount. The host must route that path to FastAPI. Keep all provider credentials and service settings in the backend.
+For frontend development with hot reload, start the backend separately and run `npm run dev -- --host 127.0.0.1 --port 5173` from `frontend/`. The Vite proxy uses `http://127.0.0.1:8000` by default. Set `BACKEND_PROXY_TARGET` to match the local backend if you use a different port. [Interview and startup guide](../docs/interview-demo.md)
 
 ## Architecture
 
 - `src/app` and `src/components/layout` own the router, query cache, responsive panel layout, and route error recovery. CSS theme tokens and system font fallbacks keep the app usable offline.
 - `src/lib/api` centralizes HTTP behavior and validates consumed FastAPI fields with Zod. TanStack Query caches health, discovery and visual manifest requests, cancels outdated reads, and keeps upload, import and generation under explicit user control.
 - `src/features` contains the workspace tools. Research, comparison, evaluation, the inspector and PDF.js load on demand. Markdown disables raw HTML and remote image rendering. Citation controls are generated for IDs in the response's source registry.
-- `src/stores/workspace.ts` persists theme in the browser. The authenticated FastAPI catalog and research history hydrate the workspace after sign-in. Paper selection and the active evidence view are temporary. Answers are saved by FastAPI with their citations. The displayed agent trace comes from the final backend response.
+- `src/stores/workspace.ts` persists theme in the browser. The authenticated FastAPI catalog and research history hydrate the workspace after sign-in. Paper selection and the active evidence view are temporary. Text, multimodal and agent answers and paper comparisons are saved by FastAPI with their citations. The displayed agent trace comes from the final backend response.
 - FastAPI serves stored PDFs by document ID with support for byte ranges. Text is selectable in PDFs with a text layer. Citations navigate to the returned page, with the evidence excerpt shown separately. Figures and tables display from the backend's visual manifest and image endpoints.
 
 ## Evaluation
@@ -60,7 +48,7 @@ PLAYWRIGHT_CHANNEL=chrome npm run test:e2e
 npm run preview
 ```
 
-The browser suite serves the production bundle and mocks API responses for deterministic workflows. An installed Google Chrome works with the command above. For Playwright-managed Chromium, install it with `npx playwright install chromium` and run `npm run test:e2e`. See the [Day 3 progress and verification record](../docs/day3-progress.md) for the distinction between mocked tests and live services.
+The deterministic browser suite serves the production bundle and covers all eight routes at phone, tablet and desktop widths. Separate opt-in tests exercise a real local backend and replay saved provider results. See the [final local acceptance record](../docs/day4-progress.md#resumed-closure-verification). An installed Google Chrome works with the command above. For Playwright-managed Chromium, install it with `npx playwright install chromium` and run `npm run test:e2e`. See the [Day 3 progress and verification record](../docs/day3-progress.md) for the distinction between mocked tests and live services.
 
 The separate [live acceptance run](../docs/day3-live-acceptance.md) used Qdrant Cloud, Gemini, and arXiv. It covered upload and duplicate handling, citation-to-PDF navigation, real visual evidence, agent execution, and a partial two-paper comparison.
 

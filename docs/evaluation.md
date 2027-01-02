@@ -401,3 +401,7 @@ Generate reports offline:
 - [Benchmark dataset](../evaluation/datasets/research_benchmark_v1.json)
 - [Raw benchmark results](../evaluation/results/)
 - [Evaluation figures](../evaluation/reports/figures/)
+
+## Final local acceptance
+
+The production frontend displayed the committed benchmark results during final browser acceptance. The local two-paper live comparison verified the research workflow with fresh provider evidence. It was not a new benchmark run and does not alter the recorded metrics. [Benchmark report](../evaluation/reports/evaluation_report_v1.md) · [Live acceptance](day4-progress.md#live-generation-evidence)

@@ -10,7 +10,7 @@ Generation (RAG).
 
 ## Project Status
 
-Day 4 adds signed-in workspaces, persistent catalogs and research history, and a private self-hosting configuration. Public deployment remains blocked by the zero-cost hosting and approval gate. See the [verification record](docs/day4-progress.md) and [deployment decision](docs/deployment.md).
+Local-first delivery is verified. It includes signed-in workspaces, persistent catalogs and research history, and a one-command local launcher. Final acceptance exercised real Gemini text, multimodal, agent and comparison workflows and restored their citations after restart. Public deployment is deferred. [Final verification record](docs/day4-progress.md#final-local-acceptance-and-closure)
 
 ## Implemented Features
 
@@ -73,7 +73,7 @@ The frontend uses React 19, TypeScript, Vite, Tailwind CSS 4, React Router, TanS
 
 The final interface refinement clarified the overview and sidebar, centered the research composer on the question, and improved answer typography, evidence navigation, benchmark charts, and mobile controls.
 
-The [Day 4 local library](docs/images/day4-local-library.png) shows a public arXiv import in a signed-in workspace. Day 3 captures show the [light overview](docs/images/day3-overview.png) and [dark evaluation dashboard](docs/images/day3-evaluation.png).
+Final local captures show [multimodal research](docs/images/final-multimodal.png), [paper comparison](docs/images/final-comparison.png), and [mobile evaluation](docs/images/final-mobile-evaluation.png). The [local library](docs/images/day4-local-library.png) shows a public arXiv import. Day 3 captures show the [light overview](docs/images/day3-overview.png) and [dark evaluation dashboard](docs/images/day3-evaluation.png).
 
 ## Workspace Architecture
 
@@ -97,23 +97,15 @@ Registration and login issue an expiring HTTP-only session cookie. The server st
 
 Use Node.js 22.24.0, npm 10.9.9, and the existing Python 3.11 interpreter in `backend/researchai`. Keep the backend's existing `.env`. When configuring a fresh checkout, use `backend/.env.example` as a reference. Set `GEMINI_API_KEY` and use `QDRANT_URL` with `QDRANT_API_KEY` for the existing cloud cluster. Set `QDRANT_PATH` to use a private local Qdrant directory. Credentials are backend-only. Use `backend/.env.example` for model, storage, session and resource settings.
 
-Start the backend from the repository root:
+Start both services from the repository root.
 
 ```bash
-cd backend
-researchai/bin/python -c 'import sys; print(sys.executable, sys.version.split()[0]); assert sys.prefix != sys.base_prefix'
-researchai/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+./scripts/start-local.sh
 ```
 
-Run the frontend in a second terminal from the repository root.
+Open the printed URL, normally [ResearchLens AI](http://127.0.0.1:5173). Create a local account or sign in to your existing one. Press **Ctrl+C** in the launcher terminal to stop both services. The launcher reuses the existing environment and workspace data. To check Gemini and Qdrant without spending generation quota, run `./scripts/start-local.sh --check-providers`.
 
-```bash
-cd frontend
-npm ci
-npm run dev -- --host 127.0.0.1 --port 5173
-```
-
-Open [ResearchLens AI](http://127.0.0.1:5173) and create a development account. Existing library entries can be recovered by re-uploading authorized originals. See the [private HTTPS setup](docs/deployment.md#private-self-hosting) for Docker startup and operator-managed onboarding.
+For alternative ports, a prepared walkthrough, and provider outage handling, see the [interview demonstration guide](docs/interview-demo.md). [Public hosting and private HTTPS deployment notes](docs/deployment.md)
 
 ## Selected API Endpoints
 
@@ -160,7 +152,7 @@ PLAYWRIGHT_CHANNEL=chrome npm run test:e2e
 
 The full Day 3 backend regression passed 3,549 tests with eight warnings. After the final UI refinement, seven Vitest tests and four Playwright tests passed. The separate live acceptance run verified Qdrant Cloud retrieval, Gemini text and multimodal generation, agent execution, arXiv import, citation-to-PDF navigation, and a partial two-paper comparison. [Day 3 verification](docs/day3-progress.md) · [Live acceptance record](docs/day3-live-acceptance.md)
 
-The Day 4 local regression passed 3,551 backend tests, seven Vitest tests, four mocked Playwright browser tests and one live loopback browser test. The live test used an isolated workspace and Qdrant index with real arXiv import. Exact commands, dependency check results and pending production checks are in the [Day 4 record](docs/day4-progress.md#phase-6-local-acceptance).
+The final local regression passed 3,552 backend tests, seven Vitest tests, six deterministic Playwright tests and two opt-in browser checks against the running backend. See the recorded provider results, responsive coverage, dependency audits and deployment limits. [Final verification](docs/day4-progress.md#resumed-closure-verification)
 
 ## Documentation
 
@@ -187,7 +179,7 @@ The Day 4 local regression passed 3,551 backend tests, seven Vitest tests, four 
 
 ## Current Limitations
 
-- The durable deployment is single-instance. The library allows up to 20 ready papers per account and shows the latest 100 saved research exchanges. Selections remain in the current workspace. A document deletion API and shared-server migrations remain unavailable.
+- The durable deployment is single-instance. The library allows up to 20 ready papers per account and shows the latest 100 saved research exchanges, including comparisons. Selections remain in the current workspace. A document deletion API and shared-server migrations remain unavailable.
 - Comparisons depend on available evidence. Live acceptance returned a partial comparison with two supported findings and six sources.
 - The lazy PDF viewer is about 645 kB minified and triggers Vite's chunk-size warning. PDF.js also loads a separate worker.
 - Visual retrieval uses text-based representations,

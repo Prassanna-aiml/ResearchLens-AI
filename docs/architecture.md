@@ -114,9 +114,13 @@ failure separately.
 
 A signed-in account owns each document. The catalog assigns an opaque document ID and tracks the SHA-256 content digest independently for same-owner duplicate detection. Text chunk IDs, visual asset IDs and Qdrant payloads are tied to the opaque ID. PDF and image integrity checks use content checksums. Older content-addressed pipeline inputs remain supported by internal services.
 
-SQLite stores users, session digests, document metadata and ingestion state, and saved answers with citation references. An interrupted ingest remains inaccessible until a retry completes and publishes the catalog row. The catalog and private files live on a durable volume alongside the embedded Qdrant index when enabled. The approved data path uses one backend worker. See [deployment and recovery](deployment.md).
+SQLite stores users, session digests, document metadata and ingestion state, and saved answers and comparisons with citation references. An interrupted ingest remains inaccessible until a retry completes and publishes the catalog row. The catalog and private files live on a durable volume alongside the embedded Qdrant index when enabled. The approved data path uses one backend worker. See [deployment and recovery](deployment.md).
 
 An omitted document filter expands to the authenticated owner's ready documents and rejects empty workspaces. Explicit lists must be subsets of that workspace. The scope flows through dense, sparse, hybrid, reranking, multimodal, agent and comparison retrieval. PDF ranges and images use the same ownership check.
+
+## Local startup and readiness
+
+The local launcher validates configuration, builds the production frontend and binds both services to loopback. It checks SQLite readiness directly and through Vite's same-origin proxy. A separate command verifies Gemini model metadata and Qdrant collection dimensions without generating a response. The main app can start while external providers are unavailable, so existing library data and research history remain accessible. [Local startup and demonstration](interview-demo.md)
 
 ## Architectural Limitations
 

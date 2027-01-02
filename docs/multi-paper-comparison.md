@@ -79,3 +79,7 @@ No additional external services or dependencies were introduced.
 The Day 3 live record retained the partial status, two supported per-paper findings and six sources. It did not retain the full response or its per-dimension evidence audit. The exact cause of that request's partial result is unverified.
 
 The separate committed v1 benchmark found all reference passages in the two-paper index, but the original query retrieved half of the reference evidence at 20. Section reordering did not improve recall in that run. Across five completed comparison cases, mean evidence recall was 0.40 and one answer was rated scientifically correct in assistant-assisted review. This identifies retrieval coverage as an observed constraint in the benchmark. It does not establish the cause of the individual Day 3 response. Citation ownership and safe partial responses remain enforced. [Benchmark artifact](../evaluation/results/comparison_benchmark_v1.json)
+
+## Final local verification
+
+The live Transformer/BERT comparison supported both papers in both requested dimensions with seven validated citations. The architecture was partially comparable, and the experimental results were not directly comparable. The API persisted the result, and the browser restored it from research history after restart. [Evidence counts and acceptance record](day4-progress.md#live-generation-evidence)
