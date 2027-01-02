@@ -10,7 +10,7 @@ Generation (RAG).
 
 ## Project Status
 
-Local-first delivery is verified. It includes signed-in workspaces, persistent catalogs and research history, and a one-command local launcher. Final acceptance exercised real Gemini text, multimodal, agent and comparison workflows and restored their citations after restart. Public deployment is deferred. [Final verification record](docs/day4-progress.md#final-local-acceptance-and-closure)
+Local-first delivery includes signed-in workspaces, persistent catalogs and research history, recoverable paper deletion, and a one-command launcher. Final acceptance exercised live Gemini text, multimodal, agent and comparison workflows. Public deployment is deferred. [Final verification record](docs/requirements-traceability.md)
 
 ## Implemented Features
 
@@ -69,6 +69,8 @@ Local-first delivery is verified. It includes signed-in workspaces, persistent c
 
 ResearchLens AI now has a responsive, three-panel research workspace. It combines PDF upload and search, arXiv discovery and import, multi-paper context selection, and citation-grounded text, multimodal, and agent research. Citations open server-provided evidence and navigate to the stored PDF page. The workspace also includes structured paper comparison and an evaluation dashboard built from the recorded v1 benchmarks.
 
+Use **Delete paper** in the library to remove an indexed PDF, its visuals and its search data. Saved research answers and citation excerpts remain in history with unavailable-source indicators. [Deletion policy](docs/document-deletion.md)
+
 The frontend uses React 19, TypeScript, Vite, Tailwind CSS 4, React Router, TanStack Query, Zustand, and Zod. React Markdown and KaTeX render answers. React PDF and a locally bundled PDF.js worker render original documents. See the [frontend guide](frontend/README.md) for the architecture, verification and deployment considerations.
 
 The final interface refinement clarified the overview and sidebar, centered the research composer on the question, and improved answer typography, evidence navigation, benchmark charts, and mobile controls.
@@ -116,6 +118,7 @@ For alternative ports, a prepared walkthrough, and provider outage handling, see
 | GET | /api/v1/auth/session |
 | GET | /api/v1/workspace/documents and /api/v1/workspace/exchanges |
 | POST | /api/v1/documents/upload |
+| DELETE | /api/v1/documents/{document_id} |
 | POST | /api/v1/research/search |
 | POST | /api/v1/research/import |
 | POST | /api/v1/research/compare |
@@ -134,7 +137,7 @@ The local OpenAPI documentation describes the request and response schemas. Muta
 cd backend
 researchai/bin/python -V
 researchai/bin/python -m pytest -q
-researchai/bin/ruff check app tests
+researchai/bin/ruff check app tests/test_document_deletion.py tests/cloud_cleanup_probe.py
 ```
 
 Run the frontend checks from the repository root:
@@ -152,11 +155,14 @@ PLAYWRIGHT_CHANNEL=chrome npm run test:e2e
 
 The full Day 3 backend regression passed 3,549 tests with eight warnings. After the final UI refinement, seven Vitest tests and four Playwright tests passed. The separate live acceptance run verified Qdrant Cloud retrieval, Gemini text and multimodal generation, agent execution, arXiv import, citation-to-PDF navigation, and a partial two-paper comparison. [Day 3 verification](docs/day3-progress.md) · [Live acceptance record](docs/day3-live-acceptance.md)
 
-The final local regression passed 3,552 backend tests, seven Vitest tests, six deterministic Playwright tests and two opt-in browser checks against the running backend. See the recorded provider results, responsive coverage, dependency audits and deployment limits. [Final verification](docs/day4-progress.md#resumed-closure-verification)
+The document-deletion release passed 3,559 backend tests, seven Vitest tests, seven deterministic Playwright tests and three opt-in browser checks against a running backend. See the provider results, responsive coverage, audits and deployment limits. [Final verification](docs/requirements-traceability.md)
 
 ## Documentation
 
-- [Backend Architecture](docs/architecture.md)
+- [Backend architecture](docs/architecture.md)
+- [Document deletion, storage and API](docs/document-deletion.md)
+- [Final acceptance and requirements traceability](docs/requirements-traceability.md)
+- [Known limitations](docs/known-limitations.md)
 - [Multimodal RAG](docs/multimodal.md)
 - [Evaluation Results](docs/evaluation.md)
 - [Agentic RAG](docs/agentic-rag.md)

@@ -21,7 +21,8 @@ ResearchLens AI runs on your Mac as a private research workspace. The browser us
 | 6. Agent | Select **Agent research**. “Which optimizer is named in the Optimizer section of Attention Is All You Need? Give the optimizer name and cite the passage.” | Expand **Completed agent execution report**. Explain the selected tool, execution events, attempts, and evidence status. |
 | 7. Comparison | Select both papers and check **architecture** and **experimental results**. “Compare the Transformer and BERT encoder architectures and explain whether their reported evaluation results are directly comparable.” | Show the per-paper findings, source ownership, and counts of retrieved, contextual and cited chunks. Explain a partial comparison when study tasks or metrics differ. |
 | 8. Evaluation | Open **Evaluation** and inspect text Recall@5, citation validity, and the comparison sample. | The recorded two-paper benchmark contains 50 cases. Text Recall@5 was 50% for dense retrieval, 65% for hybrid RRF and 75% for reranking on its 20 text cases. These are development results. |
-| 9. Architecture | Walk through the [architecture diagram](architecture.md). | Explain why SQLite and filesystem storage fit one local process, why text and visual vectors have separate collections, how the server scopes retrieval to the signed-in user, and why the system abstains when it lacks evidence. |
+| 9. Delete a disposable paper | In **Library**, select a disposable upload, open **Delete paper**, confirm the title and delete it. | Show the confirmation, success message, selection removal, and unavailable citation if the fixture has saved research. |
+| 10. Architecture | Walk through the [architecture diagram](architecture.md). | Explain why SQLite and filesystem storage fit one local process, why text and visual vectors have separate collections, how the server scopes retrieval to the signed-in user, and why the system abstains when it lacks evidence. |
 
 ## Startup and ports
 
@@ -45,4 +46,4 @@ If Gemini reports a quota limit, stop live generation and open a saved answer fr
 
 If arXiv is unavailable, use pre-downloaded public PDFs. If Qdrant Cloud is unreachable, use already saved citations or an independently prepared local Qdrant workspace. Switching the Qdrant location alone does not copy cloud vectors. If the app cannot download a model, use the prewarmed cache or switch to the saved walkthrough. Leave billing disabled.
 
-Document deletion is unavailable. Keep interview material in a separate account if it should stay apart from your personal research.
+Use a separate demo account and a disposable public or synthetic PDF for the deletion walkthrough. Keep papers used by the saved fallback examples in the library. [Deletion and historical citations](document-deletion.md)

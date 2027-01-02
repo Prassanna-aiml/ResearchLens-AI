@@ -170,7 +170,7 @@ The valid comparison retrieved 10 chunks from each paper. It retained eight Tran
 | Evaluation dashboard | VERIFIED LOCAL | Production build from committed artifacts, frontend benchmark checks and review of the sample context. |
 | Controls, responsive workspace and preferences | VERIFIED LOCAL | Control review across all routes and dialogs. The browser checks covered search, selection, pagination, upload, forms, retry, cancellation, citation preview, PDF controls, panels, themes and settings. Earlier Day 4 results cover additional layout widths. |
 | One-command startup and provider checks | VERIFIED LOCAL | Launcher smoke checks cover configuration, readiness, occupied ports, startup and stop, and workspace retention. |
-| Document deletion | UNAVAILABLE | Deliberately omitted from the UI. A safe implementation would need a recoverable workflow spanning SQLite, vector indexes and files. |
+| Document deletion | DEFERRED AT DAY 4 | The follow-up release implemented and verified document deletion. See the current acceptance matrix. |
 | Public deployment and remote performance | DEFERRED | Outside the local release. No deployed acceptance was performed. |
 
 ### Closure regression
@@ -212,7 +212,7 @@ The comparison and multimodal screenshots show saved actual results from public 
 
 ### Deletion and deployment
 
-Deletion remains unavailable after review. The SQLite catalog, local files, Qdrant text and visual indexes, and saved answers have separate lifecycles. A safely recoverable operation needs an owner-checked tombstone, resumable external index cleanup, consistent treatment of excerpts already saved in research history, and restart tests at each failure point. No deletion controls are displayed.
+Document deletion was deferred at Day 4. The follow-up implemented an owner-checked tombstone, resumable storage cleanup and unavailable-source indicators for saved answers. [Current deletion lifecycle](document-deletion.md)
 
 Vercel Hobby is the preferred static frontend if an eligible backend is later approved. Render and Koyeb free compute fall below the measured 640 MiB CPU model probe. New Hugging Face compute Spaces require a paid plan. Oracle A1 is plausible on an eligible existing tenancy, with capacity and runtime acceptance still unresolved. The tested release uses the Mac, a same-origin loopback proxy, SQLite and local files, and the existing Qdrant and Gemini configuration. [Verified provider constraints](deployment.md)
 
@@ -221,3 +221,7 @@ Vercel Hobby is the preferred static frontend if an eligible backend is later ap
 - `4ae16c7` finishes comparison history, preserves PDF page state and adds final verification.
 - `9c47df0` adds the tested Mac launcher and provider preflight.
 - The documentation commit containing this section closes local acceptance and records the screenshots. Run `git log -3 --oneline` to resolve its SHA. GitHub synchronization still requires owner approval.
+
+## Document deletion and final acceptance
+
+The closure follow-up adds permanent paper deletion to the library and a recoverable owner-scoped API. Saved answers retain their excerpts and captions. See the [final requirements traceability and acceptance record](requirements-traceability.md) for actual storage counts, provider results, checks and remaining local limitations. Public deployment remains deferred.

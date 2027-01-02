@@ -118,6 +118,10 @@ SQLite stores users, session digests, document metadata and ingestion state, and
 
 An omitted document filter expands to the authenticated owner's ready documents and rejects empty workspaces. Explicit lists must be subsets of that workspace. The scope flows through dense, sparse, hybrid, reranking, multimodal, agent and comparison retrieval. PDF ranges and images use the same ownership check.
 
+## Document deletion and history
+
+An owner-scoped SQLite deletion record hides the paper before cleanup. The backend coordinates ingestion, retrieval and deletion with account-level read and write locks on the local volume. Dense retrieval, BM25 and visual reference lookup use the current ready-document scope. Cleanup verifies exact Qdrant counts for both collections and removes the original PDF and visual directory before finalizing SQLite. Saved answers keep their citation metadata and excerpt text. [Consistency, recovery and retention](document-deletion.md)
+
 ## Local startup and readiness
 
 The local launcher validates configuration, builds the production frontend and binds both services to loopback. It checks SQLite readiness directly and through Vite's same-origin proxy. A separate command verifies Gemini model metadata and Qdrant collection dimensions without generating a response. The main app can start while external providers are unavailable, so existing library data and research history remain accessible. [Local startup and demonstration](interview-demo.md)

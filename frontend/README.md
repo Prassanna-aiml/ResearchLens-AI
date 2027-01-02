@@ -18,6 +18,10 @@ For frontend development with hot reload, start the backend separately and run `
 - `src/stores/workspace.ts` persists theme in the browser. The authenticated FastAPI catalog and research history hydrate the workspace after sign-in. Paper selection and the active evidence view are temporary. Text, multimodal and agent answers and paper comparisons are saved by FastAPI with their citations. The displayed agent trace comes from the final backend response.
 - FastAPI serves stored PDFs by document ID with support for byte ranges. Text is selectable in PDFs with a text layer. Citations navigate to the returned page, with the evidence excerpt shown separately. Figures and tables display from the backend's visual manifest and image endpoints.
 
+## Paper deletion
+
+Open **Library**, choose **Delete paper**, check the title, and confirm or cancel. The dialog supports keyboard focus and Escape. The library reports pending cleanup after an accepted request, refreshes the catalog and removes the paper from active selections. Saved answers remain readable. An unavailable citation can open its saved excerpt or caption without trying to load the original PDF or image. [Retention and API contract](../docs/document-deletion.md)
+
 ## Evaluation
 
 The dashboard projects allowlisted fields from the 11 committed v1 benchmark results at Vite load or build time. It displays retrieval and ranking metrics, answer and citation scores, abstention outcomes, visual retrieval with and without reference promotion, agent routing, comparison, latency, and token usage. Raw case records are outside the served frontend. The figures reflect a small measured development benchmark, with assistant-assisted source review and known weaknesses in comparison and strict abstention.
@@ -54,7 +58,7 @@ The separate [live acceptance run](../docs/day3-live-acceptance.md) used Qdrant 
 
 ## Current limitations
 
-- The backend owns the catalog and saved research history. Deletion is unavailable in the workspace. Legacy originals can be uploaded into a signed-in account.
+- Legacy originals can be uploaded into a signed-in account. Saved research answers remain when a paper is deleted.
 - Comparison responses can be partial when evidence is incomplete. The Day 3 comparison returned supported findings for both papers with six sources.
 - Request cancellation stops the browser from waiting. The backend may finish a request already in progress. Generation requires configured Gemini access and is subject to provider quota.
 - The PDF viewer is the largest lazy JavaScript chunk at about 645 kB minified and triggers Vite's chunk-size warning. The separately loaded PDF.js worker is about 1.27 MB. Scanned PDFs depend on available text, and the browser view can differ for unusual fonts or PDF encodings.
