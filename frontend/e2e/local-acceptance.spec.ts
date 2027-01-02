@@ -29,7 +29,8 @@ test("live local accounts, PDF catalog, vector isolation and arXiv import", asyn
   const anonymous = await page.request.get(prefix + "/workspace/documents");
   expect(anonymous.status()).toBe(401);
 
-  const suffix = Date.now().toString(36);
+  const suffix =
+    process.env.RESEARCHLENS_ACCEPTANCE_SUFFIX ?? Date.now().toString(36);
   await register(page, "alice-" + suffix);
   const uploaded = page.waitForResponse((response) =>
     response.url().includes(prefix + "/documents/upload"),
@@ -98,6 +99,23 @@ test("live local accounts, PDF catalog, vector isolation and arXiv import", asyn
     await bobContext.close();
   }
 
+  const abstention = await page.request.post(prefix + "/rag/ask", {
+    headers,
+    data: {
+      query: "Does the fixture prove perpetual motion?",
+      document_ids: [documentId],
+      score_threshold: 1,
+    },
+  });
+  expect(abstention.status()).toBe(200);
+  expect(await abstention.json()).toMatchObject({
+    status: "insufficient_evidence",
+    retrieved_chunks: 0,
+    sources: [],
+  });
+  const history = await page.request.get(prefix + "/workspace/exchanges");
+  expect((await history.json())[0].input.document_ids).toEqual([documentId]);
+
   if (process.env.RESEARCHLENS_SKIP_ARXIV !== "1") {
     const search = await page.request.post(prefix + "/research/search", {
       headers,
@@ -112,6 +130,19 @@ test("live local accounts, PDF catalog, vector isolation and arXiv import", asyn
     });
     expect(importPaper.status()).toBe(200);
     const imported = (await importPaper.json()).document;
+    const duplicateImport = await page.request.post(
+      prefix + "/research/import",
+      {
+        headers,
+        timeout: 100_000,
+        data: { identifier: "1706.03762" },
+      },
+    );
+    expect(duplicateImport.status()).toBe(200);
+    expect((await duplicateImport.json()).document).toMatchObject({
+      duplicate: true,
+      document_id: imported.document_id,
+    });
     const privateManifest = await page.request.get(
       prefix + "/documents/" + imported.document_id + "/visuals",
     );

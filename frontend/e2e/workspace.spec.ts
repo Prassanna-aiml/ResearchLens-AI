@@ -558,3 +558,116 @@ test("all eight routes fit at phone, tablet and desktop widths", async ({
     }
   }
 });
+
+test("retains historical citations through a failed and retried mobile deletion", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  let deleted = false;
+  let requests = 0;
+  const saved = {
+    id: "saved-fixture",
+    input: { query: answer.question, document_ids: [first] },
+    mode: "multimodal",
+    answer: {
+      ...answer,
+      answer: "The saved evidence is in [1] and [2].",
+      cited_source_ids: [1, 2],
+      sources: [
+        evidence,
+        { source_id: 2, modality: "visual", asset, citation: "[2]" },
+      ],
+    },
+  };
+  await page.route("**/api/v1/workspace/documents", (route) =>
+    route.fulfill({
+      json: deleted ? [] : [documentFixture(first, "Fixture Alpha")],
+    }),
+  );
+  await page.route("**/api/v1/workspace/exchanges", (route) =>
+    route.fulfill({ json: [saved] }),
+  );
+  let unblock = () => {};
+  const responseGate = new Promise<void>((resolve) => {
+    unblock = resolve;
+  });
+  await page.route("**/api/v1/documents/" + first, async (route) => {
+    expect(route.request().method()).toBe("DELETE");
+    expect(route.request().headers()["x-researchlens-request"]).toBe(
+      "workspace",
+    );
+    if (++requests === 1) {
+      await responseGate;
+      return route.fulfill({
+        status: 503,
+        json: { detail: "Fixture failure" },
+      });
+    }
+    deleted = true;
+    return route.fulfill({ status: 202, json: { status: "cleanup_pending" } });
+  });
+  await page.goto("/library");
+  const main = page.getByRole("main");
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await main.getByRole("checkbox", { name: "Use in research" }).check();
+  await main
+    .getByRole("button", { name: "Delete paper Fixture Alpha" })
+    .click();
+  const dialog = page.getByRole("dialog");
+  const confirm = dialog.getByRole("button", { name: "Delete paper" });
+  await confirm.click();
+  try {
+    await expect(dialog.getByRole("status")).toContainText("Deleting paper");
+    await expect(confirm).toBeDisabled();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeVisible();
+    expect(requests).toBe(1);
+  } finally {
+    unblock();
+  }
+  await expect(dialog.getByRole("alert")).toContainText("HTTP 503");
+  await confirm.click();
+  await expect(main.getByRole("status")).toContainText(
+    "Storage cleanup is pending",
+  );
+  await expect(
+    main.getByRole("heading", { name: "Your library is empty" }),
+  ).toBeVisible();
+
+  await page.goto("/research");
+  await page.getByRole("button", { name: "Toggle navigation" }).click();
+  await page
+    .getByRole("button", { name: answer.question, exact: true })
+    .click();
+  await expect(
+    main.getByText("Some original papers are unavailable."),
+  ).toBeVisible();
+  const inspector = page.getByRole("complementary", {
+    name: "Evidence inspector",
+  });
+  await main
+    .getByRole("button", { name: "Source 1 · unavailable", exact: true })
+    .click();
+  await expect(
+    inspector.getByText("Original document unavailable"),
+  ).toBeVisible();
+  await expect(inspector.getByText("Saved citation excerpt")).toBeVisible();
+  await expect(
+    inspector.getByRole("link", { name: "Open cited PDF page" }),
+  ).toHaveCount(0);
+  await main
+    .getByRole("button", { name: "Source 2 · unavailable", exact: true })
+    .click();
+  await expect(
+    inspector.getByText(asset.caption, { exact: false }),
+  ).toBeVisible();
+  await expect(inspector.getByRole("img")).toHaveCount(0);
+  await expect(
+    inspector.getByRole("link", { name: /Fixture Alpha/ }),
+  ).toHaveCount(0);
+  await page.goto("/reader/" + first);
+  await expect(
+    main.getByRole("heading", { name: "Original document unavailable" }),
+  ).toBeVisible();
+});
