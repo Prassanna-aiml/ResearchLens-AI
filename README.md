@@ -10,7 +10,7 @@ Generation (RAG).
 
 ## Project Status
 
-Local-first delivery includes signed-in workspaces, persistent catalogs and research history, recoverable paper deletion, and a one-command launcher. Final acceptance exercised live Gemini text, multimodal, agent and comparison workflows. Public deployment is deferred. [Final verification record](docs/requirements-traceability.md)
+ResearchLens AI is complete as a local-first project for personal research and technical interview demonstrations. The verified release includes signed-in workspaces, persistent catalogs and research history, recoverable paper deletion, and a one-command launcher. Final acceptance exercised live Gemini text, multimodal, agent and comparison workflows. Public deployment is deferred. [Final verification record](docs/requirements-traceability.md) · [Interview walkthrough](docs/interview-demo.md)
 
 ## Implemented Features
 
@@ -185,12 +185,14 @@ The local audit found CVE-2026-137940 in Pillow 13.0.0, which is installed throu
 - [x] Comprehensive RAG evaluation framework
 - [x] Frontend integration
 - [x] Local authentication and persistent private workspace
+- [x] Owner-scoped document deletion and recoverable cleanup
 - [ ] Public deployment and deployed acceptance
 
 ## Current Limitations
 
-- The durable deployment is single-instance. The library allows up to 20 ready papers per account and shows the latest 100 saved research exchanges, including comparisons. Selections remain in the current workspace. A document deletion API and shared-server migrations remain unavailable.
-- Comparisons depend on available evidence. Live acceptance returned a partial comparison with two supported findings and six sources.
+- The durable deployment uses one backend instance on a private volume. The library allows up to 20 ready papers per account and shows the latest 100 saved research exchanges, including comparisons. Paper selections apply to the current workspace session.
+- Deleting a paper removes its files and indexed evidence. Saved research answers retain their excerpts and captions with unavailable-source indicators. Storage cleanup retries after provider or filesystem failures. [Deletion policy](docs/document-deletion.md)
+- Comparisons depend on available evidence. The final live comparison cited findings from both papers and explained why their reported experiments could only be compared in part.
 - The lazy PDF viewer is about 645 kB minified and triggers Vite's chunk-size warning. PDF.js also loads a separate worker.
 - Visual retrieval uses text-based representations,
   not native image embeddings.
@@ -229,8 +231,7 @@ research workflow with:
 
 **Endpoint:** `POST /api/v1/agent/ask`
 
-**Verification:** 1,727 passing backend tests and
-four successful live agentic acceptance scenarios.
+The agentic milestone recorded 1,727 passing backend tests and four successful live agentic acceptance scenarios. Final local acceptance verified an actual tool trace and cited answer. [Final verification record](docs/requirements-traceability.md)
 
 See [Agentic RAG Architecture](docs/agentic-rag.md)
 for implementation details and limitations.
@@ -246,7 +247,7 @@ for implementation details and limitations.
 - Secure XML parsing.
 - Validated PDF downloading.
 - Shared text and multimodal ingestion.
-- Content-based duplicate document identity.
+- Content-based duplicate detection within each account, with opaque document IDs.
 
 Endpoints:
 

@@ -1,6 +1,6 @@
 # Day 4 production engineering
 
-**Current phase** — Final local-first verification complete. GitHub synchronization awaits owner approval. Public deployment is deferred.
+**Project closure** — Final local-first verification is complete for personal research and technical interview demonstrations. The owner approved GitHub synchronization for this closure. Public deployment is deferred. [Final acceptance record](requirements-traceability.md)
 
 **Baseline** — Clean `main` and local `origin/main` matched Day 3 closure at `4f8902289fd614b886a58aa676db34c6a993937f`. Local Git evidence does not verify GitHub independently. Day 1 and Day 2 implementation history is recorded in Git and the architecture and feature guides. [Day 3 verification](day3-progress.md) · [Live results](day3-live-acceptance.md) · [Architecture](architecture.md)
 
@@ -54,7 +54,7 @@ Run `git status --short --branch` and `git log -5 --oneline`. The Phase 0 commit
 - Added versioned SQLite storage for users, session digests, document ownership and ingestion status, catalog metadata, and research exchanges. A durable local volume hosts SQLite, uploaded PDFs, visual manifests and optionally the local Qdrant index. A future multi-instance service needs shared PostgreSQL and private object storage.
 - Private ingestion reserves an owner-specific ID and publishes metadata only after indexing. Identical PDFs submitted by two owners receive independent IDs. Retrying a failed reservation reuses its ID and upserts its vector points. PDF writes use temporary files and atomic replacement. Existing PDFs and vectors remain untouched. Users can re-upload originals from the legacy storage directory into their account.
 - Targeted storage, upload and ingestion suite passed 39 tests and six warnings. The new storage test reopened the database, verified failed ingestion recovery and confirmed two independent catalogs and exchange histories. The authenticated API and browser wiring follow in Phase 3.
-- Safe hard deletion and orphan cleanup are pending. Failed rows stay hidden and are recoverable by re-uploading their inputs.
+- At the end of Phase 2, failed rows stayed hidden and could be recovered by re-uploading their inputs. Recoverable deletion was added during the closure follow-up. [Deletion lifecycle](document-deletion.md)
 
 ## Phase 3 authentication, access control and browser persistence
 
@@ -76,7 +76,7 @@ Run `git status --short --branch` and `git log -5 --oneline`. The Phase 0 commit
 | Acceptance area | Status | Evidence and remaining work |
 |---|---|---|
 | Accounts, sessions and persistence | VERIFIED locally | Two real accounts, registration, invalid and valid login, logout, restoration, server-side expiry and cross-user denial. A reopened workspace retained catalog, PDF access and an answer with its exchange ID. |
-| Library and private assets | VERIFIED locally | Real PDF upload, duplicate handling, PDF.js rendering, byte ranges, arXiv-imported visuals and owner-only PDF and manifest access. Regression tests cover invalid PDFs and request limits. Deletion is unavailable. |
+| Library and private assets | VERIFIED locally | Real PDF upload, duplicate handling, PDF.js rendering, byte ranges, arXiv-imported visuals and owner-only PDF and manifest access. Regression tests cover invalid PDFs and request limits. Deletion was verified in the closure follow-up. [Final acceptance record](requirements-traceability.md) |
 | arXiv | VERIFIED locally | Real search and import of public paper `1706.03762` through the application. The import populated the catalog and produced an image served through the authorized visual endpoint. |
 | Dense, BM25, hybrid, RRF and reranking | VERIFIED locally | Cloud metadata and a ranked query passed. The live loopback service used real 384-dimensional embeddings and persistent local Qdrant. Two-user scope and omitted-filter behavior passed. Automated suites cover sparse, hybrid, fusion, section-aware retrieval and reranking. |
 | Grounded text and citations | PARTIAL | Real local abstention and saved history passed. Day 3 verified live Gemini text and source navigation. Fresh paid-status-sensitive Gemini generation and deployed acceptance are pending. |
@@ -180,7 +180,7 @@ The valid comparison retrieved 10 chunks from each paper. It retained eight Tran
 - Frontend TypeScript, Oxlint, Prettier and the production build passed. Seven Vitest tests and five deterministic Playwright tests passed. The separate Playwright replay of actual saved Gemini responses passed after restart and reload. The existing PDF viewer chunk-size warning remains.
 - The final Git audit found no credential matches or unintended private files. Package manifests and lockfiles were unchanged during final local acceptance.
 
-See the [interview guide and startup procedure](interview-demo.md). For the next session, run `git status --short --branch` and `git log --oneline 8b9e5a0..HEAD`. Push only after the owner approves synchronization.
+See the [interview guide and startup procedure](interview-demo.md). The Day 4 closure history starts at `8b9e5a0`.
 
 ## Resumed closure verification
 
@@ -220,7 +220,7 @@ Vercel Hobby is the preferred static frontend if an eligible backend is later ap
 
 - `4ae16c7` finishes comparison history, preserves PDF page state and adds final verification.
 - `9c47df0` adds the tested Mac launcher and provider preflight.
-- The documentation commit containing this section closes local acceptance and records the screenshots. Run `git log -3 --oneline` to resolve its SHA. GitHub synchronization still requires owner approval.
+- `df0d6f9` closed the original Day 4 local acceptance and recorded the screenshots.
 
 ## Document deletion and final acceptance
 
