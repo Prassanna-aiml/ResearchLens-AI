@@ -16,8 +16,9 @@ from app.services.multimodal_rag_provider import (
     get_multimodal_rag_service,
 )
 from app.services.multimodal_rag_service import MultimodalRAGService
-from app.workspace.auth import CurrentUser, scope_request
+from app.workspace.auth import scope_request
 from app.workspace.history import save_answer
+from app.workspace.locking import WorkspaceReader
 
 router = APIRouter(
     prefix="/rag/multimodal",
@@ -31,7 +32,7 @@ router = APIRouter(
 )
 async def ask_multimodal_question(
     request: MultimodalRAGRequest,
-    user: CurrentUser,
+    user: WorkspaceReader,
     service: Annotated[
         MultimodalRAGService,
         Depends(get_multimodal_rag_service),

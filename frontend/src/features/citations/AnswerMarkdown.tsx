@@ -5,11 +5,27 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import "katex/dist/katex.min.css";
 import type { Source } from "../../lib/api/contracts";
-import { useWorkspace } from "../../stores/workspace";
+import { sourceDocumentId, useWorkspace } from "../../stores/workspace";
+
+export function HistoricalSourcesNotice({
+  documentIds,
+}: {
+  documentIds: string[];
+}) {
+  const library = useWorkspace((state) => state.library);
+  return documentIds.some(
+    (id) => !library.some((paper) => paper.document_id === id),
+  ) ? (
+    <p className="notice">
+      Some original papers are unavailable. This is a saved answer.
+    </p>
+  ) : null;
+}
 
 export function CitationButtons({ sources }: { sources: Source[] }) {
   const inspect = useWorkspace((state) => state.inspect);
   const evidence = useWorkspace((state) => state.evidence);
+  const library = useWorkspace((state) => state.library);
   return (
     <div className="actions citation-list">
       {sources.map((source) => (
@@ -21,6 +37,9 @@ export function CitationButtons({ sources }: { sources: Source[] }) {
           onClick={() => inspect(source)}
         >
           Source {source.source_id}
+          {!library.some(
+            (paper) => paper.document_id === sourceDocumentId(source),
+          ) && " · unavailable"}
         </button>
       ))}
     </div>

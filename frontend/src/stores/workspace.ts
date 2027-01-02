@@ -17,6 +17,7 @@ type Workspace = {
   inspectorOpen: boolean;
   theme: "light" | "dark";
   addPaper: (paper: LibraryPaper) => void;
+  removePaper: (id: string) => void;
   togglePaper: (id: string) => void;
   loadWorkspace: (library: LibraryPaper[], exchanges: Exchange[]) => void;
   clearWorkspace: () => void;
@@ -29,6 +30,9 @@ type Workspace = {
 
 export const paperTitle = (paper: LibraryPaper) =>
   paper.discoveryTitle || paper.metadata.title.trim() || paper.filename;
+
+export const sourceDocumentId = (source: Source) =>
+  "asset" in source ? source.asset.document_id : source.document_id;
 
 export const useWorkspace = create<Workspace>()(
   persist(
@@ -56,6 +60,11 @@ export const useWorkspace = create<Workspace>()(
             ],
           };
         }),
+      removePaper: (id) =>
+        set(({ library, selected }) => ({
+          library: library.filter((paper) => paper.document_id !== id),
+          selected: selected.filter((paper) => paper !== id),
+        })),
       loadWorkspace: (library, exchanges) =>
         set(({ selected }) => ({
           library,

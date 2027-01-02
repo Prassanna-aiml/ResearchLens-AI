@@ -147,6 +147,7 @@ export const comparison = z.object({
 const exchangeFields = {
   id: z.string(),
   input: z.object({ query: z.string(), document_ids: z.array(z.string()) }),
+  unavailable_document_ids: z.array(z.string()).optional(),
 };
 export const exchange = z.discriminatedUnion("mode", [
   z.object({

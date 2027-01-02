@@ -435,6 +435,22 @@ small,
   justify-content: space-between;
   align-items: start;
 }
+.danger {
+  color: var(--error);
+}
+.delete-dialog {
+  color: var(--ink);
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.delete-dialog::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+.delete-dialog .actions {
+  justify-content: flex-end;
+}
 .choice {
   display: flex;
   align-items: baseline;

@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { apiUrl, request } from "./client";
 import {
   agent,
@@ -32,6 +33,14 @@ export const importPaper = (identifier: string) =>
   request("/research/import", imported, undefined, { identifier });
 
 const documentPath = (id: string) => "/documents/" + encodeURIComponent(id);
+export const deletePaper = (id: string) =>
+  request(
+    documentPath(id),
+    z.object({ status: z.enum(["deleted", "cleanup_pending"]) }),
+    undefined,
+    undefined,
+    "DELETE",
+  );
 export const pdfUrl = (id: string) => apiUrl(documentPath(id) + "/pdf");
 export const visualUrl = (id: string, asset: string) =>
   apiUrl(documentPath(id) + "/visuals/" + encodeURIComponent(asset));

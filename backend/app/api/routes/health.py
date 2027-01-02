@@ -4,7 +4,7 @@ from fastapi import APIRouter
 from fastapi.responses import JSONResponse
 
 from app.core.config import settings
-from app.workspace.store import workspace_store
+from app.workspace.store import SCHEMA_VERSION, workspace_store
 
 router = APIRouter(tags=["Health"])
 
@@ -26,7 +26,7 @@ def readiness_check():
     if ready:
         try:
             with workspace_store().connect() as db:
-                ready = db.execute("PRAGMA user_version").fetchone()[0] == 1
+                ready = db.execute("PRAGMA user_version").fetchone()[0] == SCHEMA_VERSION
         except (sqlite3.Error, OSError):
             ready = False
     return JSONResponse(

@@ -9,7 +9,10 @@ import {
 import type { ResearchInput } from "../../lib/api/contracts";
 import { compare } from "../../lib/api/research";
 import { useWorkspace } from "../../stores/workspace";
-import AnswerMarkdown, { CitationButtons } from "../citations/AnswerMarkdown";
+import AnswerMarkdown, {
+  CitationButtons,
+  HistoricalSourcesNotice,
+} from "../citations/AnswerMarkdown";
 import PaperPicker from "../library/PaperPicker";
 
 const dimensions = [
@@ -144,6 +147,9 @@ export default function Compare() {
           <section className="surface">
             <p className="eyebrow">{readable(data.status)}</p>
             <h2>{data.question}</h2>
+            <HistoricalSourcesNotice
+              documentIds={exchange?.input.document_ids ?? []}
+            />
             <AnswerMarkdown text={data.summary} sources={data.sources} />
             {data.limitations.length > 0 && (
               <>

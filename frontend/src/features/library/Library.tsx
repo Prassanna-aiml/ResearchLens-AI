@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { Upload } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Empty,
@@ -8,15 +8,57 @@ import {
   PageHeading,
   Pending,
 } from "../../components/shared/States";
-import { upload } from "../../lib/api/research";
-import { paperTitle, useWorkspace } from "../../stores/workspace";
+import { queryClient } from "../../app/query";
+import { deletePaper, upload } from "../../lib/api/research";
+import {
+  paperTitle,
+  useWorkspace,
+  type LibraryPaper,
+} from "../../stores/workspace";
+import { sessionKey, useAccount } from "../auth/account-state";
 import { validatePdf } from "./validate";
 
 export default function Library() {
-  const { library, selected, addPaper, togglePaper } = useWorkspace();
+  const { library, selected, addPaper, removePaper, togglePaper } =
+    useWorkspace();
+  const account = useAccount();
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
   const [drag, setDrag] = useState(false);
+  const [target, setTarget] = useState<LibraryPaper | null>(null);
+  const [deletionNotice, setDeletionNotice] = useState("");
+  const dialog = useRef<HTMLDialogElement>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
+  const deleting = useRef(false);
+  const deletion = useMutation({
+    mutationFn: deletePaper,
+    onSuccess: async ({ status }) => {
+      if (
+        !target ||
+        account?.id !== queryClient.getQueryData<typeof account>(sessionKey)?.id
+      )
+        return;
+      const id = target.document_id;
+      await queryClient.cancelQueries({ queryKey: sessionKey });
+      removePaper(id);
+      queryClient.removeQueries({ queryKey: ["visuals", id] });
+      setDeletionNotice(
+        status === "deleted"
+          ? `${paperTitle(target)} was deleted.`
+          : `${paperTitle(target)} was removed from the library. Storage cleanup is pending and will retry automatically.`,
+      );
+      setTarget(null);
+      dialog.current?.close();
+      searchInput.current?.focus();
+      void queryClient.invalidateQueries({ queryKey: sessionKey });
+    },
+    onSettled: () => {
+      deleting.current = false;
+    },
+  });
+  useEffect(() => {
+    if (target && !dialog.current?.open) dialog.current?.showModal();
+  }, [target]);
   const mutation = useMutation({
     mutationFn: async (file: File) => {
       await validatePdf(file);
@@ -94,10 +136,16 @@ export default function Library() {
           {mutation.data.message}
         </p>
       )}
+      {deletionNotice && (
+        <p className="notice" role="status">
+          {deletionNotice}
+        </p>
+      )}
       <div className="toolbar">
         <label>
           Search library
           <input
+            ref={searchInput}
             type="search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
@@ -169,16 +217,76 @@ export default function Library() {
               </dl>
             </details>
           </div>
-          <label className="choice">
-            <input
-              type="checkbox"
-              checked={selected.includes(paper.document_id)}
-              onChange={() => togglePaper(paper.document_id)}
-            />{" "}
-            Use in research
-          </label>
+          <div className="actions">
+            <label className="choice">
+              <input
+                type="checkbox"
+                checked={selected.includes(paper.document_id)}
+                onChange={() => togglePaper(paper.document_id)}
+              />{" "}
+              Use in research
+            </label>
+            <button
+              type="button"
+              className="danger"
+              aria-label={`Delete paper ${paperTitle(paper)}`}
+              onClick={() => {
+                deletion.reset();
+                setDeletionNotice("");
+                setTarget(paper);
+              }}
+            >
+              Delete paper
+            </button>
+          </div>
         </article>
       ))}
+      <dialog
+        ref={dialog}
+        className="surface delete-dialog"
+        aria-labelledby="delete-paper-heading"
+        aria-describedby="delete-paper-description"
+        onCancel={(event) => {
+          if (deleting.current) event.preventDefault();
+          else setTarget(null);
+        }}
+      >
+        <h2 id="delete-paper-heading">Delete paper?</h2>
+        <p>
+          <strong>{target && paperTitle(target)}</strong>
+        </p>
+        <p id="delete-paper-description">
+          This permanently removes the PDF, extracted figures and tables, and
+          search data. Saved research answers and their citation excerpts stay
+          in your history. Their source links will show that the paper is
+          unavailable.
+        </p>
+        {deletion.isPending && <Pending>Deleting paper…</Pending>}
+        {deletion.isError && <Failure error={deletion.error} />}
+        <form
+          className="actions"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (deleting.current || !target) return;
+            deleting.current = true;
+            deletion.mutate(target.document_id);
+          }}
+        >
+          <button
+            type="button"
+            disabled={deletion.isPending}
+            onClick={() => {
+              dialog.current?.close();
+              setTarget(null);
+            }}
+          >
+            Cancel
+          </button>
+          <button className="danger" disabled={deletion.isPending}>
+            Delete paper
+          </button>
+        </form>
+      </dialog>
     </>
   );
 }

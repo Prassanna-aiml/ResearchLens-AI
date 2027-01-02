@@ -131,24 +131,39 @@ class VectorStore:
             embedding_dimension=self.dimension,
         )
 
-    def count_document_points(
-        self,
-        document_id: str,
-    ) -> int:
+    @staticmethod
+    def document_filter(document_id: str) -> models.Filter:
+        return models.Filter(
+            must=[
+                models.FieldCondition(
+                    key="document_id",
+                    match=models.MatchValue(value=document_id),
+                )
+            ]
+        )
+
+    def count_document_points(self, document_id: str) -> int:
         result = self.client.count(
             collection_name=self.collection_name,
-            count_filter=models.Filter(
-                must=[
-                    models.FieldCondition(
-                        key="document_id",
-                        match=models.MatchValue(value=document_id),
-                    )
-                ]
-            ),
+            count_filter=self.document_filter(document_id),
             exact=True,
         )
 
         return result.count
+
+    def delete_document_points(self, document_id: str) -> None:
+        if not self.client.collection_exists(self.collection_name):
+            return
+        self.client.delete(
+            collection_name=self.collection_name,
+            points_selector=models.FilterSelector(
+                filter=self.document_filter(document_id)
+            ),
+            wait=True,
+            ordering=models.WriteOrdering.STRONG,
+        )
+        if self.count_document_points(document_id) != 0:
+            raise RuntimeError("Document vector cleanup could not be verified.")
 
     def count_points(self) -> int:
         result = self.client.count(

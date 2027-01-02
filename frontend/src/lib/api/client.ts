@@ -19,18 +19,20 @@ export async function request<T>(
   schema: ZodType<T>,
   signal?: AbortSignal,
   body?: unknown,
+  method: "GET" | "POST" | "DELETE" = body === undefined ? "GET" : "POST",
 ): Promise<T> {
   const form = body instanceof FormData;
   const response = await fetch(apiUrl(path), {
     signal,
     credentials: "same-origin",
-    method: body === undefined ? "GET" : "POST",
+    method,
     headers:
-      body === undefined
+      method === "GET"
         ? undefined
         : {
             "X-ResearchLens-Request": "workspace",
-            ...(!form && { "Content-Type": "application/json" }),
+            ...(body !== undefined &&
+              !form && { "Content-Type": "application/json" }),
           },
     body: body === undefined ? undefined : form ? body : JSON.stringify(body),
   });

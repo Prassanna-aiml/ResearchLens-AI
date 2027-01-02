@@ -1,6 +1,7 @@
 import logging
 from contextlib import asynccontextmanager
 
+from anyio import create_task_group
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -9,6 +10,7 @@ from app.api.router import api_router
 from app.core.config import settings
 from app.core.http_security import ResearchAPIGuard
 from app.core.qdrant import get_qdrant_client
+from app.workspace.deletion import recover_document_deletions
 from app.workspace.store import workspace_store
 
 
@@ -23,7 +25,12 @@ async def lifespan(app: FastAPI):
     for name in ("httpx", "httpcore", "google.genai"):
         logging.getLogger(name).setLevel(logging.WARNING)
     try:
-        yield
+        async with create_task_group() as tasks:
+            tasks.start_soon(recover_document_deletions)
+            try:
+                yield
+            finally:
+                tasks.cancel_scope.cancel()
     finally:
         if get_qdrant_client.cache_info().currsize:
             get_qdrant_client().close()

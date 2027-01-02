@@ -43,7 +43,7 @@ from app.services.discovery_provider import (
 from app.services.discovery_service import ResearchDiscoveryService
 from app.services.document_service import DocumentValidationError
 from app.services.ingestion_service import NoIndexableTextError
-from app.workspace.auth import CurrentUser
+from app.workspace.locking import WorkspaceWriter
 
 router = APIRouter(
     prefix="/research",
@@ -126,7 +126,7 @@ async def search_research_papers(
 )
 async def import_research_paper(
     request: ArxivImportRequest,
-    user: CurrentUser,
+    user: WorkspaceWriter,
     service: Annotated[
         ArxivImportService,
         Depends(get_arxiv_import_service),

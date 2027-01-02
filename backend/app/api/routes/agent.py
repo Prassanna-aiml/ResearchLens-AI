@@ -17,8 +17,9 @@ from app.services.agent_service import (
     ResearchAgentService,
 )
 from app.services.llm_service import LLMGenerationError
-from app.workspace.auth import CurrentUser, scope_request
+from app.workspace.auth import scope_request
 from app.workspace.history import save_answer
+from app.workspace.locking import WorkspaceReader
 
 router = APIRouter(
     prefix="/agent",
@@ -32,7 +33,7 @@ router = APIRouter(
 )
 async def ask_research_agent(
     request: AgentRequest,
-    user: CurrentUser,
+    user: WorkspaceReader,
     service: Annotated[
         ResearchAgentService,
         Depends(get_research_agent_service),

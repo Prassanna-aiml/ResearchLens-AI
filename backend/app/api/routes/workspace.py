@@ -16,6 +16,7 @@ from app.workspace.auth import (
     token_digest,
     verify_password,
 )
+from app.workspace.locking import WorkspaceReader
 from app.workspace.store import workspace_store
 
 router = APIRouter(tags=["Workspace"])
@@ -88,17 +89,27 @@ def session(user: CurrentUser) -> User:
 
 
 @router.get("/workspace/documents")
-def documents(user: CurrentUser) -> list[dict]:
+def documents(user: WorkspaceReader) -> list[dict]:
     return workspace_store().catalog(user.id)
 
 
 @router.get("/workspace/exchanges")
-def exchanges(user: CurrentUser) -> list[dict]:
-    return workspace_store().exchanges(user.id)
+def exchanges(user: WorkspaceReader) -> list[dict]:
+    store = workspace_store()
+    available = store.document_ids(user.id)
+    return [
+        {
+            **exchange,
+            "unavailable_document_ids": sorted(
+                set(exchange.get("input", {}).get("document_ids") or []) - available
+            ),
+        }
+        for exchange in store.exchanges(user.id)
+    ]
 
 
 @router.get("/workspace/documents/{document_id}")
-def document_metadata(document_id: str, user: CurrentUser) -> dict:
+def document_metadata(document_id: str, user: WorkspaceReader) -> dict:
     require_document(user, document_id)
     return next(
         document

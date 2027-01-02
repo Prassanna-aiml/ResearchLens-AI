@@ -23,8 +23,9 @@ from app.comparison.paper_retrieval import ComparisonRetrievalError
 from app.models.comparison import ComparisonRequest, ComparisonResponse
 from app.services.comparison_provider import get_comparison_service
 from app.services.comparison_service import ComparisonService
-from app.workspace.auth import CurrentUser, scope_request
+from app.workspace.auth import scope_request
 from app.workspace.history import save_answer
+from app.workspace.locking import WorkspaceReader
 
 logger = logging.getLogger(__name__)
 
@@ -40,7 +41,7 @@ router = APIRouter(
 )
 async def compare_research_papers(
     request: ComparisonRequest,
-    user: CurrentUser,
+    user: WorkspaceReader,
     service: Annotated[
         ComparisonService,
         Depends(get_comparison_service),

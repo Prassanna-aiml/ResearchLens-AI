@@ -73,7 +73,12 @@ class DocumentService:
             )
 
         if not duplicate:
-            with NamedTemporaryFile(dir=self.upload_dir, delete=False) as output:
+            with NamedTemporaryFile(
+                dir=self.upload_dir,
+                prefix=f".{document_id}-",
+                suffix=".tmp",
+                delete=False,
+            ) as output:
                 temporary_path = Path(output.name)
                 try:
                     output.write(file_bytes)

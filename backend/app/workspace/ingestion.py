@@ -6,7 +6,7 @@ from fastapi import HTTPException
 from app.models.document import DocumentUploadResponse
 from app.services.ingestion_service import DocumentIngestionService
 from app.services.visual_indexing_service import VisualIndexingService
-from app.workspace.store import workspace_store
+from app.workspace.store import DocumentCleanupPending, workspace_store
 
 # Each reservation remains unavailable to readers until its index and metadata
 # are committed. Retry uses the same ID and deterministic vector point IDs.
@@ -29,7 +29,12 @@ def ingest_owned(
     filename = filename.replace("\\", "/").rsplit("/", 1)[-1][:255]
     service.document_service.validate_document(filename, file_bytes)
     with _ingestion_lock:
-        document_id, saved = store.reserve(owner, digest)
+        try:
+            document_id, saved = store.reserve(owner, digest)
+        except DocumentCleanupPending as exc:
+            raise HTTPException(
+                409, "Wait for the previous copy to finish deleting."
+            ) from exc
         if saved is not None:
             response = DocumentUploadResponse.model_validate(saved)
             if not include_visuals or response.visual_ingestion.status in {

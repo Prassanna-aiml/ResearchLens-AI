@@ -8,7 +8,8 @@ from app.multimodal.asset_store import (
     VisualAssetStore,
     VisualStorageError,
 )
-from app.workspace.auth import CurrentUser, require_document
+from app.workspace.auth import require_document
+from app.workspace.locking import WorkspaceReader
 
 router = APIRouter(
     prefix="/documents",
@@ -65,7 +66,7 @@ async def list_document_visuals(
         VisualAssetStore,
         Depends(get_visual_asset_store),
     ],
-    user: CurrentUser,
+    user: WorkspaceReader,
 ):
     await run_in_threadpool(require_document, user, document_id)
     return await run_in_threadpool(
@@ -123,7 +124,7 @@ async def get_document_visual(
         VisualAssetStore,
         Depends(get_visual_asset_store),
     ],
-    user: CurrentUser,
+    user: WorkspaceReader,
 ):
     await run_in_threadpool(require_document, user, document_id)
     image_bytes = await run_in_threadpool(

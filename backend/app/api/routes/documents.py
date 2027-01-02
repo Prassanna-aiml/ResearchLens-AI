@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, File, HTTPException, Path, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, Path, Response, UploadFile
 from fastapi.responses import FileResponse
 from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedResponse
 from starlette.concurrency import run_in_threadpool
@@ -22,13 +22,33 @@ from app.services.visual_indexing_provider import (
 from app.services.visual_indexing_service import (
     VisualIndexingService,
 )
-from app.workspace.auth import CurrentUser, require_document
+from app.workspace.auth import require_document
+from app.workspace.deletion import DeletionStatus, delete_owned
 from app.workspace.ingestion import ingest_owned
+from app.workspace.locking import WorkspaceReader, WorkspaceWriter
 
 router = APIRouter(
     prefix="/documents",
     tags=["Documents"],
 )
+
+DocumentId = Annotated[str, Path(pattern=r"^[0-9a-f]{64}$")]
+
+
+@router.delete(
+    "/{document_id}",
+    responses={
+        202: {"description": "Paper is unavailable and storage cleanup will retry."},
+        404: {"description": "Research document not found."},
+    },
+)
+def delete_document(
+    document_id: DocumentId, user: WorkspaceWriter, response: Response
+) -> dict[str, DeletionStatus]:
+    status = delete_owned(user.id, document_id)
+    if status == "cleanup_pending":
+        response.status_code = 202
+    return {"status": status}
 
 
 @router.post(
@@ -45,7 +65,7 @@ async def upload_document(
         DocumentIngestionService,
         Depends(get_document_ingestion_service),
     ],
-    user: CurrentUser,
+    user: WorkspaceWriter,
     include_visuals: bool = True,
 ):
     try:
@@ -94,8 +114,8 @@ async def upload_document(
     responses={200: {"content": {"application/pdf": {}}}},
 )
 def get_document_pdf(
-    document_id: Annotated[str, Path(pattern=r"^[0-9a-f]{64}$")],
-    user: CurrentUser,
+    document_id: DocumentId,
+    user: WorkspaceReader,
 ) -> FileResponse:
     """Serve the original PDF for a local workspace document."""
     require_document(user, document_id)

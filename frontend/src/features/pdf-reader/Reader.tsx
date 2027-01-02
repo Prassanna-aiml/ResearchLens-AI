@@ -28,7 +28,7 @@ export default function Reader() {
       : 1;
   const visuals = useQuery({
     queryKey: ["visuals", id],
-    enabled: valid && params.get("view") === "visuals",
+    enabled: Boolean(paper) && params.get("view") === "visuals",
     queryFn: ({ signal }) => getVisuals(id, signal),
   });
   const showVisuals = params.get("view") === "visuals";
@@ -57,7 +57,12 @@ export default function Reader() {
           )}
         </Empty>
       )}
-      {valid && (
+      {valid && !paper && (
+        <Empty title="Original document unavailable">
+          <Link to="/library">Open the research library</Link>
+        </Empty>
+      )}
+      {paper && (
         <>
           <nav className="actions" aria-label="Reader views">
             <Link

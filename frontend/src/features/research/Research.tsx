@@ -11,7 +11,10 @@ import type { ResearchInput, ResearchMode } from "../../lib/api/contracts";
 import { ask } from "../../lib/api/research";
 import { useWorkspace } from "../../stores/workspace";
 import AgentReport from "../agent-trace/AgentReport";
-import AnswerMarkdown, { CitationButtons } from "../citations/AnswerMarkdown";
+import AnswerMarkdown, {
+  CitationButtons,
+  HistoricalSourcesNotice,
+} from "../citations/AnswerMarkdown";
 import PaperPicker from "../library/PaperPicker";
 
 export default function Research() {
@@ -163,6 +166,9 @@ export default function Research() {
             </p>
             <h2>{answer.question}</h2>
           </header>
+          <HistoricalSourcesNotice
+            documentIds={exchange?.input.document_ids ?? []}
+          />
           <AnswerMarkdown text={answer.answer} sources={answer.sources} />
           {answer.sources.length > 0 && (
             <footer className="answer-sources">
