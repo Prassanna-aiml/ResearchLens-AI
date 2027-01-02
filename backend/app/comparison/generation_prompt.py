@@ -61,8 +61,9 @@ PAPER-SPECIFIC CITATIONS:
 11. Every supported finding must contain one or more
     valid integer source_ids.
 
-12. Cite only sources belonging to the document_id
-    of that finding.
+12. Cite only source_id values in that paper's own
+    evidence list. Source numbers are global across papers.
+    Use source_id, never array positions or PDF page numbers.
 
 13. Never invent source identifiers.
 

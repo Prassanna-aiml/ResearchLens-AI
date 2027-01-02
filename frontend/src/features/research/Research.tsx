@@ -45,7 +45,7 @@ export default function Research() {
         mode,
       }),
   });
-  const answer = exchange?.answer;
+  const answer = exchange?.mode === "comparison" ? undefined : exchange?.answer;
   const canAsk =
     Boolean(question.trim()) && selected.length > 0 && selected.length <= 100;
   return (
@@ -114,7 +114,7 @@ export default function Research() {
                 Cancel request
               </button>
             )}
-            {exchange && (
+            {answer && (
               <button
                 type="button"
                 disabled={mutation.isPending}

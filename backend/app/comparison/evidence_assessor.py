@@ -1,3 +1,4 @@
+import logging
 from collections import Counter
 from time import perf_counter
 from typing import ClassVar
@@ -26,6 +27,8 @@ from app.models.comparison import (
     FindingStatus,
     PaperFinding,
 )
+
+logger = logging.getLogger(__name__)
 
 
 class ComparisonEvidenceError(RuntimeError):
@@ -275,6 +278,10 @@ class ComparisonEvidenceAssessor:
         )
 
         if not validation.is_valid:
+            codes = sorted({issue.code.value for issue in validation.issues})
+            logger.warning(
+                "Comparison citation validation rejected: %s", ", ".join(codes)
+            )
             return ComparisonEvidenceAssessment(
                 status=ComparisonStatus.INVALID_CITATIONS,
                 document_ids=list(request.document_ids),

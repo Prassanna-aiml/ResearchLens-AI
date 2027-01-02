@@ -17,7 +17,7 @@ const documentPattern = /^[0-9a-f]{64}$/;
 
 export default function Reader() {
   const { id = "" } = useParams();
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const library = useWorkspace((state) => state.library);
   const paper = library.find((item) => item.document_id === id);
   const valid = documentPattern.test(id);
@@ -75,7 +75,14 @@ export default function Reader() {
           </nav>
           {!showVisuals && (
             <Suspense fallback={<Pending />}>
-              <PdfViewer key={`${id}:${page}`} id={id} initialPage={page} />
+              <PdfViewer
+                key={id}
+                id={id}
+                initialPage={page}
+                onPageChange={(next) =>
+                  setParams({ page: String(next) }, { replace: true })
+                }
+              />
             </Suspense>
           )}
           {showVisuals && (

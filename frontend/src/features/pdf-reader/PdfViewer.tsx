@@ -12,9 +12,11 @@ const options = { isEvalSupported: false, enableXfa: false };
 export default function PdfViewer({
   id,
   initialPage = 1,
+  onPageChange,
 }: {
   id: string;
   initialPage?: number;
+  onPageChange?: (page: number) => void;
 }) {
   const [pages, setPages] = useState(0);
   const [page, setPage] = useState(initialPage);
@@ -31,14 +33,16 @@ export default function PdfViewer({
     observer.observe(target);
     return () => observer.disconnect();
   }, []);
-  const visible = pages ? Math.min(page, pages) : page;
+  const currentPage = onPageChange ? initialPage : page;
+  const visible = pages ? Math.min(currentPage, pages) : currentPage;
+  const changePage = onPageChange ?? setPage;
   return (
     <section aria-label="PDF viewer">
       <div className="actions pdf-controls">
         <button
           aria-label="Previous PDF page"
           disabled={visible <= 1 || !pages}
-          onClick={() => setPage(visible - 1)}
+          onClick={() => changePage(visible - 1)}
         >
           ‹
         </button>
@@ -49,7 +53,7 @@ export default function PdfViewer({
         <button
           aria-label="Next PDF page"
           disabled={visible >= pages}
-          onClick={() => setPage(visible + 1)}
+          onClick={() => changePage(visible + 1)}
         >
           ›
         </button>

@@ -132,15 +132,18 @@ export default function Shell({ inspector }: { inspector?: ReactNode }) {
             <button
               key={exchange.id}
               aria-current={
-                location.pathname === "/research" &&
-                activeExchange === exchange.id
+                activeExchange === exchange.id &&
+                location.pathname ===
+                  (exchange.mode === "comparison" ? "/compare" : "/research")
                   ? "true"
                   : undefined
               }
               onClick={() => {
                 openExchange(exchange.id);
                 setMobileNav(false);
-                void navigate("/research");
+                void navigate(
+                  exchange.mode === "comparison" ? "/compare" : "/research",
+                );
               }}
             >
               <History size={14} aria-hidden="true" />

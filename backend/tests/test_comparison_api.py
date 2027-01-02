@@ -79,6 +79,13 @@ def test_comparison_endpoint_success(
     assert len(data["papers"]) == 2
     assert len(data["sources"]) == 2
     assert len(data["comparisons"]) == 1
+    assert data["exchange_id"]
+    history = client.get("/api/v1/workspace/exchanges")
+    assert history.status_code == 200
+    [saved] = history.json()
+    assert saved["id"] == data["exchange_id"]
+    assert saved["mode"] == "comparison"
+    assert saved["answer"] == data
 
     service.compare.assert_called_once_with(request)
 

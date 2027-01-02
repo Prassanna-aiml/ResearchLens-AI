@@ -304,6 +304,7 @@ class DimensionComparison(ComparisonModel):
 
 
 class ComparisonResponse(ComparisonModel):
+    exchange_id: str | None = None
     """Validated, structured multi-paper research response."""
 
     question: str = Field(min_length=1)

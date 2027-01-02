@@ -107,6 +107,7 @@ export const manifest = z.object({
   visuals: z.array(z.object({ asset: visualAsset })),
 });
 export const comparison = z.object({
+  exchange_id: z.string().nullish(),
   question: z.string(),
   status: z.string(),
   model: z.string(),
@@ -143,6 +144,23 @@ export const comparison = z.object({
   limitations: z.array(z.string()),
   total_time_ms: z.number(),
 });
+const exchangeFields = {
+  id: z.string(),
+  input: z.object({ query: z.string(), document_ids: z.array(z.string()) }),
+};
+export const exchange = z.discriminatedUnion("mode", [
+  z.object({
+    ...exchangeFields,
+    mode: z.enum(["text", "multimodal", "agent"]),
+    answer: z.union([agent, multimodal, rag]),
+  }),
+  z.object({
+    ...exchangeFields,
+    mode: z.literal("comparison"),
+    answer: comparison,
+  }),
+]);
+
 export const health = z.object({
   status: z.string(),
   service: z.string(),

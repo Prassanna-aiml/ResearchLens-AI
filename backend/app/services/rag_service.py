@@ -1,4 +1,5 @@
 import json
+import logging
 import re
 from time import perf_counter
 from typing import Protocol
@@ -11,6 +12,8 @@ from app.multimodal.citation_validator import MultimodalCitationValidator
 from app.retrieval.context_builder import ContextBuilder
 from app.retrieval.retrieval_router import RetrievalRouter
 from app.services.llm_service import LLMService
+
+logger = logging.getLogger(__name__)
 
 INSUFFICIENT_EVIDENCE = (
     "The retrieved research papers do not contain "
@@ -76,7 +79,13 @@ Rules:
 
 8. Use clear, academically appropriate language.
 
-9. Do not generate a separate bibliography.
+9. Do not generate a separate bibliography. If a
+   passage names a method alongside a bibliography
+   number, use the method name without that number.
+   Cite the supplied source_id for the passage.
+10. For simple fact questions, answer in one concise
+    sentence and place the validated source markers
+    immediately after the fact.
 """
 
 
@@ -178,6 +187,7 @@ class RAGService:
         response.status = validation.status
 
         if validation.status == "invalid_citations":
+            logger.warning("Text citation validation rejected: %s", validation.reason)
             response.answer = (
                 "The generated answer could not be "
                 "validated against the retrieved "

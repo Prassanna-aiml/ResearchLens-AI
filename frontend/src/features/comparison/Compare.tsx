@@ -26,6 +26,10 @@ const readable = (value: string) => value.replaceAll("_", " ");
 
 export default function Compare() {
   const selected = useWorkspace((state) => state.selected);
+  const exchange = useWorkspace((state) =>
+    state.exchanges.find((item) => item.id === state.activeExchange),
+  );
+  const save = useWorkspace((state) => state.saveExchange);
   const [query, setQuery] = useState("");
   const [criteria, setCriteria] = useState([
     "methodology",
@@ -40,8 +44,15 @@ export default function Compare() {
       controller.current = next;
       return compare(input, next.signal);
     },
+    onSuccess: (answer, input) =>
+      save({
+        id: answer.exchange_id ?? crypto.randomUUID(),
+        input,
+        mode: "comparison",
+        answer,
+      }),
   });
-  const data = mutation.data;
+  const data = exchange?.mode === "comparison" ? exchange.answer : undefined;
   const canCompare =
     selected.length >= 2 &&
     selected.length <= 5 &&
@@ -60,7 +71,9 @@ export default function Compare() {
             mutation.mutate({
               query: query.trim(),
               document_ids: selected,
-              dimensions: criteria,
+              dimensions: dimensions.filter((dimension) =>
+                criteria.includes(dimension),
+              ),
             });
         }}
       >

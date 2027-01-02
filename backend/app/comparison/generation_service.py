@@ -1,7 +1,6 @@
 from collections.abc import Callable
 from time import perf_counter
 
-from google import genai
 from google.genai import types
 from pydantic import ValidationError
 
@@ -17,6 +16,7 @@ from app.comparison.generation_prompt import (
     ComparisonPromptBuilder,
 )
 from app.core.config import settings
+from app.core.gemini import create_gemini_client
 from app.models.comparison import ComparisonRequest
 from app.models.rag import TokenUsage
 
@@ -63,12 +63,7 @@ class ComparisonGenerationService:
 
     @staticmethod
     def create_client():
-        return genai.Client(
-            api_key=settings.GEMINI_API_KEY,
-            http_options=types.HttpOptions(
-                timeout=settings.GEMINI_TIMEOUT_MS,
-            ),
-        )
+        return create_gemini_client()
 
     def build_config(self) -> types.GenerateContentConfig:
         return types.GenerateContentConfig(
@@ -163,6 +158,29 @@ class ComparisonGenerationService:
                 "Gemini returned invalid structured comparison."
             ) from exc
 
+    @staticmethod
+    def order_findings(
+        request: ComparisonRequest, generated: GeneratedComparison
+    ) -> GeneratedComparison:
+        """Canonicalize order without filling gaps or changing citations."""
+        by_dimension = {item.dimension: item for item in generated.comparisons}
+        if by_dimension.keys() != set(request.dimensions):
+            return generated
+        comparisons = []
+        for dimension in request.dimensions:
+            comparison = by_dimension[dimension]
+            findings = {finding.document_id: finding for finding in comparison.findings}
+            if findings.keys() != set(request.document_ids):
+                return generated
+            comparisons.append(
+                comparison.model_copy(
+                    update={
+                        "findings": [findings[paper] for paper in request.document_ids]
+                    }
+                )
+            )
+        return generated.model_copy(update={"comparisons": comparisons})
+
     def generate(
         self,
         request: ComparisonRequest,
@@ -186,7 +204,7 @@ class ComparisonGenerationService:
                 config=config,
             )
 
-            generated = self.parse_response(response)
+            generated = self.order_findings(request, self.parse_response(response))
 
             usage = self.extract_usage(response)
 

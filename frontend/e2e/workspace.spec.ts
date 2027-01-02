@@ -50,12 +50,13 @@ test("uploads, discovers, researches and compares via mocked APIs", async ({
     }
     if (path === "/research/search") {
       searchCount++;
-      expect(route.request().postDataJSON()).toMatchObject({
+      const body = route.request().postDataJSON() as { start: number };
+      expect(body).toMatchObject({
         query: "retrieval",
         categories: ["cs.CL"],
         sort_by: "submittedDate",
-        start: 0,
       });
+      expect([0, 10]).toContain(body.start);
       if (searchCount === 1)
         return route.fulfill({
           status: 429,
@@ -63,9 +64,9 @@ test("uploads, discovers, researches and compares via mocked APIs", async ({
         });
       return route.fulfill({
         json: {
-          total_results: 1,
+          total_results: 11,
           returned_results: 1,
-          start: 0,
+          start: body.start,
           max_results: 10,
           cached: false,
           papers: [
@@ -249,8 +250,24 @@ test("uploads, discovers, researches and compares via mocked APIs", async ({
   await expect(
     page.getByRole("link", { name: "Open imported paper" }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /Original paper/ }),
+  ).toHaveAttribute("href", `https://arxiv.org/abs/${arxiv}`);
+  await page.getByRole("button", { name: "Next page" }).click();
+  await expect(
+    page.getByRole("status").getByText(/11–11 of 11 results/),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "Next page" })).toBeDisabled();
+  await page.getByRole("button", { name: "Previous page" }).click();
+  await expect(
+    page.getByRole("status").getByText(/1–1 of 11 results/),
+  ).toBeVisible();
 
   await navigation.getByRole("link", { name: "Research", exact: true }).click();
+  await page.getByRole("button", { name: "Draft summary question" }).click();
+  await expect(
+    page.getByRole("textbox", { name: "Research question" }),
+  ).toHaveValue(/Summarize the selected papers/);
   await page
     .getByRole("textbox", { name: "Research question" })
     .fill(answer.question);
@@ -263,6 +280,9 @@ test("uploads, discovers, researches and compares via mocked APIs", async ({
   await expect(
     inspector.getByText("Methods › Evaluation protocol"),
   ).toBeVisible();
+  await inspector.getByText("Preview cited page", { exact: true }).click();
+  await expect(inspector.locator(".react-pdf__Page canvas")).toBeVisible();
+  await inspector.getByText("Preview cited page", { exact: true }).click();
   await inspector.getByRole("link", { name: "Open cited PDF page" }).click();
   await expect(
     page.getByRole("region", { name: "PDF viewer" }).getByText("Page 2 / 2"),
@@ -274,10 +294,13 @@ test("uploads, discovers, researches and compares via mocked APIs", async ({
   await expect(
     page.getByText("Fixture first page", { exact: true }),
   ).toBeVisible();
+  await expect(page).toHaveURL(/page=1$/);
   await page.getByRole("button", { name: "Zoom in" }).click();
   await expect(page.getByText("125%")).toBeVisible();
   await page.getByRole("link", { name: "Figures and tables" }).click();
   await expect(page.getByRole("img", { name: asset.caption })).toBeVisible();
+  await page.getByRole("link", { name: "PDF", exact: true }).click();
+  await expect(page.getByText("Page 1 / 2")).toBeVisible();
 
   await navigation.getByRole("link", { name: "Research", exact: true }).click();
   await page
@@ -437,4 +460,101 @@ test("evaluation keeps overflow inside its benchmark tables on mobile", async ({
       (region) => region.scrollWidth - region.clientWidth,
     ),
   ).toBeGreaterThan(0);
+});
+
+test("handles quota once, supports explicit retry and cancels a pending question", async ({
+  page,
+}) => {
+  await page.route("**/api/v1/workspace/documents", (route) =>
+    route.fulfill({ json: [documentFixture(first, "Fixture Alpha")] }),
+  );
+  let requests = 0;
+  let releasePending: () => void = () => {};
+  const held = new Promise<void>((resolve) => {
+    releasePending = resolve;
+  });
+  await page.route("**/api/v1/rag/ask", async (route) => {
+    requests++;
+    if (requests === 1)
+      return route.fulfill({
+        status: 429,
+        json: {
+          detail:
+            "Gemini API quota or rate limit exceeded. Please try again later.",
+        },
+      });
+    if (requests === 3) {
+      await held;
+      return route.abort();
+    }
+    return route.fulfill({ json: answer });
+  });
+  await page.goto("/research");
+  await page.getByRole("checkbox", { name: "Fixture Alpha" }).check();
+  const ask = page.getByRole("button", { name: "Ask question" });
+  const question = page.getByRole("textbox", { name: "Research question" });
+  await question.fill(answer.question);
+  await ask.click();
+  await expect(page.getByRole("alert")).toContainText(
+    "quota or rate limit exceeded",
+  );
+  expect(requests).toBe(1);
+  await page.getByRole("button", { name: "Retry" }).click();
+  await expect(
+    page.getByRole("heading", { name: answer.question }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "New question" }).click();
+  await expect(question).toHaveValue("");
+  await expect(ask).toBeDisabled();
+  await question.fill("A pending question");
+  const started = page.waitForRequest("**/api/v1/rag/ask");
+  await ask.click();
+  await started;
+  await expect(page.getByRole("status")).toContainText(
+    "Waiting for the research API",
+  );
+  await page.getByRole("button", { name: "Cancel request" }).click();
+  releasePending();
+  await expect(ask).toBeEnabled();
+  await expect(
+    page.getByRole("heading", { name: "No answer yet" }),
+  ).toBeVisible();
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  expect(requests).toBe(3);
+});
+
+test("all eight routes fit at phone, tablet and desktop widths", async ({
+  page,
+}) => {
+  test.setTimeout(45_000);
+  await page.route("**/api/v1/health", (route) =>
+    route.fulfill({
+      json: { status: "healthy", service: "ResearchLens AI", version: "1" },
+    }),
+  );
+  const routes = [
+    ["/", "Overview"],
+    ["/library", "Library"],
+    ["/discover", "Discover papers"],
+    ["/research", "Research"],
+    ["/reader", "Paper reader"],
+    ["/compare", "Compare papers"],
+    ["/evaluation", "Evaluation"],
+    ["/settings", "Settings"],
+  ];
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const [url, heading] of routes) {
+      await page.goto(url);
+      await expect(
+        page
+          .getByRole("main")
+          .getByRole("heading", { name: heading, exact: true }),
+      ).toBeVisible();
+      const scrollWidth = await page.evaluate(
+        () => document.documentElement.scrollWidth,
+      );
+      expect(scrollWidth, `${url} at ${width} px`).toBeLessThanOrEqual(width);
+    }
+  }
 });

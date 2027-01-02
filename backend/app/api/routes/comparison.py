@@ -23,10 +23,10 @@ from app.comparison.paper_retrieval import ComparisonRetrievalError
 from app.models.comparison import ComparisonRequest, ComparisonResponse
 from app.services.comparison_provider import get_comparison_service
 from app.services.comparison_service import ComparisonService
+from app.workspace.auth import CurrentUser, scope_request
+from app.workspace.history import save_answer
 
 logger = logging.getLogger(__name__)
-
-from app.workspace.auth import CurrentUser, scope_request
 
 router = APIRouter(
     prefix="/research",
@@ -48,10 +48,8 @@ async def compare_research_papers(
 ):
     request = await run_in_threadpool(scope_request, user, request)
     try:
-        return await run_in_threadpool(
-            service.compare,
-            request,
-        )
+        result = await run_in_threadpool(service.compare, request)
+        return await run_in_threadpool(save_answer, user, request, "comparison", result)
 
     except DocumentNotFoundError as exc:
         raise HTTPException(

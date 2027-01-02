@@ -4,7 +4,7 @@ import { z } from "zod";
 import { queryClient } from "../../app/query";
 import { Failure, Pending } from "../../components/shared/States";
 import { ApiError, request } from "../../lib/api/client";
-import { agent, document, multimodal, rag } from "../../lib/api/contracts";
+import { document, exchange } from "../../lib/api/contracts";
 import { useWorkspace } from "../../stores/workspace";
 
 import {
@@ -21,14 +21,7 @@ const catalog = z.array(
       .transform((id) => id ?? undefined),
   }),
 );
-const exchanges = z.array(
-  z.object({
-    id: z.string(),
-    input: z.object({ query: z.string(), document_ids: z.array(z.string()) }),
-    mode: z.enum(["text", "multimodal", "agent"]),
-    answer: z.union([agent, multimodal, rag]),
-  }),
-);
+const exchanges = z.array(exchange);
 let workspaceOwner: string | null = null;
 
 async function restoreWorkspace(owner: string, signal?: AbortSignal) {

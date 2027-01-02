@@ -1,23 +1,13 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type {
-  Answer,
-  ResearchDocument,
-  ResearchInput,
-  ResearchMode,
-  Source,
-} from "../lib/api/contracts";
+import type { z } from "zod";
+import type { exchange, ResearchDocument, Source } from "../lib/api/contracts";
 
 export type LibraryPaper = ResearchDocument & {
   arxivId?: string;
   discoveryTitle?: string;
 };
-export type Exchange = {
-  id: string;
-  input: ResearchInput;
-  mode: ResearchMode;
-  answer: Answer;
-};
+export type Exchange = z.infer<typeof exchange>;
 type Workspace = {
   library: LibraryPaper[];
   selected: string[];

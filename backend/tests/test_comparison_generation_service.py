@@ -187,7 +187,7 @@ def test_create_client(monkeypatch):
     constructor = Mock()
 
     monkeypatch.setattr(
-        "app.comparison.generation_service.genai.Client",
+        "app.core.gemini.genai.Client",
         constructor,
     )
 
@@ -681,3 +681,35 @@ def test_repeated_generation(
     assert client_factory.call_count == 2
 
     assert client.close.call_count == 2
+
+
+def test_orders_complete_results_without_changing_citation_ownership(
+    service,
+    generated_data,
+    request_data,
+):
+    request_data = ComparisonRequest.model_validate(
+        {**request_data.model_dump(), "dimensions": ["architecture", "methodology"]}
+    )
+    architecture = generated_data["comparisons"][0]
+    architecture["findings"].reverse()
+    methodology = deepcopy(architecture)
+    methodology["dimension"] = "methodology"
+    generated_data["comparisons"] = [methodology, architecture]
+    generated = GeneratedComparison.model_validate(generated_data)
+
+    ordered = service.order_findings(request_data, generated)
+
+    assert [
+        dimension.dimension for dimension in ordered.comparisons
+    ] == request_data.dimensions
+    for item in ordered.comparisons:
+        assert [
+            (finding.document_id, finding.source_ids) for finding in item.findings
+        ] == [
+            (PAPER_A, [1]),
+            (PAPER_B, [2]),
+        ]
+
+    generated.comparisons.pop()
+    assert service.order_findings(request_data, generated) is generated

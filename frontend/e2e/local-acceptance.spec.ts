@@ -34,16 +34,30 @@ test("live local accounts, PDF catalog, vector isolation and arXiv import", asyn
   const uploaded = page.waitForResponse((response) =>
     response.url().includes(prefix + "/documents/upload"),
   );
-  await page.getByLabel("Choose PDF").setInputFiles({
+  const fixture = {
     name: "Acceptance fixture.pdf",
     mimeType: "application/pdf",
     buffer: makePdf(),
-  });
+  };
+  const upload = page.getByLabel("Choose PDF");
+  await upload.setInputFiles(fixture);
   const response = await uploaded;
   expect(response.ok()).toBeTruthy();
   const { document_id: documentId } = (await response.json()) as {
     document_id: string;
   };
+
+  const duplicatePending = page.waitForResponse((result) =>
+    result.url().includes(prefix + "/documents/upload"),
+  );
+  await upload.setInputFiles(fixture);
+  const duplicate = await duplicatePending;
+  expect(duplicate.status()).toBe(200);
+  expect(await duplicate.json()).toMatchObject({
+    duplicate: true,
+    document_id: documentId,
+  });
+  await expect(page.getByRole("status")).toContainText("Duplicate PDF");
 
   await page.reload();
   await expect(
@@ -84,44 +98,51 @@ test("live local accounts, PDF catalog, vector isolation and arXiv import", asyn
     await bobContext.close();
   }
 
-  const search = await page.request.post(prefix + "/research/search", {
-    headers,
-    data: { query: "Attention Is All You Need", max_results: 2 },
-  });
-  expect(search.status()).toBe(200);
-  expect((await search.json()).returned_results).toBeGreaterThan(0);
-  const importPaper = await page.request.post(prefix + "/research/import", {
-    headers,
-    timeout: 100_000,
-    data: { identifier: "1706.03762" },
-  });
-  expect(importPaper.status()).toBe(200);
-  const imported = (await importPaper.json()).document;
-  const privateManifest = await page.request.get(
-    prefix + "/documents/" + imported.document_id + "/visuals",
-  );
-  expect(privateManifest.status()).toBe(200);
-  const visuals = (await privateManifest.json()).visuals;
-  expect(visuals.length).toBeGreaterThan(0);
-  const figure = await page.request.get(
-    prefix +
-      "/documents/" +
-      imported.document_id +
-      "/visuals/" +
-      visuals[0].asset.asset_id,
-  );
-  expect(figure.headers()["content-type"]).toBe("image/png");
+  if (process.env.RESEARCHLENS_SKIP_ARXIV !== "1") {
+    const search = await page.request.post(prefix + "/research/search", {
+      headers,
+      data: { query: "Attention Is All You Need", max_results: 2 },
+    });
+    expect(search.status()).toBe(200);
+    expect((await search.json()).returned_results).toBeGreaterThan(0);
+    const importPaper = await page.request.post(prefix + "/research/import", {
+      headers,
+      timeout: 100_000,
+      data: { identifier: "1706.03762" },
+    });
+    expect(importPaper.status()).toBe(200);
+    const imported = (await importPaper.json()).document;
+    const privateManifest = await page.request.get(
+      prefix + "/documents/" + imported.document_id + "/visuals",
+    );
+    expect(privateManifest.status()).toBe(200);
+    const visuals = (await privateManifest.json()).visuals;
+    expect(visuals.length).toBeGreaterThan(0);
+    const figure = await page.request.get(
+      prefix +
+        "/documents/" +
+        imported.document_id +
+        "/visuals/" +
+        visuals[0].asset.asset_id,
+    );
+    expect(figure.headers()["content-type"]).toBe("image/png");
 
-  if (process.env.RESEARCHLENS_ACCEPTANCE_SCREENSHOT) {
-    await page.goto("/library");
-    await expect(
-      page
-        .getByRole("main")
-        .locator('a[href="/reader/' + imported.document_id + '"]')
-        .first(),
-    ).toBeVisible();
-    await page.screenshot({
-      path: process.env.RESEARCHLENS_ACCEPTANCE_SCREENSHOT,
+    if (process.env.RESEARCHLENS_ACCEPTANCE_SCREENSHOT) {
+      await page.goto("/library");
+      await expect(
+        page
+          .getByRole("main")
+          .locator('a[href="/reader/' + imported.document_id + '"]')
+          .first(),
+      ).toBeVisible();
+      await page.screenshot({
+        path: process.env.RESEARCHLENS_ACCEPTANCE_SCREENSHOT,
+      });
+    }
+  } else {
+    test.info().annotations.push({
+      type: "provider",
+      description: "arXiv calls omitted for this local-only run",
     });
   }
 
