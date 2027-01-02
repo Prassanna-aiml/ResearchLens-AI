@@ -3,6 +3,8 @@ from concurrent.futures import ThreadPoolExecutor
 from threading import Event
 
 import pytest
+from qdrant_client import models
+
 from app.core.config import settings
 from app.core.qdrant import get_qdrant_client
 from app.main import app
@@ -11,8 +13,6 @@ from app.retrieval.vector_store import VectorStore
 from app.workspace import deletion
 from app.workspace.auth import SESSION_COOKIE, create_session
 from app.workspace.store import SCHEMA_V1, DocumentCleanupPending, WorkspaceStore
-from qdrant_client import models
-
 from tests.workspace_client import WorkspaceClient
 
 API = "/api/v1"

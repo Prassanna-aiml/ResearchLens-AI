@@ -137,7 +137,7 @@ The local OpenAPI documentation describes the request and response schemas. Muta
 cd backend
 researchai/bin/python -V
 researchai/bin/python -m pytest -q
-researchai/bin/ruff check app tests/test_document_deletion.py tests/cloud_cleanup_probe.py
+researchai/bin/ruff check app tests
 ```
 
 Run the frontend checks from the repository root:
@@ -156,6 +156,10 @@ PLAYWRIGHT_CHANNEL=chrome npm run test:e2e
 The full Day 3 backend regression passed 3,549 tests with eight warnings. After the final UI refinement, seven Vitest tests and four Playwright tests passed. The separate live acceptance run verified Qdrant Cloud retrieval, Gemini text and multimodal generation, agent execution, arXiv import, citation-to-PDF navigation, and a partial two-paper comparison. [Day 3 verification](docs/day3-progress.md) · [Live acceptance record](docs/day3-live-acceptance.md)
 
 The document-deletion release passed 3,559 backend tests, seven Vitest tests, seven deterministic Playwright tests and three opt-in browser checks against a running backend. See the provider results, responsive coverage, audits and deployment limits. [Final verification](docs/requirements-traceability.md)
+
+## Dependency security
+
+The local audit found CVE-2026-137940 in Pillow 13.0.0, which is installed through the optional Matplotlib benchmark tooling. The backend uses PyMuPDF for PDFs and extracted visuals and has no Pillow `ImageMath` call path. In the release review, 143 upload, deletion and multimodal tests passed with both Pillow and Matplotlib unavailable to Python imports. Keep the application environment scoped to `backend/requirements.txt` where benchmark report generation is unnecessary. Pillow lists 13.1.0 as the fix, and that release was still unpublished at review. [Known limitations](docs/known-limitations.md) · [Upstream advisory](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9)
 
 ## Documentation
 

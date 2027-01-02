@@ -50,8 +50,8 @@ The configured `gemini-3.5-flash-lite` ran on the existing free project. The Pla
 | Check | Observed result |
 |---|---|
 | Backend pytest | 3,559 passed, 0 failed, 0 skipped. Eight warnings from PyMuPDF SWIG bindings and local Qdrant payload indexes. |
-| Ruff | Application and new Python verification files passed. The full backend tree has 123 import-order findings in existing tests, identical to the reference commit. |
-| Python dependencies | `pip check` passed. The audit of 121 installed packages found one advisory, CVE-2026-137940 for Pillow 13.0.0. The configured package index offered no fixed release. [Advisory](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9) |
+| Ruff | The release review configured the backend source root and sorted one import block. The full backend check now passes from the repository root and from `backend/`. |
+| Python dependencies | `pip check` passed. The 112 backend requirements had zero known advisories. The audit of 121 installed packages found one advisory, CVE-2026-137940 for Pillow 13.0.0. The release review found no affected application call path, and 143 targeted tests passed with Pillow and Matplotlib unavailable to Python imports. [Findings and mitigation](known-limitations.md#pillow-advisory) |
 | TypeScript, Oxlint and Prettier | All passed. |
 | Vitest | 7 passed across 3 files, 0 failed, 0 skipped. |
 | Production build | Passed with the existing Vite chunk-size advisory. |
