@@ -204,7 +204,10 @@ test("uploads, discovers, researches and compares via mocked APIs", async ({
   await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
   await expect(page.getByText("healthy", { exact: true })).toBeVisible();
 
-  await navigation.getByRole("link", { name: "Library" }).click();
+  await page
+    .getByRole("main")
+    .getByRole("link", { name: "Open library" })
+    .click();
   const upload = page.getByLabel("Choose PDF");
   await upload.setInputFiles({
     name: "invalid.pdf",
@@ -229,6 +232,18 @@ test("uploads, discovers, researches and compares via mocked APIs", async ({
   await expect(page.getByText("No matching papers")).toBeVisible();
   await page.getByRole("searchbox", { name: "Search library" }).fill("Alpha");
   await page.getByRole("checkbox", { name: "Use in research" }).check();
+  const filter = page.getByLabel("Filter papers");
+  await filter.selectOption("selected");
+  await expect(
+    page.getByRole("heading", { name: "Fixture Alpha" }),
+  ).toBeVisible();
+  await filter.selectOption("arxiv");
+  await expect(page.getByText("No matching papers")).toBeVisible();
+  await filter.selectOption("all");
+  await page.getByText("Document details", { exact: true }).click();
+  await expect(
+    page.getByText("Fixture Alpha.pdf", { exact: true }),
+  ).toBeVisible();
 
   await navigation.getByRole("link", { name: "Discover" }).click();
   await page
@@ -250,6 +265,9 @@ test("uploads, discovers, researches and compares via mocked APIs", async ({
   await expect(
     page.getByRole("link", { name: "Open imported paper" }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Open imported paper" }),
+  ).toHaveAttribute("href", "/reader/" + second);
   await expect(
     page.getByRole("link", { name: /Original paper/ }),
   ).toHaveAttribute("href", `https://arxiv.org/abs/${arxiv}`);
@@ -312,6 +330,10 @@ test("uploads, discovers, researches and compares via mocked APIs", async ({
   await expect(
     inspector.getByRole("img", { name: asset.caption }),
   ).toBeVisible();
+  await expect(inspector.getByRole("link", { name: /page 2/ })).toHaveAttribute(
+    "href",
+    "/reader/" + first + "?page=2",
+  );
   await page.getByLabel("Research mode").selectOption("agent");
   await page.getByRole("button", { name: "Ask question" }).click();
   await page.getByText("Completed agent execution report").click();
@@ -328,6 +350,30 @@ test("uploads, discovers, researches and compares via mocked APIs", async ({
   await expect(page.getByText("Beta has limited evidence.")).toBeVisible();
   await page.getByRole("button", { name: "Inspect source 1" }).first().click();
   await expect(inspector.getByText(evidence.text)).toBeVisible();
+  await page
+    .getByRole("checkbox", { name: "architecture", exact: true })
+    .check();
+  let releaseComparison = () => {};
+  const comparisonGate = new Promise<void>((resolve) => {
+    releaseComparison = resolve;
+  });
+  await page.route("**/api/v1/research/compare", async (route) => {
+    expect(route.request().postDataJSON().dimensions).toContain("architecture");
+    await comparisonGate;
+    await route.abort();
+  });
+  await page.getByRole("button", { name: "Run comparison" }).click();
+  try {
+    await expect(page.getByRole("status")).toContainText(
+      "Waiting for the comparison",
+    );
+    await page.getByRole("button", { name: "Cancel request" }).click();
+    await expect(
+      page.getByRole("button", { name: "Run comparison" }),
+    ).toBeEnabled();
+  } finally {
+    releaseComparison();
+  }
 
   await navigation.getByRole("link", { name: "Evaluation" }).click();
   await expect(
